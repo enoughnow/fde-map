@@ -1,0 +1,14 @@
+# FDE 学习地图 7.0 的隐私与离线存储
+
+本项目是静态学习网站。直接打开即可学习，无需注册，没有账号服务器、进度同步服务、广告或第三方统计脚本。
+
+- **访问网站**。站点由 GitHub Pages 托管。首次打开和检查更新时，浏览器会请求网页、脚本、图标、课程、文献和许可文件。GitHub Pages 会记录访问者的 IP 地址，详见 [平台说明](https://docs.github.com/zh/pages/getting-started-with-github-pages/what-is-github-pages) 和 [GitHub 隐私声明](https://docs.github.com/zh/site-policy/privacy-policies/github-general-privacy-statement)。
+- **学习与缓存**。进度、笔记、答题记录、书签和偏好保存在当前浏览器的本地存储。搜索在设备上进行。支持离线功能的浏览器还会缓存本站静态文件。无痕模式、切换浏览器、存储回收或清除站点数据可能导致这些记录丢失。共用设备时建议使用独立浏览器配置。请勿录入个人敏感信息、客户资料、生产数据或密码。
+- **分享与复制**。学习链接可包含公开课程、文献或页面编号，不包含笔记、搜索词和作答内容。仅在你操作时调用分享、复制或下载功能。使用系统分享面板时，请自行核对接收方。
+- **导入与导出**。仅在你选择进度备份后读取该文件，解析过程在本地完成。导出文件未加密，可能包含笔记和回答，请妥善保管。
+- **更正与删除**。在学习页修改笔记与标记，在备份与设置页管理学习记录。清除浏览器对本站的存储还会移除离线副本，并可能影响相同域名下其他站点。删除导出文件需单独操作。
+- **站外资源**。打开外部资料、视频或仓库会访问第三方网站，其服务适用各自的隐私规则。可在 [仓库问题页](https://github.com/enoughnow/fde-map/issues) 反馈一般问题，请勿公开私人信息或备份。
+
+## Privacy in brief
+
+This static site requires no sign-in. There is no analytics SDK, advertising or account backend. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves the files and logs visitor IP addresses. Course search, notes, answers, preferences, progress and backup processing stay on your device. Supported browsers cache lessons and licensed readings for offline use. Browser profiles and devices do not sync. Storage may be evicted. Manage local records in Settings and offline data in your browser. Backups are readable files. Do not enter or share sensitive data. External links, system sharing and public issues are subject to the respective providers’ policies.

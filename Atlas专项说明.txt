@@ -1,0 +1,15 @@
+FDE Atlas · 本项目专项编排授权
+FDE Atlas · Permission specific to this project
+
+来源 / Upstream   https://github.com/enoughnow/fde-atlas
+版本 / Revision  89b2648b4c5a0957c497a4891e294248c0946727
+署名 / Credit    enoughnow
+确认日期 / Confirmed  2026-12-17
+
+权利人确认授权《FDE前沿部署工程师》项目编排并公开分发 473 项 FDE Atlas 双语实训，覆盖独立 HTML、GitHub 项目与微信小程序。包含现场手册 23 项和专题课 450 项。依照这一专项授权，本项目可以将这些内容从原始文件提取、按任务归类并装入阅读器。对首篇导入情境的措辞调整、标题展示位置、压缩存储和学习进度标识等差异，详见逐项来源表。
+
+本说明记录权利人的许可范围。原仓库对一般复用者的授权保持有效。本项目没有向他人转授修改 FDE Atlas 素材或单独分发改编版本的权利。若需单独使用，请参照随附的原许可或联系原权利人。其他机构的资料、产品名称及标识均不在此项授权内。
+
+The rights holder authorized the FDE field engineering project to arrange and publicly distribute 473 FDE Atlas exercises in its HTML, GitHub distribution and WeChat Mini Program. The 23 field-guide items and 450 specialist tasks have been repackaged for this reader. The item register identifies the original locations, presentation changes and introductory wording.
+
+The original permission remains in force for independent reuse of the upstream files. This statement grants no right to make further adaptations or detach and redistribute a modified collection. Consult the included upstream notice or the rights holder. No third-party work or mark is covered.

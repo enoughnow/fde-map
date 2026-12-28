@@ -1,0 +1,155 @@
+﻿资料键,资料名称,Source,发布项目或机构,原站地址,使用范围,对应学习方向,对应问题,复核日期,HTTP
+r2aa9ed8f0165da2,数字服务标准,Service Standard,Government Digital Service,https://www.gov.uk/service-manual/service-standard,仅列出处，正文及代码许可见原站,FDE 现场交付、现场研究与产品判断、工程管理与交付收益,同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 现场提出的功能能解决实际问题吗 / 交付收益是否足以支持下一步投入,2026-12-17,200
+rd9d9d94c1f54eff,用户研究方法,User research,Government Digital Service,https://www.gov.uk/service-manual/user-research,仅列出处，正文及代码许可见原站,FDE 现场交付、现场研究与产品判断,同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 现场提出的功能能解决实际问题吗,2026-12-17,200
+r618636787b8c8ab,衡量服务成效,Measuring success,Government Digital Service,https://www.gov.uk/service-manual/measuring-success,仅列出处，正文及代码许可见原站,FDE 现场交付、用 R 与统计推断解释变化、建立可追溯的 BI 指标、工程管理与交付收益,同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 平均值为何与大多数人的体验不同 / 怎样使两张报表使用同一分母 / 交付收益是否足以支持下一步投入,2026-12-17,200
+r2c477f1b3c56010,站点可靠性工程,Site Reliability Engineering,Google,https://sre.google/sre-book/table-of-contents/,仅列出处，正文及代码许可见原站,FDE 现场交付、发布控制与线上恢复,同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 怎样让接班人接手一次失败发布,2026-12-17,200
+r5ee2a872eb54c99,智能体开发平台 ADP,智能体开发平台 ADP,腾讯云,https://cloud.tencent.com/document/product/1759,仅列出处，正文及代码许可见原站,FDE 现场交付、部署与约束岗位助手、智能体与受控工具调用,同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 岗位助手可以代表谁做哪些事 / 长任务暂停后怎样安全接续,2026-12-17,200
+r54dbc1541342599,人工智能风险管理框架,AI Risk Management Framework,NIST,https://www.nist.gov/itl/ai-risk-management-framework,仅列出处，正文及代码许可见原站,FDE 现场交付、身份、对象范围和 API 授权、验证 AI 应用的风险边界,同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 能看见单据就能看到所有字段吗 / 如何给生成式系统划定验收边界,2026-12-17,200
+r51c05881e5ef939,操作系统的虚拟化、并发和持久化,"Operating Systems, Three Easy Pieces",University of Wisconsin–Madison · Remzi and Andrea Arpaci-Dusseau,https://pages.cs.wisc.edu/~remzi/OSTEP/,仅列出处，正文及代码许可见原站,从数据表示到程序执行、C 与 C++ 的资源生命周期、Linux 进程、文件与权限,程序怎样变成一串指令 / 程序只收到半条记录时应释放什么 / 重启后怎样复原运行条件,2026-12-17,200
+r6ed4bc9def80fc0,RISC-V 指令集架构规范,ISA specifications,RISC-V International,https://docs.riscv.org/,仅列出处，正文及代码许可见原站,从数据表示到程序执行,程序怎样变成一串指令,2026-12-17,200
+r762646f08558465,算法导论课程 6.006,6.006 Introduction to Algorithms,MIT OpenCourseWare,https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/,仅列出处，正文及代码许可见原站,从数据表示到程序执行、为数据选择结构与索引、用反例检验算法,程序怎样变成一串指令 / 查询和更新能否同时满足 / 怎样证明一个边界答案成立,2026-12-17,200
+rd926b8c43ef478c,算法第四版配套资源,"Algorithms, 4th edition",Princeton University · Sedgewick and Wayne,https://algs4.cs.princeton.edu/home/,仅列出处，正文及代码许可见原站,为数据选择结构与索引、用反例检验算法,查询和更新能否同时满足 / 怎样证明一个边界答案成立,2026-12-17,200
+r4b36d233d122f07,Python 专用容器类型,collections,Python Software Foundation,https://docs.python.org/3/library/collections.html,仅列出处，正文及代码许可见原站,为数据选择结构与索引,查询和更新能否同时满足,2026-12-17,200
+re1b9427f49a4325,用二分法定位插入点,bisect,Python Software Foundation,https://docs.python.org/3/library/bisect.html,仅列出处，正文及代码许可见原站,用反例检验算法,怎样证明一个边界答案成立,2026-12-17,200
+r9cfde96bb911783,读写 CSV 文件,csv,Python Software Foundation,https://docs.python.org/3/library/csv.html,仅列出处，正文及代码许可见原站,Python 与 Ruby 的数据处理程序、用 Python 核对业务明细,导入脚本如何拒绝脏数据 / Python 分析为何对不上原始凭证,2026-12-17,200
+r029675a9b1d8f6e,Ruby 核心库和标准库,Core and standard library,Ruby community,https://docs.ruby-lang.org/en/,仅列出处，正文及代码许可见原站,Python 与 Ruby 的数据处理程序,导入脚本如何拒绝脏数据,2026-12-17,200
+r90b339358f515d4,Ruby 文档,Ruby documentation,Ruby community,https://www.ruby-lang.org/en/documentation/,仅列出处，正文及代码许可见原站,Python 与 Ruby 的数据处理程序、用 Django 和 Rails 守住数据边界,导入脚本如何拒绝脏数据 / 谁能修改最后一份可借记录,2026-12-17,200
+r80655998e01e12c,ECMAScript 语言规范,ECMAScript language specification,Ecma International,https://tc39.es/ecma262/,仅列出处，正文及代码许可见原站,用 JavaScript 与 TypeScript 表达页面规则、浏览器里的请求与交互状态,如何阻止过期的异步结果覆盖新值 / 从输入到保存经过哪些状态,2026-12-17,200
+rb2adaad06a21a77,TypeScript 的类型收窄,TypeScript narrowing,Microsoft,https://www.typescriptlang.org/docs/handbook/2/narrowing.html,仅列出处，正文及代码许可见原站,用 JavaScript 与 TypeScript 表达页面规则、Vue 与 Angular 的表单和状态,如何阻止过期的异步结果覆盖新值 / 用户动作怎样抵达正确的组件,2026-12-17,200
+r51cb9699bd4be6d,Java 语言和虚拟机规范,Java language and virtual machine specifications,Oracle,https://docs.oracle.com/javase/specs/,仅列出处，正文及代码许可见原站,JVM 业务代码与类型边界、用 Spring Boot 和 ASP.NET Core 交付服务,不同 JVM 模块能否交换同一条记录 / 服务写入成功后怎样处理通知,2026-12-17,200
+r8273d597cbdec1e,Kotlin 空安全,Kotlin null safety,JetBrains,https://kotlinlang.org/docs/null-safety.html,仅列出处，正文及代码许可见原站,JVM 业务代码与类型边界、Android 设备上的作业状态,不同 JVM 模块能否交换同一条记录 / 旋转屏幕会重新提交盘点吗,2026-12-17,200
+r8f56597013a7e96,Kotlin 协程,Coroutines,JetBrains,https://kotlinlang.org/docs/coroutines-overview.html,仅列出处，正文及代码许可见原站,JVM 业务代码与类型边界、Android 设备上的作业状态,不同 JVM 模块能否交换同一条记录 / 旋转屏幕会重新提交盘点吗,2026-12-17,200
+re8fc9a4c577fc02,Scala 集合,Scala collections,Scala project,https://docs.scala-lang.org/overviews/collections-2.13/introduction.html,仅列出处，正文及代码许可见原站,Scala 与批量计算,汇总一批分散的数据要保留什么,2026-12-17,200
+ree8fb804771717e,Spark 弹性分布式数据集编程指南,Spark RDD programming guide,Apache Software Foundation,https://spark.apache.org/docs/latest/rdd-programming-guide.html,仅列出处，正文及代码许可见原站,Scala 与批量计算、从采集到可重放的数据管道,汇总一批分散的数据要保留什么 / 迟到的事件应该进哪一批,2026-12-17,200
+rb3bc5171d44a3a5,C++ 标准草案,C++ standards drafts,C++ standards drafts project,https://github.com/cplusplus/draft,仅列出处，正文及代码许可见原站,C 与 C++ 的资源生命周期,程序只收到半条记录时应释放什么,2026-12-17,200
+r1dfb6a0bb8231af,C 语言标准与工作文件,C language standards and working documents,ISO WG14,https://www.open-std.org/jtc1/sc22/wg14/,仅列出处，正文及代码许可见原站,C 与 C++ 的资源生命周期、从数据表示到程序执行,程序只收到半条记录时应释放什么 / 程序怎样变成一串指令,2026-12-17,200
+rc8ae341c0642d9e,C++ 资源管理准则,Resource management,C++ Core Guidelines editors,https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#S-resource,仅列出处，正文及代码许可见原站,C 与 C++ 的资源生命周期、用 Rust 表达所有权与失败,程序只收到半条记录时应释放什么 / 何时可以共享，何时必须移交,2026-12-17,200
+r0515542962130ed,Rust 所有权与借用,Ownership and borrowing,Rust project,https://doc.rust-lang.org/book/ch04-00-understanding-ownership.html,仅列出处，正文及代码许可见原站,用 Rust 表达所有权与失败,何时可以共享，何时必须移交,2026-12-17,200
+r110b4837f655727,Rust 错误处理,Error handling,Rust project,https://doc.rust-lang.org/book/ch09-00-error-handling.html,仅列出处，正文及代码许可见原站,用 Rust 表达所有权与失败,何时可以共享，何时必须移交,2026-12-17,200
+r24250011715efe2,Go 内存模型,Go memory model,Go project,https://go.dev/ref/mem,仅列出处，正文及代码许可见原站,Go 服务的并发与关闭,服务结束后还有谁在工作,2026-12-17,200
+r752511d5a6de50d,Go 的 context 包,context package,Go project,https://pkg.go.dev/context,仅列出处，正文及代码许可见原站,Go 服务的并发与关闭,服务结束后还有谁在工作,2026-12-17,200
+r2edfd181db68cd6,Linux 进程文件系统,proc filesystem,Linux man-pages project,https://man7.org/linux/man-pages/man5/proc.5.html,仅列出处，正文及代码许可见原站,Linux 进程、文件与权限,重启后怎样复原运行条件,2026-12-17,200
+r50e628809d673f2,systemd 单元配置,Unit configuration,systemd project,https://www.freedesktop.org/software/systemd/man/latest/systemd.unit.html,仅列出处，正文及代码许可见原站,Linux 进程、文件与权限、发布控制与线上恢复,重启后怎样复原运行条件 / 怎样让接班人接手一次失败发布,2026-12-17,200
+rfc820af6817c593,Bash 使用手册,Bash manual,GNU Bash contributors · man7.org,https://man7.org/linux/man-pages/man1/bash.1.html,仅列出处，正文及代码许可见原站,用 Shell 运行可恢复的批处理,脚本怎样区分没有数据和执行失败,2026-12-17,200
+ra43c2ddf19e3cea,find 文件查找手册,find manual,GNU findutils contributors · man7.org,https://man7.org/linux/man-pages/man1/find.1.html,仅列出处，正文及代码许可见原站,用 Shell 运行可恢复的批处理、Linux 进程、文件与权限,脚本怎样区分没有数据和执行失败 / 重启后怎样复原运行条件,2026-12-17,200
+r497887749a1c456,用 Git 查看提交和对象,Inspect a commit or object,Git project,https://git-scm.com/docs/git-show,仅列出处，正文及代码许可见原站,Git 版本与 GitHub 协作、按风险审查一次代码变更,怎样从线上版本追回一次变更 / 审查者怎样判断一处修改可以合并,2026-12-17,200
+r49c19fcf7136c4b,用 Git 比较变更,Compare changes,Git project,https://git-scm.com/docs/git-diff,仅列出处，正文及代码许可见原站,Git 版本与 GitHub 协作、按风险审查一次代码变更,怎样从线上版本追回一次变更 / 审查者怎样判断一处修改可以合并,2026-12-17,200
+r322d314481009e4,GitHub Actions 文档,GitHub Actions,GitHub,https://docs.github.com/en/actions,仅列出处，正文及代码许可见原站,Git 版本与 GitHub 协作、可重复的构建与制品交接,怎样从线上版本追回一次变更 / 如何证明环境和制品对应同一版本,2026-12-17,200
+r8c3dc2a0187cafc,Codex 编程工具文档,Codex,OpenAI,https://github.com/openai/codex,仅列出处，正文及代码许可见原站,给编程助手限定任务与验收,助手交出的补丁是否可验收,2026-12-17,200
+rc23f3e7cbb0eb40,Claude Code 编程工具文档,Claude Code,Anthropic,https://code.claude.com/docs/en/overview,仅列出处，正文及代码许可见原站,给编程助手限定任务与验收,助手交出的补丁是否可验收,2026-12-17,200
+r696992612ac61b2,Grok Build 技术文档,Grok Build,Grok Docs,https://docs.grok.com/build,仅列出处，正文及代码许可见原站,给编程助手限定任务与验收,助手交出的补丁是否可验收,2026-12-17,200
+r551e867d5a63519,负责任地使用 GitHub Copilot,Using Copilot responsibly,GitHub,https://docs.github.com/en/copilot/responsible-use,仅列出处，正文及代码许可见原站,给编程助手限定任务与验收、测试策略与业务验收,助手交出的补丁是否可验收 / 怎样用一个失败例判断能否上线,2026-12-17,200
+r03607eec7dc9cb7,PostgreSQL 表表达式,Table expressions,PostgreSQL Global Development Group,https://www.postgresql.org/docs/current/queries-table-expressions.html,仅列出处，正文及代码许可见原站,从业务粒度写到 SQL 结果、FDE 现场交付、建立可追溯的 BI 指标,报表的每一行表示什么 / 同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 怎样使两张报表使用同一分母,2026-12-17,200
+rbc42e40cecad826,PostgreSQL 窗口函数,Window functions,PostgreSQL Global Development Group,https://www.postgresql.org/docs/current/tutorial-window.html,仅列出处，正文及代码许可见原站,从业务粒度写到 SQL 结果,报表的每一行表示什么,2026-12-17,200
+rcb4ce5048048cb5,PostgreSQL 事务隔离,Transaction isolation,PostgreSQL Global Development Group,https://www.postgresql.org/docs/current/transaction-iso.html,仅列出处，正文及代码许可见原站,PostgreSQL 的一致性与恢复、FDE 现场交付、异步交接、重放与对账,能否把数据恢复到承诺的时刻 / 同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 如何证明异步事件只产生一次业务影响,2026-12-17,200
+r7b2a0e59788eab5,PostgreSQL 备份与恢复,Backup and restore,PostgreSQL Global Development Group,https://www.postgresql.org/docs/current/backup.html,仅列出处，正文及代码许可见原站,PostgreSQL 的一致性与恢复,能否把数据恢复到承诺的时刻,2026-12-17,200
+r2b3a860d9f6a990,MongoDB 数据建模,Data modeling,MongoDB,https://www.mongodb.com/docs/manual/data-modeling/,仅列出处，正文及代码许可见原站,文档集合与访问模式,历史订单应保留哪个地址,2026-12-17,200
+r54c70c8a013f13f,MongoDB 聚合管道,Aggregation pipelines,MongoDB,https://www.mongodb.com/docs/manual/core/aggregation-pipeline/,仅列出处，正文及代码许可见原站,文档集合与访问模式,历史订单应保留哪个地址,2026-12-17,200
+r676f5cb91728c0c,Redis 事务,Transactions,Redis,https://redis.io/docs/latest/develop/using-commands/transactions/,仅列出处，正文及代码许可见原站,缓存、键空间与过期策略,怎样解释已经失效的值重新出现,2026-12-17,200
+rb0467722672320d,Redis 键淘汰,Key eviction,Redis,https://redis.io/docs/latest/develop/reference/eviction/,仅列出处，正文及代码许可见原站,缓存、键空间与过期策略,怎样解释已经失效的值重新出现,2026-12-17,200
+rcd44bf5e9c74a49,Elasticsearch 搜索与分析,Search and analyze,Elastic,https://www.elastic.co/docs/explore-analyze,仅列出处，正文及代码许可见原站,搜索索引与相关性,搜索怎样兼顾召回与准确性,2026-12-17,200
+r6562efae1fd4f44,Elasticsearch 文本分析,Text analysis,Elastic,https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis.html,仅列出处，正文及代码许可见原站,搜索索引与相关性、提示、检索与回答依据,搜索怎样兼顾召回与准确性 / 答案引用的资料能支持这句话吗,2026-12-17,200
+rf476ad830fd6e60,pandas 表合并,pandas.merge,pandas project,https://pandas.pydata.org/docs/reference/api/pandas.merge.html,仅列出处，正文及代码许可见原站,用 Python 核对业务明细、FDE 现场交付,Python 分析为何对不上原始凭证 / 同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。,2026-12-17,200
+r1c5ba047ed1f3a0,pandas 缺失数据处理,Handling missing data,pandas project,https://pandas.pydata.org/docs/user_guide/missing_data.html,仅列出处，正文及代码许可见原站,用 Python 核对业务明细,Python 分析为何对不上原始凭证,2026-12-17,200
+raf711ca915706a9,NumPy 广播机制,Broadcasting,NumPy contributors,https://numpy.org/doc/stable/user/basics.broadcasting.html,仅列出处，正文及代码许可见原站,用 Python 核对业务明细、用 R 与统计推断解释变化,Python 分析为何对不上原始凭证 / 平均值为何与大多数人的体验不同,2026-12-17,200
+r7e8d72b8be2f0e6,R 语言入门,An introduction to R,R Core Team,https://cran.r-project.org/doc/manuals/r-release/R-intro.html,仅列出处，正文及代码许可见原站,用 R 与统计推断解释变化,平均值为何与大多数人的体验不同,2026-12-17,200
+r7a5bcae2aa18de7,工程统计手册,Engineering statistics handbook,NIST and SEMATECH,https://www.itl.nist.gov/div898/handbook/,仅列出处，正文及代码许可见原站,用 R 与统计推断解释变化、从训练样本到误差解释,平均值为何与大多数人的体验不同 / 模型错一次的代价是什么,2026-12-17,200
+rb05f2a884f3e253,Airflow 核心概念,Airflow core concepts,Apache Software Foundation,https://airflow.apache.org/docs/apache-airflow/stable/core-concepts/index.html,仅列出处，正文及代码许可见原站,从采集到可重放的数据管道,迟到的事件应该进哪一批,2026-12-17,200
+r7f170ac8b9ffdad,Kafka 技术文档,Kafka documentation,Apache Software Foundation,https://kafka.apache.org/documentation/,仅列出处，正文及代码许可见原站,从采集到可重放的数据管道、异步交接、重放与对账,迟到的事件应该进哪一批 / 如何证明异步事件只产生一次业务影响,2026-12-17,200
+rfb067b9bcef60b7,星型架构设计指南,Star schema guidance,Microsoft,https://learn.microsoft.com/en-us/power-bi/guidance/star-schema,仅列出处，正文及代码许可见原站,建立可追溯的 BI 指标、Power BI 报表的发布与解释,怎样使两张报表使用同一分母 / 报表总计怎样接受复算,2026-12-17,200
+rf49945efd3416a7,OpenLineage 元数据扩展,Facets and extensibility,OpenLineage project,https://openlineage.io/docs/spec/facets/,仅列出处，正文及代码许可见原站,建立可追溯的 BI 指标,怎样使两张报表使用同一分母,2026-12-17,200
+r9912ec7b59e6a2e,DAX 概述,DAX overview,Microsoft,https://learn.microsoft.com/en-us/dax/dax-overview,仅列出处，正文及代码许可见原站,Power BI 报表的发布与解释,报表总计怎样接受复算,2026-12-17,200
+r9d4b200c676109b,Power Query 文档,Power Query documentation,Microsoft,https://learn.microsoft.com/en-us/power-query/,仅列出处，正文及代码许可见原站,Power BI 报表的发布与解释,报表总计怎样接受复算,2026-12-17,200
+ra3b0aa493d7ca05,Web 内容无障碍指南 2.2,Web Content Accessibility Guidelines 2.2,W3C,https://www.w3.org/TR/WCAG22/,仅列出处，正文及代码许可见原站,HTML 语义、CSS 布局与可用性、把交互规范落实到设计系统,一张表单能否在不同条件下完成 / 设计规范能否处理失败和中断,2026-12-17,200
+r4b69a3461055aaf,HTML 动态标准,HTML living standard,WHATWG,https://html.spec.whatwg.org/,仅列出处，正文及代码许可见原站,HTML 语义、CSS 布局与可用性、浏览器里的请求与交互状态,一张表单能否在不同条件下完成 / 从输入到保存经过哪些状态,2026-12-17,200
+r1ad091528e65f1f,CSS 弹性盒布局规范,CSS flexible box layout,W3C,https://www.w3.org/TR/css-flexbox-1/,仅列出处，正文及代码许可见原站,HTML 语义、CSS 布局与可用性,一张表单能否在不同条件下完成,2026-12-17,200
+r4232cb73fabc29c,Fetch 标准,Fetch standard,WHATWG,https://fetch.spec.whatwg.org/,仅列出处，正文及代码许可见原站,浏览器里的请求与交互状态、从请求到后端业务结果,从输入到保存经过哪些状态 / 一次点击留下了哪些业务结果,2026-12-17,200
+rf16e9dc5d993c88,保留与重置 React 状态,Preserving and resetting state,React contributors,https://react.dev/learn/preserving-and-resetting-state,仅列出处，正文及代码许可见原站,React 组件与 Next.js 渲染、用 React Native 与 Flutter 协调终端,怎样在路由切换后保持正确状态 / 离线记录何时可以安全删除,2026-12-17,200
+rd76115e3093f7ec,Next.js 应用路由,Next.js App Router,Vercel,https://nextjs.org/docs/app,仅列出处，正文及代码许可见原站,React 组件与 Next.js 渲染,怎样在路由切换后保持正确状态,2026-12-17,200
+r3b5e9f057d32704,Vue 响应式基础,Reactivity fundamentals,Vue contributors,https://vuejs.org/guide/essentials/reactivity-fundamentals.html,仅列出处，正文及代码许可见原站,Vue 与 Angular 的表单和状态,用户动作怎样抵达正确的组件,2026-12-17,200
+r241b3cbb650a4ce,Angular 信号,Angular signals,Angular team,https://angular.dev/guide/signals,仅列出处，正文及代码许可见原站,Vue 与 Angular 的表单和状态,用户动作怎样抵达正确的组件,2026-12-17,200
+rfcd0163376e7e6b,网址变更时的网站迁移,Site moves with URL changes,Google Search Central,https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes,仅列出处，正文及代码许可见原站,发布可被发现和维护的内容,站点迁移后旧读者还能找到内容吗,2026-12-17,200
+re004844f40d060d,WordPress 插件开发手册,Plugin developer handbook,WordPress contributors,https://developer.wordpress.org/plugins/,仅列出处，正文及代码许可见原站,发布可被发现和维护的内容、PHP 与 Laravel 的请求生命周期,站点迁移后旧读者还能找到内容吗 / 表单重发为什么产生了两笔业务,2026-12-17,200
+r576d7ec2a2b56be,WordPress 主题开发手册,Theme handbook,WordPress contributors,https://developer.wordpress.org/themes/,仅列出处，正文及代码许可见原站,发布可被发现和维护的内容,站点迁移后旧读者还能找到内容吗,2026-12-17,200
+rb1b13a12aee75c6,RFC 9110 及 HTTP 语义,RFC 9110 · HTTP semantics,IETF,https://www.rfc-editor.org/rfc/rfc9110.html,仅列出处，正文及代码许可见原站,从请求到后端业务结果、HTTP 接口、契约和兼容性、FDE 现场交付,一次点击留下了哪些业务结果 / 客户端如何知道上次请求是否生效 / 同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。,2026-12-17,200
+rba62fc9a024a0cf,RFC 9457 及 HTTP 接口的问题详情,RFC 9457 · Problem details for HTTP APIs,IETF,https://datatracker.ietf.org/doc/html/rfc9457,仅列出处，正文及代码许可见原站,从请求到后端业务结果、HTTP 接口、契约和兼容性,一次点击留下了哪些业务结果 / 客户端如何知道上次请求是否生效,2026-12-17,200
+r9a815bb43448663,Django 数据库事务,Database transactions,Django Software Foundation,https://docs.djangoproject.com/en/stable/topics/db/transactions/,仅列出处，正文及代码许可见原站,用 Django 和 Rails 守住数据边界,谁能修改最后一份可借记录,2026-12-17,200
+r1bee586c0558d95,Active Record 数据验证,Active Record validations,Ruby on Rails contributors,https://guides.rubyonrails.org/active_record_validations.html,仅列出处，正文及代码许可见原站,用 Django 和 Rails 守住数据边界,谁能修改最后一份可借记录,2026-12-17,200
+r6823ce36b66eb30,PHP 手册,PHP manual,PHP Documentation Group,https://www.php.net/manual/en/,仅列出处，正文及代码许可见原站,PHP 与 Laravel 的请求生命周期,表单重发为什么产生了两笔业务,2026-12-17,200
+rd82d4753b53a546,Laravel 队列,Queues,Laravel,https://laravel.com/docs/queues,仅列出处，正文及代码许可见原站,PHP 与 Laravel 的请求生命周期、异步交接、重放与对账,表单重发为什么产生了两笔业务 / 如何证明异步事件只产生一次业务影响,2026-12-17,200
+r9a264ac579c0188,Spring Boot 参考文档,Spring Boot reference,Spring project,https://docs.spring.io/spring-boot/reference/,仅列出处，正文及代码许可见原站,用 Spring Boot 和 ASP.NET Core 交付服务,服务写入成功后怎样处理通知,2026-12-17,200
+r102bf31dfd8f98f,ASP.NET Core 基础,ASP.NET Core fundamentals,Microsoft,https://learn.microsoft.com/en-us/aspnet/core/fundamentals/,仅列出处，正文及代码许可见原站,用 Spring Boot 和 ASP.NET Core 交付服务,服务写入成功后怎样处理通知,2026-12-17,200
+r50f55ea99cb8b69,Node.js 事件循环,Event loop,Node.js contributors,https://nodejs.org/en/learn/asynchronous-work/event-loop-timers-and-nexttick,仅列出处，正文及代码许可见原站,Node.js 的事件循环与异步任务,耗时任务会挡住哪些请求,2026-12-17,200
+r8ea3ff5e5e3880f,避免阻塞 Node.js 事件循环,Avoid blocking the event loop,Node.js contributors,https://nodejs.org/en/learn/asynchronous-work/dont-block-the-event-loop,仅列出处，正文及代码许可见原站,Node.js 的事件循环与异步任务、压力下的后端响应时间,耗时任务会挡住哪些请求 / 怎样找出拖慢整条链路的一步,2026-12-17,200
+r8fb33e125d2aa1d,领域驱动设计中的限界上下文,Bounded context,Martin Fowler,https://martinfowler.com/bliki/BoundedContext.html,仅列出处，正文及代码许可见原站,领域边界、依赖与模式,怎样让规则独立于存储变化,2026-12-17,200
+r2da035768373c5a,云设计模式,Architecture patterns,Microsoft,https://learn.microsoft.com/en-us/azure/architecture/patterns/,仅列出处，正文及代码许可见原站,领域边界、依赖与模式、可重审的架构取舍,怎样让规则独立于存储变化 / 选型依赖的条件改变了吗,2026-12-17,200
+r4589e573561e458,并发与分布式系统,Concurrent and distributed systems,University of Cambridge,https://www.cl.cam.ac.uk/teaching/2425/ConcDisSys/,仅列出处，正文及代码许可见原站,分布式容量与一致性,分区期间能兑现哪些承诺,2026-12-17,200
+rc9a6d946f504660,超时、重试与退避,"Timeouts, retries and backoff",AWS,https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/,仅列出处，正文及代码许可见原站,分布式容量与一致性、异步交接、重放与对账,分区期间能兑现哪些承诺 / 如何证明异步事件只产生一次业务影响,2026-12-17,200
+re55ea0fa74899e0,记录架构决策,Documenting architecture decisions,MADR project,https://adr.github.io/madr/,仅列出处，正文及代码许可见原站,可重审的架构取舍,选型依赖的条件改变了吗,2026-12-17,200
+rbc774093b44ef02,FinOps 云成本管理框架,FinOps Framework,FinOps Foundation,https://www.finops.org/framework/,仅列出处，正文及代码许可见原站,可重审的架构取舍、云资源、费用和故障域,选型依赖的条件改变了吗 / 一个云资源失效会影响哪些用户,2026-12-17,200
+r529619ee79966e3,OpenAPI 规范,OpenAPI specification,OpenAPI Initiative,https://spec.openapis.org/oas/latest.html,仅列出处，正文及代码许可见原站,HTTP 接口、契约和兼容性,客户端如何知道上次请求是否生效,2026-12-17,200
+r6a79c4e8793e268,GraphQL 规范,GraphQL specification,GraphQL Foundation,https://spec.graphql.org/,仅列出处，正文及代码许可见原站,HTTP 接口、契约和兼容性、GraphQL 查询与解析成本,客户端如何知道上次请求是否生效 / 一次图查询触发多少读取,2026-12-17,200
+r144ba6b62b982bf,通过 HTTP 提供 GraphQL 服务,Serving over HTTP,GraphQL Foundation,https://graphql.org/learn/serving-over-http/,仅列出处，正文及代码许可见原站,GraphQL 查询与解析成本,一次图查询触发多少读取,2026-12-17,200
+r55784620eade102,消息的至少一次投递,At-least-once delivery,AWS,https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/standard-queues-at-least-once-delivery.html,仅列出处，正文及代码许可见原站,异步交接、重放与对账,如何证明异步事件只产生一次业务影响,2026-12-17,200
+r64104a518105bb3,机器学习中的常见陷阱与数据泄漏,Common pitfalls and data leakage,scikit-learn developers,https://scikit-learn.org/stable/common_pitfalls.html,仅列出处，正文及代码许可见原站,从训练样本到误差解释,模型错一次的代价是什么,2026-12-17,200
+r05f057efe73a6cd,模型评估指标与评分,Metrics and scoring,scikit-learn developers,https://scikit-learn.org/stable/modules/model_evaluation.html,仅列出处，正文及代码许可见原站,从训练样本到误差解释,模型错一次的代价是什么,2026-12-17,200
+rca40fe9f91ab7c3,vLLM 技术文档,vLLM documentation,vLLM contributors,https://docs.vllm.ai/en/stable/,仅列出处，正文及代码许可见原站,推理资源、延迟和吞吐量,首字等待和整段耗时如何区分,2026-12-17,200
+r3d87570d18481c5,Triton 推理服务器,Triton Inference Server,NVIDIA,https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/,仅列出处，正文及代码许可见原站,推理资源、延迟和吞吐量,首字等待和整段耗时如何区分,2026-12-17,200
+rb3b7efd6e280c2c,MLflow 模型注册表,Model registry,MLflow project,https://mlflow.org/docs/latest/ml/model-registry/,仅列出处，正文及代码许可见原站,模型版本、发布与监测,回退模型能否恢复旧结果,2026-12-17,200
+rc35356109418c48,机器学习运维与持续交付,MLOps and continuous delivery,Google Cloud,https://cloud.google.com/architecture/mlops-continuous-delivery-and-automation-pipelines-in-machine-learning,仅列出处，正文及代码许可见原站,模型版本、发布与监测,回退模型能否恢复旧结果,2026-12-17,200
+rf34ee8610543415,模型卡,Model cards,Hugging Face,https://huggingface.co/docs/hub/model-cards,仅列出处，正文及代码许可见原站,模型选择与 AI 产品验证,如何判断 AI 功能值得上线,2026-12-17,200
+r8f4f2487ed999b3,模型评估实践,Evaluation best practices,OpenAI,https://developers.openai.com/api/docs/guides/evaluation-best-practices,仅列出处，正文及代码许可见原站,模型选择与 AI 产品验证、提示、检索与回答依据,如何判断 AI 功能值得上线 / 答案引用的资料能支持这句话吗,2026-12-17,200
+r0af08141749a183,检索增强生成,Retrieval-augmented generation,Microsoft,https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview,仅列出处，正文及代码许可见原站,提示、检索与回答依据,答案引用的资料能支持这句话吗,2026-12-17,200
+r6791cc4a561e004,模型上下文协议规范,Protocol specification,Model Context Protocol contributors,https://modelcontextprotocol.io/specification/,仅列出处，正文及代码许可见原站,智能体与受控工具调用、给编程助手限定任务与验收,长任务暂停后怎样安全接续 / 助手交出的补丁是否可验收,2026-12-17,200
+rffc229d83891918,构建有效的智能体,Building effective agents,Anthropic,https://www.anthropic.com/engineering/building-effective-agents,仅列出处，正文及代码许可见原站,智能体与受控工具调用、部署与约束岗位助手,长任务暂停后怎样安全接续 / 岗位助手可以代表谁做哪些事,2026-12-17,200
+rec4f8c98c743985,函数调用,Function calling,OpenAI,https://platform.openai.com/docs/guides/function-calling,仅列出处，正文及代码许可见原站,智能体与受控工具调用、FDE 现场交付,长任务暂停后怎样安全接续 / 同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。,2026-12-17,200
+r3a5eec5af2980a4,OpenClaw 网关安全,Gateway and security,OpenClaw contributors,https://docs.openclaw.ai/gateway/security,仅列出处，正文及代码许可见原站,部署与约束岗位助手,岗位助手可以代表谁做哪些事,2026-12-17,200
+rcf23f6ee70bf6cf,RFC 9293 及传输控制协议,RFC 9293 · TCP,IETF,https://www.rfc-editor.org/rfc/rfc9293.html,仅列出处，正文及代码许可见原站,从域名追到服务端点,服务不可达时在哪里收集证据,2026-12-17,200
+rc368a0dbdf8fa87,RFC 1034 及域名系统的概念,RFC 1034 · Domain name concepts,IETF,https://www.rfc-editor.org/rfc/rfc1034.html,仅列出处，正文及代码许可见原站,从域名追到服务端点,服务不可达时在哪里收集证据,2026-12-17,200
+re28608fb71a795c,RFC 8446 及 TLS 1.3,RFC 8446 · TLS 1.3,IETF,https://www.rfc-editor.org/rfc/rfc8446.html,仅列出处，正文及代码许可见原站,从域名追到服务端点、系统防护与事件处置,服务不可达时在哪里收集证据 / 设备或人员离开后怎样收回访问权,2026-12-17,200
+rdb54bd49967ed42,AWS 架构完善框架,Well-Architected Framework,AWS,https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html,仅列出处，正文及代码许可见原站,云资源、费用和故障域、云上运行检查与值守,一个云资源失效会影响哪些用户 / 谁在收到告警后负责处置,2026-12-17,200
+r8f5ac0f3942ee5d,Azure 可用区,Availability zones,Microsoft,https://learn.microsoft.com/en-us/azure/reliability/availability-zones-overview,仅列出处，正文及代码许可见原站,云资源、费用和故障域,一个云资源失效会影响哪些用户,2026-12-17,200
+r1168eca39d9038c,Cloudflare Workers 文档,Workers,Cloudflare,https://developers.cloudflare.com/workers/,仅列出处，正文及代码许可见原站,边缘路由、缓存与回源,边缘节点和源站能否协同换版,2026-12-17,200
+r33674b86a7fe50a,Cloudflare 缓存原理,Cache concepts,Cloudflare,https://developers.cloudflare.com/cache/concepts/,仅列出处，正文及代码许可见原站,边缘路由、缓存与回源,边缘节点和源站能否协同换版,2026-12-17,200
+r9fb6451e86fa1f6,Docker 存储,Storage,Docker,https://docs.docker.com/engine/storage/,仅列出处，正文及代码许可见原站,从 Docker 镜像到 Kubernetes 工作负载,容器被替换后哪些状态仍在,2026-12-17,200
+rd9a16560db2b044,Kubernetes 部署控制器,Deployments,Kubernetes authors,https://kubernetes.io/docs/concepts/workloads/controllers/deployment/,仅列出处，正文及代码许可见原站,从 Docker 镜像到 Kubernetes 工作负载、发布控制与线上恢复,容器被替换后哪些状态仍在 / 怎样让接班人接手一次失败发布,2026-12-17,200
+r6195cfbf73021c3,Terraform 状态,Terraform state,HashiCorp,https://developer.hashicorp.com/terraform/language/state,仅列出处，正文及代码许可见原站,用 Terraform 管理资源变更,一次重命名是否会替换资源,2026-12-17,200
+rb8301d4546c1f97,Terraform 模块重构,Refactoring modules,HashiCorp,https://developer.hashicorp.com/terraform/language/modules/develop/refactoring,仅列出处，正文及代码许可见原站,用 Terraform 管理资源变更,一次重命名是否会替换资源,2026-12-17,200
+rdd7a9d8f76e3a4d,软件供应链 SLSA 规范,SLSA specification,OpenSSF,https://slsa.dev/spec/,仅列出处，正文及代码许可见原站,可重复的构建与制品交接、软件供应链与发布安全,如何证明环境和制品对应同一版本 / 一个发布包经过了哪些受控步骤,2026-12-17,200
+r4185fd2825831c2,GitHub 工作流制品,Workflow artifacts,GitHub,https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts,仅列出处，正文及代码许可见原站,可重复的构建与制品交接,如何证明环境和制品对应同一版本,2026-12-17,200
+rd2e6da6b56bae3d,OpenTelemetry 遥测信号,Signals,OpenTelemetry contributors,https://opentelemetry.io/docs/concepts/signals/,仅列出处，正文及代码许可见原站,发布控制与线上恢复,怎样让接班人接手一次失败发布,2026-12-17,200
+r71b82c307f88d05,分布式系统监控,Monitoring distributed systems,Google,https://sre.google/sre-book/monitoring-distributed-systems/,仅列出处，正文及代码许可见原站,发布控制与线上恢复、云上运行检查与值守,怎样让接班人接手一次失败发布 / 谁在收到告警后负责处置,2026-12-17,200
+r237b1f08ae2de38,如何应对系统过载,Handling overload,Google,https://sre.google/sre-book/handling-overload/,仅列出处，正文及代码许可见原站,压力下的后端响应时间,怎样找出拖慢整条链路的一步,2026-12-17,200
+r2ea86542b5a6ecf,k6 性能指标,k6 metrics,Grafana Labs,https://grafana.com/docs/k6/latest/using-k6/metrics/,仅列出处，正文及代码许可见原站,压力下的后端响应时间,怎样找出拖慢整条链路的一步,2026-12-17,200
+r5f1f64ad97df945,AWS 卓越运营,Operational excellence,AWS,https://docs.aws.amazon.com/wellarchitected/latest/operational-excellence-pillar/welcome.html,仅列出处，正文及代码许可见原站,云上运行检查与值守,谁在收到告警后负责处置,2026-12-17,200
+r209a744648b905d,网络安全框架,Cybersecurity Framework,NIST,https://www.nist.gov/cyberframework,仅列出处，正文及代码许可见原站,系统防护与事件处置,设备或人员离开后怎样收回访问权,2026-12-17,200
+recea8146f24becc,零信任架构,Zero Trust Architecture,NIST,https://csrc.nist.gov/pubs/sp/800/207/final,仅列出处，正文及代码许可见原站,系统防护与事件处置、身份、对象范围和 API 授权,设备或人员离开后怎样收回访问权 / 能看见单据就能看到所有字段吗,2026-12-17,200
+r50b4bc9ed328a9a,应用安全验证标准,Application Security Verification Standard,OWASP Foundation,https://owasp.org/www-project-application-security-verification-standard/,仅列出处，正文及代码许可见原站,身份、对象范围和 API 授权、测试策略与业务验收,能看见单据就能看到所有字段吗 / 怎样用一个失败例判断能否上线,2026-12-17,200
+r4e6d674bf887d33,RFC 9700 及 OAuth 2.0 安全最佳实践,RFC 9700 · OAuth 2.0 security best practice,IETF,https://www.rfc-editor.org/rfc/rfc9700.html,仅列出处，正文及代码许可见原站,身份、对象范围和 API 授权,能看见单据就能看到所有字段吗,2026-12-17,200
+r3382974f730f995,安全软件开发框架,Secure Software Development Framework,NIST,https://csrc.nist.gov/pubs/sp/800/218/final,仅列出处，正文及代码许可见原站,软件供应链与发布安全、FDE 现场交付、按风险审查一次代码变更,一个发布包经过了哪些受控步骤 / 同一张出库单出现了三行。先查清数量在哪里改变，再交出别人也能复核的处理方案。 / 审查者怎样判断一处修改可以合并,2026-12-17,200
+rbfba4cd5131daa7,生成式人工智能风险概况,Generative AI Profile,NIST,https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence,仅列出处，正文及代码许可见原站,验证 AI 应用的风险边界,如何给生成式系统划定验收边界,2026-12-17,200
+r5fd4231e85aee4e,Playwright 测试断言,Test assertions,Playwright contributors,https://playwright.dev/docs/test-assertions,仅列出处，正文及代码许可见原站,测试策略与业务验收,怎样用一个失败例判断能否上线,2026-12-17,200
+r217e3030d5494dd,审查拉取请求中的变更,Reviewing changes in pull requests,GitHub,https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/reviewing-changes-in-pull-requests,仅列出处，正文及代码许可见原站,按风险审查一次代码变更,审查者怎样判断一处修改可以合并,2026-12-17,200
+r1f2734e7294c86f,Web 核心体验指标,Web Vitals,Google,https://web.dev/articles/vitals,仅列出处，正文及代码许可见原站,页面性能与交互开销,首屏变快后操作也更快了吗,2026-12-17,200
+rf1bbd8513fa5eee,导航计时规范第 2 级,Navigation Timing Level 2,W3C,https://www.w3.org/TR/navigation-timing-2/,仅列出处，正文及代码许可见原站,页面性能与交互开销,首屏变快后操作也更快了吗,2026-12-17,200
+red3f051c8b831cc,保存 Android 界面状态,Save UI states,Android Developers,https://developer.android.com/topic/libraries/architecture/saving-states,仅列出处，正文及代码许可见原站,Android 设备上的作业状态,旋转屏幕会重新提交盘点吗,2026-12-17,200
+r4a3d93960c0beb4,Android 活动生命周期,Activity lifecycle,Android Developers,https://developer.android.com/guide/components/activities/activity-lifecycle,仅列出处，正文及代码许可见原站,Android 设备上的作业状态,旋转屏幕会重新提交盘点吗,2026-12-17,200
+r081b845630c2d6f,SwiftUI 模型数据,SwiftUI model data,Apple,https://developer.apple.com/documentation/swiftui/model-data,仅列出处，正文及代码许可见原站,iOS 与 SwiftUI 的状态恢复,列表与详情如何保持同一个进度,2026-12-17,200
+r6fb9fa9d0fb31c9,Swift 并发,Concurrency,Swift project,https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/,仅列出处，正文及代码许可见原站,iOS 与 SwiftUI 的状态恢复,列表与详情如何保持同一个进度,2026-12-17,200
+r2bb7040a2cc3b8c,React Native 列表视图,Using a ListView,React Native contributors,https://reactnative.dev/docs/using-a-listview,仅列出处，正文及代码许可见原站,用 React Native 与 Flutter 协调终端,离线记录何时可以安全删除,2026-12-17,200
+r20b4cdee3297a0c,Flutter 离线优先应用,Offline-first support,Flutter contributors,https://docs.flutter.dev/app-architecture/design-patterns/offline-first,仅列出处，正文及代码许可见原站,用 React Native 与 Flutter 协调终端,离线记录何时可以安全删除,2026-12-17,200
+r6bf0a3a89dfe343,WebGL 规范与项目资料,WebGL project and specifications,Khronos Group,https://github.com/KhronosGroup/WebGL,仅列出处，正文及代码许可见原站,游戏循环、输入与渲染,不同帧率能否复现同一次碰撞,2026-12-17,200
+r42fe2d63ec73dea,Godot 空闲处理与物理处理,Idle and physics processing,Godot Engine contributors,https://docs.godotengine.org/en/stable/tutorials/scripting/idle_and_physics_processing.html,仅列出处，正文及代码许可见原站,游戏循环、输入与渲染、多人会话与权威状态,不同帧率能否复现同一次碰撞 / 同一场对局能否结算两次,2026-12-17,200
+r6b978fce6afbeec,Godot 高层多人协作接口,High-level multiplayer,Godot Engine contributors,https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html,仅列出处，正文及代码许可见原站,多人会话与权威状态,同一场对局能否结算两次,2026-12-17,200
+re56cad58ebed263,区块链技术概览,Blockchain technology overview,NIST,https://www.nist.gov/publications/blockchain-technology-overview,仅列出处，正文及代码许可见原站,账本证明与现实事件,怎样把实物交接和账本记录联系起来,2026-12-17,200
+r3acf7b233e80598,以太坊预言机,Oracles,Ethereum.org contributors,https://ethereum.org/en/developers/docs/oracles/,仅列出处，正文及代码许可见原站,账本证明与现实事件,怎样把实物交接和账本记录联系起来,2026-12-17,200
+rabc9c1b02c32a73,理解用户需求,Understanding user needs,Government Digital Service,https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs,仅列出处，正文及代码许可见原站,现场研究与产品判断,现场提出的功能能解决实际问题吗,2026-12-17,200
+rdfe32d5b710a750,ARIA 创作实践指南,ARIA Authoring Practices Guide,W3C WAI,https://www.w3.org/WAI/ARIA/apg/,仅列出处，正文及代码许可见原站,把交互规范落实到设计系统,设计规范能否处理失败和中断,2026-12-17,200
+r10d827821d4fb9d,英国政府设计系统组件,Components,GOV.UK Design System,https://design-system.service.gov.uk/components/,仅列出处，正文及代码许可见原站,把交互规范落实到设计系统,设计规范能否处理失败和中断,2026-12-17,200
+r308b4e638e9ec0f,Diátaxis 文档组织框架,Documentation framework,Diátaxis · Daniele Procida,https://diataxis.fr/,仅列出处，正文及代码许可见原站,技术写作与开发者支持,新同事能否独立完成第一次接入,2026-12-17,200
+r1520ca84b69dd13,技术写作课程,Technical writing,Google,https://developers.google.com/tech-writing,仅列出处，正文及代码许可见原站,技术写作与开发者支持,新同事能否独立完成第一次接入,2026-12-17,200
+r68b13dcfd663380,软件交付绩效指标,Software delivery performance metrics,DORA,https://dora.dev/guides/dora-metrics-four-keys/,仅列出处，正文及代码许可见原站,工程管理与交付收益,交付收益是否足以支持下一步投入,2026-12-17,200
+r0e5ba6524c75ab0,OpenAI 模型目录,Models,OpenAI,https://developers.openai.com/api/docs/models,仅列出处，正文及代码许可见原站,给编程助手限定任务与验收,助手交出的补丁是否可验收,2026-12-17,200
+r26606ff148410b2,Claude Code 模型配置,Claude Code model configuration,Anthropic,https://code.claude.com/docs/en/model-config,仅列出处，正文及代码许可见原站,给编程助手限定任务与验收,助手交出的补丁是否可验收,2026-12-17,200
+rf67f8d69aa8ecc2,PostgreSQL 执行计划可视化工具,Explain PostgreSQL,Tensor Company,https://marketplace.visualstudio.com/items?itemName=TensorCompanyLtd.explain-postgresql,仅列出处，正文及代码许可见原站,PostgreSQL 的一致性与恢复,能否把数据恢复到承诺的时刻,2026-12-17,200
+r1ccc0d0c6788f47,Deep Lake 张量查询语言,Tensor Query Language,Deep Lake,https://docs.deeplake.ai/latest/core/advanced/tql/,仅列出处，正文及代码许可见原站,PostgreSQL 的一致性与恢复、搜索索引与相关性,能否把数据恢复到承诺的时刻 / 搜索怎样兼顾召回与准确性,2026-12-17,200

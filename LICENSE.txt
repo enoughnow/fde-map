@@ -1,0 +1,39 @@
+FDE前沿部署工程师 7.0
+原创部分的原样复用许可
+Copyright © 2026 enoughnow
+
+一、适用范围
+本声明仅涉及 enoughnow 有权许可的原创程序、界面、图标、教学表达和本项目的编排。允许个人和组织运行、学习、复制并原样再分发这些内容，包括商业用途。每份副本请保留署名、本许可、来源、随附通知和相关材料的许可入口。完整发行物中的其他作品分别适用其自身条款。
+
+二、原样使用
+可以原样托管、下载和分享发行包，按说明构建、压缩、签名及部署同一内容，在本地填写自己的项目标识、真实运营主体、公开联系方式和备案信息。允许平台为托管、传输、兼容和展示进行必要的技术处理。以上操作应保留学习内容、署名、许可和来源。运营者自行负责其账号、资质、备案与数据处理。不得借用原维护者的身份、账号或资质。
+
+三、保留的权利
+除上述许可或法律、适用平台条款另有规定外，未授予修改、翻译、改编本项目原创部分、制作衍生作品或发布改动版的权利。其他用途请向权利人另行取得许可。用户可以按 GitHub 服务条款查看、复制到站内分支和使用平台功能。学习者可使用和编辑自己的笔记、练习答案与项目提供的虚构练习数据。一般事实、方法、术语和依法无专有权的内容不受本声明限制。
+
+四、分别授权
+文献、文献译文、代码示例、第三方软件和单独署名材料按各自的条款使用。每篇文献的来源卡和随文许可说明了适用范围。在有权许可的范围内，文献译文、节选编辑与排版贡献按该篇标明的正文许可提供。要求相同方式共享的改编部分继续适用所列相同协议。另列的示例代码保留其代码许可。使用者可以按对应许可提取、修改和再分发这些材料，无须遵守本项目对原创部分的原样复用要求。本项目不对独立材料增加权利限制或数字锁。
+
+FDE Atlas 实训依据权利人对本项目编排和公开分发的专项授权收录。独立复用原仓库材料请遵循其原许可。授权范围和原声明见随附第三方通知。链接仅供访问原站，外部作品、名称、标志和商标的权利归相应权利人。与所提厂商或平台无官方合作或背书关系。
+
+五、使用提示
+教学案例采用虚构数据。课程和译文含人工智能生成或辅助整理的内容，可能有误。实际操作前请查阅最新版原始资料并在测试环境验证。在适用法律允许的范围内，本项目按现状提供，不作适用性、准确性或持续可用性保证。本声明不排除法律规定不得排除的责任或权利。
+
+Permission for unmodified reuse of original material
+
+1. Scope
+This permission covers only the original software, interface, icons, teaching expression and arrangement that enoughnow is entitled to license. Individuals and organizations may run, study, copy and redistribute these portions unchanged, including commercially. Preserve credit, this permission, sources, accompanying notices and access to applicable terms with each copy. Other works in the collection retain their individual terms.
+
+2. Operation
+You may host, download and share unchanged releases, rebuild, compress, sign and deploy the same content as documented, and enter your own project identifier, actual operator details, public contact and registration number. Necessary technical processing for platform hosting, transmission, compatibility and display is allowed. Keep content, attribution, licenses and sources intact. Operators are responsible for their accounts, qualifications, filings and data handling. Do not use the maintainer's identity, credentials or qualifications as your own.
+
+3. Reserved rights
+Except as permitted here, by law or by applicable platform terms, no right is granted to modify, translate or adapt the project's original portions, to create derivative works of them, or to distribute altered editions. Seek separate permission for other uses. Rights to view, fork and use GitHub features under the GitHub Terms of Service are preserved. Learners may use and edit their own notes, exercise answers and the fictional practice data supplied here. This permission places no restrictions on facts, methods, terminology or material outside exclusive rights.
+
+4. Separate permissions
+Readings, translations of readings, examples, software dependencies and individually credited materials follow their own terms. See each source card and its accompanying files. To the extent we can license our contributions to translation, selection and formatting of a reading, they are offered under the text license identified for that reading. ShareAlike contributions retain the indicated ShareAlike license. Separately licensed sample code keeps its code terms. You may extract, modify and redistribute such material as permitted by its own terms, free of this project's unchanged-copy condition. No extra restrictions or digital locks are imposed on independent works.
+
+The FDE Atlas exercises are included under project-specific permission from the rights holder to arrange and publicly distribute them. Independent reuse of the upstream materials is governed by their original license. The accompanying third-party notices record both scopes. External links provide directions only. External works, names, logos and marks belong to their owners. No vendor or platform affiliation or endorsement is implied.
+
+5. Use
+The teaching cases use fictional data. Lessons and translations include AI-generated or AI-assisted material and may contain errors. Consult current primary sources and verify real procedures in a test environment. To the extent allowed by law, this material is provided as is, without warranties of fitness, accuracy or continued availability. Mandatory rights and liabilities remain unaffected.

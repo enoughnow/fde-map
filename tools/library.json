@@ -1,0 +1,1371 @@
+{
+  "books": {
+    "afdfedb702569cd6": [
+      "Sentence-BERT：用孪生 BERT 网络生成句子嵌入",
+      "Sentence-BERT: Sentence Embeddings using Siamese BERT-Networks",
+      "arxiv.org",
+      null,
+      "g0"
+    ],
+    "e2657bb9cff262b4": [
+      "大语言模型同样是有效的嵌入模型：深入综述",
+      "LLMs are Also Effective Embedding Models: An In-depth Overview",
+      "arxiv.org",
+      null,
+      "g0"
+    ],
+    "5dd64e15cc7592b1": [
+      "Mamba：借助选择性状态空间实现线性时间序列建模",
+      "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+      "arxiv.org",
+      null,
+      "g0"
+    ],
+    "1f973029143721e9": [
+      "了解 RDB 快照",
+      "About RDB snapshots",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "4beee4af4b76bcf5": [
+      "了解 AOF 持久化",
+      "About AOF persistence",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "4474f4a5a18ecd61": [
+      "BigQuery 概览",
+      "BigQuery overview",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "43f2e2dead2fd638": [
+      "Compute Engine 概述",
+      "Compute Engine overview",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "98beece137b74d54": [
+      "Compute Engine 实例",
+      "Compute Engine instances",
+      "docs.cloud.google.com",
+      null,
+      "g1"
+    ],
+    "0e0f280d8177fdb5": [
+      "区域和可用区",
+      "Regions and zones",
+      "docs.cloud.google.com",
+      null,
+      "g1"
+    ],
+    "4facab347eb5f5de": [
+      "使用 Google Cloud 构建混合云和多云架构",
+      "Build hybrid and multicloud architectures using Google Cloud",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "4098ae11bfa400e8": [
+      "Cloud SQL 概览",
+      "Cloud SQL overview",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "9b0371e24f38f3c9": [
+      "函数概览",
+      "Functions overview",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "2fb2e1e0c016ef60": [
+      "Memorystore for Redis 内存管理最佳实践",
+      "Memory management best practices",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "5ea9cdfea42a441d": [
+      "结构化日志",
+      "Structured logging",
+      "cloud.google.com",
+      null,
+      "g0"
+    ],
+    "aea956d19a631750": [
+      "系统日志",
+      "System Logs",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "4d9ef939f559a397": [
+      "Kubernetes 系统组件的链路追踪",
+      "Traces For Kubernetes System Components",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "76f1319d904fa2d5": [
+      "客户端表单验证",
+      "Client-side form validation",
+      "developer.mozilla.org",
+      null,
+      "g0"
+    ],
+    "f36ae3fb058ef140": [
+      "跨源资源共享（CORS）",
+      "Cross-Origin Resource Sharing (CORS)",
+      "developer.mozilla.org",
+      null,
+      "g0"
+    ],
+    "17ca26b63a6041db": [
+      "内容安全策略",
+      "Content security policy",
+      "web.dev",
+      null,
+      "g7"
+    ],
+    "a3c6f3036a6ac0ca": [
+      "Web API 入门",
+      "Introduction to web APIs",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "036cd5a07f835254": [
+      "Fetch API",
+      "Fetch API",
+      "developer.mozilla.org",
+      null,
+      "g0"
+    ],
+    "85377d75117c5ae2": [
+      "使用 JavaScript 发起网络请求",
+      "Making network requests with JavaScript",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "f10cc26ad8cc531b": [
+      "使用 Fetch API",
+      "Using the Fetch API",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "a8260e269435115b": [
+      "HTTP 缓存",
+      "HTTP caching",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "5ec0e751dd3fcfc6": [
+      "HTTP 概览",
+      "Overview of HTTP",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "c0f5f9f7ec2f465d": [
+      "HTTP 标头",
+      "HTTP headers",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "610be2db9a01c044": [
+      "HTTP 请求方法",
+      "HTTP request methods",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "899a97576a361932": [
+      "HTTP 响应状态码",
+      "HTTP response status codes",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "a3f895a4342463c8": [
+      "页面是如何呈现的——浏览器的工作原理",
+      "Populating the page: how browsers work",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "6fc0f05540767a01": [
+      "Web 性能",
+      "Web performance",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "39ad091677675c73": [
+      "什么是浏览器开发者工具？",
+      "What are browser developer tools?",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "cba8f4ccd16c40a7": [
+      "Streams API（流 API）",
+      "Streams API",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "22fa457cb76d9afe": [
+      "WebSocket API（WebSockets）",
+      "WebSocket API (WebSockets)",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "3c83c6ef3dd22784": [
+      "使用 HTTP Cookie",
+      "Using HTTP cookies",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "d2395f5cd09e5e9b": [
+      "什么是 Web 服务器？",
+      "What is a web server?",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "57887a4a24c91683": [
+      "使用 JSON",
+      "Working with JSON",
+      "developer.mozilla.org",
+      null,
+      "g1"
+    ],
+    "c512e39c8122b793": [
+      "生成式 AI 的对抗性测试",
+      "Adversarial Testing for Generative AI",
+      "developers.google.com",
+      null,
+      "g1"
+    ],
+    "7c9005f85c8fa4e3": [
+      "分类中的准确率、召回率、精确率及相关指标",
+      "Classification: Accuracy, recall, precision, and related metrics",
+      "developers.google.com",
+      null,
+      "g1"
+    ],
+    "abeabc2e1e311d29": [
+      "结合文字与图片的多模态提示",
+      "Multimodal text and image prompting",
+      "developers.google.com",
+      null,
+      "g1"
+    ],
+    "cdeed18a34547700": [
+      "技术写作课程概览",
+      "Overview of technical writing courses",
+      "developers.google.com",
+      null,
+      "g1"
+    ],
+    "ae0fbd4b31786f79": [
+      "训练后量化",
+      "Post-training quantization",
+      "developers.google.com",
+      null,
+      "g1"
+    ],
+    "ec251d21998ac1e7": [
+      "生产环境中的机器学习系统：静态推理与动态推理",
+      "Production ML systems: Static versus dynamic inference",
+      "developers.google.com",
+      null,
+      "g1"
+    ],
+    "3317c14e51ce35ff": [
+      "Artifact Registry 概述",
+      "Artifact Registry overview",
+      "docs.cloud.google.com",
+      null,
+      "g1"
+    ],
+    "d59d1242b0eb39ba": [
+      "使用工作流构件存储和共享数据",
+      "Store and share data with workflow artifacts",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "c8066ae0d7f67719": [
+      "在变量中存储信息",
+      "Store information in variables",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "d90588c5864fb9cf": [
+      "理解 GitHub Actions",
+      "Understanding GitHub Actions",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "abf38f67f5bfce0c": [
+      "在 Google Kubernetes Engine（GKE）上为使用 GPU 的大语言模型推理工作负载配置自动扩缩的最佳实践",
+      "Best practices for autoscaling large language model (LLM) inference workloads with GPUs on Google Kubernetes Engine (GKE)",
+      "docs.cloud.google.com",
+      null,
+      "g1"
+    ],
+    "fcc1c8d112d2a11f": [
+      "管理 Google Cloud 中工作负载的流量与负载",
+      "Manage traffic and load for your workloads in Google Cloud",
+      "docs.cloud.google.com",
+      null,
+      "g1"
+    ],
+    "23f4c8d7047f42cd": [
+      "访问控制概览",
+      "Overview of access control",
+      "docs.cloud.google.com",
+      null,
+      "g1"
+    ],
+    "e71d716ce96cd979": [
+      "绑定挂载",
+      "Bind mounts",
+      "docs.docker.com",
+      null,
+      "g1"
+    ],
+    "d1637e3b90f0389d": [
+      "卷",
+      "Volumes",
+      "docs.docker.com",
+      null,
+      "g2"
+    ],
+    "3cbb6d8ffee89785": [
+      "Docker 镜像构建最佳实践",
+      "Building best practices",
+      "docs.docker.com",
+      null,
+      "g1"
+    ],
+    "033f31253772b73e": [
+      "容器网络概览",
+      "Networking overview",
+      "docs.docker.com",
+      null,
+      "g1"
+    ],
+    "dddebdd8853f3d89": [
+      "Docker Build 概述",
+      "Docker Build Overview",
+      "docs.docker.com",
+      null,
+      "g1"
+    ],
+    "af68ffd7b38816c1": [
+      "运行容器",
+      "Running containers",
+      "docs.docker.com",
+      null,
+      "g2"
+    ],
+    "98bb87ae015a50f1": [
+      "Docker 构建缓存",
+      "Docker build cache",
+      "docs.docker.com",
+      null,
+      "g1"
+    ],
+    "341ad40b8cb54ae9": [
+      "多阶段构建",
+      "Multi-stage builds",
+      "docs.docker.com",
+      null,
+      "g1"
+    ],
+    "8ec2b52ce3fca797": [
+      "关于 CITATION 引用文件",
+      "About CITATION files",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "98d50433f1b12643": [
+      "关于议题",
+      "About issues",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "e3cce1257acfa0b4": [
+      "关于 Projects",
+      "About Projects",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "bc285f66dbe392c8": [
+      "创建拉取请求",
+      "Creating a pull request",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "a5ae543794811184": [
+      "关于 GitHub 发行版",
+      "About releases",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "99a7346f64820fd5": [
+      "关于远程仓库",
+      "About remote repositories",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "1391bb8df12dac78": [
+      "管理仓库中的分支",
+      "Managing branches within your repository",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "351f0002834bc828": [
+      "管理远程仓库",
+      "Managing remote repositories",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "404890fbc1588710": [
+      "向远程仓库推送提交",
+      "Pushing commits to a remote repository",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "67c51dc142f678e1": [
+      "关于仓库",
+      "About repositories",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "1b1790c771279927": [
+      "你好，世界",
+      "Hello World",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "0f9a7e85baabdcef": [
+      "克隆仓库",
+      "Cloning a repository",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "043804397cad7be8": [
+      "仓库快速入门",
+      "Quickstart for repositories",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "5f35350e3539822d": [
+      "关于仓库的 README 文件",
+      "About the repository README file",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "22cfb02bfd0eabd0": [
+      "使用 Wiki 编写项目文档",
+      "Documenting your project with wikis",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "196e40abbf826169": [
+      "关于 Webhook",
+      "About webhooks",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "eccc4a52ea14a09a": [
+      "使用 Webhook 的最佳实践",
+      "Best practices for using webhooks",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "ab8f28c96980ee6b": [
+      "实现项目自动化",
+      "Automating your project",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "901c4d49cd70de9b": [
+      "从分叉仓库创建拉取请求",
+      "Creating a pull request from a fork",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "fcb87550efdc991d": [
+      "让他人更容易审查你的更改",
+      "Helping others review your changes",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "d67970c5044c6d4e": [
+      "REST API 入门",
+      "Getting started with the REST API",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "f0907b62e00a0dda": [
+      "GitHub CLI 快速入门",
+      "GitHub CLI quickstart",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "3b1ea10156e2fc9b": [
+      "GitHub REST API 快速入门",
+      "Quickstart for GitHub REST API",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "0c4b2404fd68127a": [
+      "让 Git 忽略文件",
+      "Ignoring files",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "4332b7dddf84c4d1": [
+      "管理标签",
+      "Managing labels",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "54ca827a1147a7fb": [
+      "重命名分支",
+      "Renaming a branch",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "cafe726b4e303bad": [
+      "使用命令行解决合并冲突",
+      "Resolving a merge conflict using the command line",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "09aa0bcbbb4aa42a": [
+      "为仓库贡献者制定指南",
+      "Setting guidelines for repository contributors",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "4e87a6074ce4c2e0": [
+      "在 GitHub Actions 中使用机密",
+      "Using secrets in GitHub Actions",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "54f0b41284b0224a": [
+      "验证 Webhook 投递",
+      "Validating webhook deliveries",
+      "docs.github.com",
+      null,
+      "g2"
+    ],
+    "dcff5d405c8a47fc": [
+      "3. 轻松介绍 Python",
+      "3. An Informal Introduction to Python",
+      "docs.python.org",
+      null,
+      "g2"
+    ],
+    "1d6819b6e05c5ae6": [
+      "6. 模块",
+      "6. Modules",
+      "docs.python.org",
+      null,
+      "g2"
+    ],
+    "5447a47212de42a7": [
+      "5. 数据结构",
+      "5. Data Structures",
+      "docs.python.org",
+      null,
+      "g2"
+    ],
+    "e0fee0d4dd753bc6": [
+      "内置函数",
+      "Built-in functions",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "8687f74540356d37": [
+      "8. 错误和异常",
+      "8. Errors and Exceptions",
+      "docs.python.org",
+      null,
+      "g2"
+    ],
+    "46da2dec76cbf946": [
+      "9. 类",
+      "9. Classes",
+      "docs.python.org",
+      null,
+      "g2"
+    ],
+    "2836dae1aec892b1": [
+      "dataclasses —— 数据类",
+      "dataclasses — Data Classes",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "32bb7a7ae00e979c": [
+      "typing —— 类型提示支持",
+      "typing — Support for type hints",
+      "docs.python.org",
+      null,
+      "g4"
+    ],
+    "eb33d36da592855b": [
+      "asyncio 异步 I/O",
+      "asyncio — Asynchronous I/O",
+      "docs.python.org",
+      null,
+      "g2"
+    ],
+    "b4280712d4e812c4": [
+      "Python 并发执行",
+      "Concurrent Execution",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "98aeb027e42688cc": [
+      "multiprocessing —— 基于进程的并行处理",
+      "multiprocessing — Process-based parallelism",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "d12fb59d225a8b49": [
+      "threading —— 基于线程的并行执行",
+      "threading — Thread-based parallelism",
+      "docs.python.org",
+      null,
+      "g4"
+    ],
+    "b6305e439d4a4ff8": [
+      "contextlib —— with 语句的上下文管理工具",
+      "contextlib — Utilities for with-statement contexts",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "e66b1645818199a8": [
+      "pathlib —— 面向对象的文件系统路径",
+      "pathlib — Object-oriented filesystem paths",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "152e237d233c2a81": [
+      "doctest —— 测试 Python 交互式示例",
+      "doctest — Test interactive Python examples",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "549e6e6ca1a25b50": [
+      "unittest —— 单元测试框架",
+      "unittest — Unit testing framework",
+      "docs.python.org",
+      null,
+      "g4"
+    ],
+    "02d619bbec9f28cb": [
+      "re —— 正则表达式操作",
+      "re — Regular expression operations",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "9e9b5b3906659428": [
+      "string —— 常用字符串操作",
+      "string — Common string operations",
+      "docs.python.org",
+      null,
+      "g3"
+    ],
+    "40edf3d734bc1164": [
+      "添加测试",
+      "Add a test",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "f32d20899ed83072": [
+      "数据竞争检测器",
+      "Data Race Detector",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "67b68bd22eaaf735": [
+      "诊断",
+      "Diagnostics",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "f4584009d13c6029": [
+      "Go Wiki · 表驱动测试",
+      "Go Wiki: TableDrivenTests",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "4c4d1d90f67cea3f": [
+      "取消正在进行的操作",
+      "Canceling in-progress operations",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "9f4585eb17376bb2": [
+      "Go 并发模式 · Context",
+      "Go Concurrency Patterns: Context",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "43a5b867bd337e5e": [
+      "Go 并发模式：流水线与取消",
+      "Go Concurrency Patterns: Pipelines and cancellation",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "95dd7c8f0774c7ef": [
+      "教程：使用 Go 和 Gin 开发 RESTful API",
+      "Tutorial: Developing a RESTful API with Go and Gin",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "b251a2fe66ae9f37": [
+      "编译并安装应用程序",
+      "Compile and install the application",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "e96cbcd95fded5a1": [
+      "defer、panic 与 recover",
+      "Defer, Panic, and Recover",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "ed948d384a331d6a": [
+      "Go 中的错误处理",
+      "Error handling and Go",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "2c35882d5c389d51": [
+      "使用 slog 记录结构化日志",
+      "Structured Logging with slog",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "d94c61e2b59f69bf": [
+      "Go 的 map 实战",
+      "Go maps in action",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "310e107da5e0415e": [
+      "教程 · Go 编程入门",
+      "Tutorial: Get started with Go",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "d2e3346738637265": [
+      "教程 · 创建 Go 模块",
+      "Tutorial: Create a Go module",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "15256f7486044839": [
+      "使用 Go 模块",
+      "Using Go Modules",
+      "go.dev",
+      null,
+      "g4"
+    ],
+    "fc28077d2610e43e": [
+      "Kubernetes 中的自动扩缩容",
+      "Autoscaling in Kubernetes",
+      "kubernetes.io",
+      null,
+      "g4"
+    ],
+    "3e97077d488e0874": [
+      "Pod 水平自动伸缩",
+      "Horizontal Pod Autoscaling",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "d3611dbebfbf83f8": [
+      "Pod 和容器的资源管理",
+      "Resource Management for Pods and Containers",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "f82fae6fe48c6fad": [
+      "StatefulSet 有状态工作负载",
+      "StatefulSets",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "8aec87dbdb962ad0": [
+      "Kubernetes 集群网络",
+      "Cluster Networking",
+      "kubernetes.io",
+      null,
+      "g4"
+    ],
+    "ca23283c5a9b1be1": [
+      "Gateway API",
+      "Gateway API",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "d8c8df3b9ddc3b0c": [
+      "Ingress（集群入站流量管理）",
+      "Ingress",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "02bcaed0f5e6e138": [
+      "ConfigMap 配置映射",
+      "ConfigMaps",
+      "kubernetes.io",
+      null,
+      "g4"
+    ],
+    "6ed556c1b6c30f14": [
+      "Pod",
+      "Pods",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "375b8ad3604c1685": [
+      "ReplicaSet（副本集）",
+      "ReplicaSet",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "d9a16560db2b044d": [
+      "Deployment",
+      "Deployments",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "bc994bade3e5e8be": [
+      "Job（作业）",
+      "Jobs",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "953450b4076f7de4": [
+      "网络策略",
+      "Network Policies",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "eceb960849e96838": [
+      "Kubernetes 概述",
+      "Overview",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "5445bee6c17b8734": [
+      "节点（Node）",
+      "Nodes",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "81b278b2be7dc0d9": [
+      "生产环境",
+      "Production environment",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "1ace81008526d10e": [
+      "执行滚动更新",
+      "Performing a Rolling Update",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "0b6c673c0c5977d8": [
+      "Kubernetes API",
+      "The Kubernetes API",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "d592b189846a155e": [
+      "资源监控工具",
+      "Tools for Monitoring Resources",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "193abbf64ff55985": [
+      "资源配额",
+      "Resource Quotas",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "38cc788d90235580": [
+      "Secret 敏感数据对象",
+      "Secrets",
+      "kubernetes.io",
+      null,
+      "g5"
+    ],
+    "d2ee308c23dc4fe3": [
+      "什么是模型上下文协议（MCP）？",
+      "What is the Model Context Protocol (MCP)?",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "172e80d748294bb7": [
+      "架构概览",
+      "Architecture overview",
+      "modelcontextprotocol.io",
+      null,
+      "g5"
+    ],
+    "dc61cc26c5dbbfd9": [
+      "了解 MCP 客户端",
+      "Understanding MCP clients",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "a76ca51de3c0e767": [
+      "了解 MCP 服务器",
+      "Understanding MCP servers",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "e7260110bd7ea8a7": [
+      "连接本地 MCP 服务器",
+      "Connect to local MCP servers",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "f5df55079df23b9b": [
+      "连接远程 MCP 服务器",
+      "Connect to remote MCP Servers",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "f0c7f3a72443238f": [
+      "构建 MCP 客户端",
+      "Build an MCP client",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "837f5581b7a08770": [
+      "构建 MCP 服务器",
+      "Build an MCP server",
+      "modelcontextprotocol.io",
+      null,
+      "g6"
+    ],
+    "0b75b69d1c720e29": [
+      "11.2. 索引类型",
+      "11.2. Index Types",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "2dc64250bc18bc92": [
+      "51.5. 规划器与优化器",
+      "51.5. Planner/Optimizer",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "e6cd546103c51328": [
+      "13.1. 简介",
+      "13.1. Introduction",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "92ca41586e78d3f1": [
+      "3.4. 事务",
+      "3.4. Transactions",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "cffd5452eff0cf31": [
+      "5.5. 约束",
+      "5.5. Constraints",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "20f27b82b8938c83": [
+      "5.9. 权限",
+      "5.9. Privileges",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "5c67bfcbc56763a8": [
+      "14.1. 使用 EXPLAIN",
+      "14.1. Using EXPLAIN",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "e198cbb7398fa424": [
+      "F.34. pg_stat_statements — 跟踪 SQL 规划和执行统计信息",
+      "F.34. pg_stat_statements — track statistics of SQL planning and execution",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "5c0c4c90ad54224e": [
+      "14.4. 向数据库填充数据",
+      "14.4. Populating a Database",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "3d325a0e55844f02": [
+      "COPY",
+      "COPY",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "f1b3da55ebd5ac33": [
+      "19.8. 错误报告和日志记录",
+      "19.8. Error Reporting and Logging",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "0485c93252136104": [
+      "24.1. 例行清理",
+      "24.1. Routine Vacuuming",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "a019e1f110d57568": [
+      "2.2. 基本概念",
+      "2.2. Concepts",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "9c68b3fe74f96997": [
+      "5.1. 表的基础知识",
+      "5.1. Table Basics",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "f0e4e317a0cc95ff": [
+      "2.5. 查询表",
+      "2.5. Querying a Table",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "b53c08444749a8dd": [
+      "SELECT",
+      "SELECT",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "7a7941785f095e4d": [
+      "2.6. 表之间的连接",
+      "2.6. Joins Between Tables",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "03607eec7dc9cb75": [
+      "7.2. 表表达式",
+      "7.2. Table Expressions",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "72a31cc3f01629dc": [
+      "28.3. 预写日志（WAL）",
+      "28.3. Write-Ahead Logging (WAL)",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "43d6cb70ef46a3d7": [
+      "pg_dump",
+      "pg_dump",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "efe13d7e9f7badda": [
+      "pg_restore",
+      "pg_restore",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "05c8330b062b614b": [
+      "pg_verifybackup",
+      "pg_verifybackup",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "dd8b8cfb0e56cdae": [
+      "5.11. 模式",
+      "5.11. Schemas",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "18e1e9ec44c470fe": [
+      "5.8. 修改表",
+      "5.8. Modifying Tables",
+      "postgresql.org",
+      null,
+      "g6"
+    ],
+    "763db8476003706e": [
+      "7.4. 组合查询（UNION、INTERSECT、EXCEPT）",
+      "7.4. Combining Queries (UNION, INTERSECT, EXCEPT)",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "f2833b3bfc5642cb": [
+      "7.8. WITH 查询（公用表表达式）",
+      "7.8. WITH Queries (Common Table Expressions)",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "8124a271abefc70c": [
+      "9.25. 子查询表达式",
+      "9.25. Subquery Expressions",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "6e8103a553dbe053": [
+      "9.7. 模式匹配",
+      "9.7. Pattern Matching",
+      "postgresql.org",
+      null,
+      "g7"
+    ],
+    "56bd157c9dc60964": [
+      "在服务器上启用 HTTPS",
+      "Enable HTTPS on your servers",
+      "web.dev",
+      null,
+      "g7"
+    ],
+    "1991e47bde83fc37": [
+      "Service Worker",
+      "Service workers",
+      "web.dev",
+      null,
+      "g7"
+    ]
+  },
+  "bins": {
+    "g0": [
+      239925,
+      963439,
+      "18kwj9s",
+      3,
+      36,
+      319455,
+      "7479c0b176b6c062ba9101a3ebad16f0eaab494cabef628428f7a7866a569af9"
+    ],
+    "g1": [
+      228935,
+      939185,
+      "fgsel",
+      3,
+      319527,
+      307084,
+      "75e57515541b4c0f80cf6e5d6b17699d4cfff7f69d64571eb8177a0c999fc478"
+    ],
+    "g2": [
+      195095,
+      845875,
+      "1npeerx",
+      3,
+      626647,
+      262817,
+      "8417e3d953280510b2dc821640922ccc0a0974b9dd283285086de0cbdcf3932a"
+    ],
+    "g3": [
+      224543,
+      965842,
+      "tdx7qb",
+      3,
+      889500,
+      300100,
+      "b9b510abea0ea0e26e174e15207eabbe4d690d10253917cf3b51a592686d787e"
+    ],
+    "g4": [
+      210683,
+      899070,
+      "dcfept",
+      3,
+      1189636,
+      277366,
+      "fb7c21d7d11f501926dd2adce26b665cce9f48dd1fecbf28f277e210473c312f"
+    ],
+    "g5": [
+      218063,
+      900993,
+      "172udps",
+      3,
+      1467038,
+      298784,
+      "9b4e68b84dd2179046c17c62d833404c1dbb32890b5b4d12ab512c35735b9b25"
+    ],
+    "g6": [
+      203811,
+      935002,
+      "1un0rct",
+      4,
+      1765858,
+      276811,
+      "0c409af48ea7eb038bfcb9951ca60d08735769ea90f8eb75c912e5df7dd10578"
+    ],
+    "g7": [
+      172096,
+      695388,
+      "1xct9tq",
+      4,
+      2042705,
+      233581,
+      "b2ffc2343f9888ca0e6a844ffe1a5163b22d4a43aaed50f00da549e5f33f630e"
+    ],
+    "g8": [
+      22390,
+      225849,
+      "bdllit",
+      4,
+      2276322,
+      44995,
+      "88d9b506a5a49b666521b239ccbd41d177c012a680d64ae38354457d056c7f86"
+    ]
+  },
+  "li": {
+    "CC-BY-4.0": "g8",
+    "CC-BY-SA-4.0": "g8",
+    "Apache-2.0": "g8",
+    "Google-Documentation-notice": "g8",
+    "CC-BY-SA-2.5": "g8",
+    "Docker": "g8",
+    "GitHub": "g8",
+    "GitHub-Code": "g8",
+    "GitHub-REST": "g8",
+    "Python": "g8",
+    "Go-BSD-LICENSE": "g8",
+    "Go-site": "g8",
+    "Kubernetes": "g8",
+    "Model-Context-Protocol": "g8",
+    "PostgreSQL": "g8",
+    "MDN-Samples": "g8",
+    "Docker-CLI": "g8",
+    "Docker-CLI-NOTICE": "g8",
+    "PSF-Notice": "g8"
+  },
+  "arch": {
+    "sig": "docs-cb5c46ced4c68aab"
+  }
+}

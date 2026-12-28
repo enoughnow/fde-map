@@ -1,0 +1,7 @@
+Python Software Foundation License Version 2
+Copyright © 2001 Python Software Foundation; All Rights Reserved
+https://docs.python.org/3/license.html
+
+This edition retains the original English text, adds AI-assisted Chinese translation and rearranges the material into pages with an offline table of contents. Some stand-alone media and quotations are left at the source. Examples and recipes also carry the Zero-Clause BSD option indicated in the Python documentation. Read the full terms in Python.txt.
+
+本版将英文文档与 AI 辅助翻译的中文内容对照排版，添加分页和目录，部分媒体、独立引文请查阅原站。示例及配方另有 0BSD 选项。完整条款见 Python.txt。

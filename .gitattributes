@@ -1,0 +1,6 @@
+* -text
+static/** linguist-generated=true
+*.bin binary
+*.png binary
+*.csv linguist-generated=true
+*.json linguist-generated=true

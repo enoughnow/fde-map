@@ -1,0 +1,96 @@
+﻿主线课程,主课标识,子项,主题标识,主题,Topic,推荐先读
+前沿部署工程师的交付对象,ad9bcd4311d6,1,p5f93c991f3e,从一张交班单界定交付,Define delivery from a shift log,前沿部署工程师的交付对象
+前沿部署工程师的交付对象,ad9bcd4311d6,2,p064ebf63aa0,同一故障的两种工作视角,Two perspectives on a single failure,前沿部署工程师的交付对象 / 从一张交班单界定交付
+给试点划一条可执行的授权线,n.mandate.a,1,p723c2f7a674,给工具设置明确的使用边界,Specify tool-use boundaries,给试点划一条可执行的授权线
+给试点划一条可执行的授权线,n.mandate.a,2,pd22499bfe0e,审核演练 1 · 设定只读边界,Review 1 · Establish read-only scope,给试点划一条可执行的授权线 / 给工具设置明确的使用边界
+如何判断 FDE 的职责层级,acd215ab9e4e,1,p13432df0374,团队归属怎样影响交付,How reporting lines shape delivery,如何判断 FDE 的职责层级
+如何判断 FDE 的职责层级,acd215ab9e4e,2,p84bc3d6c7a1,岗位判断的四个常见问题,Four questions about the role,如何判断 FDE 的职责层级 / 团队归属怎样影响交付
+从开发或实施岗位转向 FDE,a903ba01c093,1,p3c7c87b5f81,面试时判断自己能承担什么,Find out what you will actually own,从开发或实施岗位转向 FDE
+从开发或实施岗位转向 FDE,a903ba01c093,2,pfd76548142f,转岗时怎样使用办公助手,Use an office assistant while changing roles,从开发或实施岗位转向 FDE / 面试时判断自己能承担什么
+从开发或实施岗位转向 FDE,a903ba01c093,3,p50c0f2a9ab4,十二周完成一个转岗作品,Build a career-transition portfolio in twelve weeks,从开发或实施岗位转向 FDE / 转岗时怎样使用办公助手
+Delta 与现场工程协作,a56a3a838b24,1,pfeffbadac66,平台、工具和伙伴如何协作,"Choosing platform, tool and partner responsibilities",Delta 与现场工程协作
+把叫停权交给现场,n.mandate.b,1,p63016a86511,让教练依据证据给反馈,Ask a coach to review evidence,把叫停权交给现场
+驻场观察与共同设计,a94b92a50ead,1,p0fad3787aca,发现系统以外的工作,Find invisible work,驻场观察与共同设计
+驻场观察与共同设计,a94b92a50ead,2,p5fbe26c951e,审核演练 2 · 跟着审核员走一遍,Review 2 · Observe the reviewer,驻场观察与共同设计 / 发现系统以外的工作
+四种编号对应四种事实,n.workflow.a,1,pf259abb4536,WorkBuddy 如何整理跨班组信息,Using WorkBuddy for cross-shift summaries,四种编号对应四种事实
+企业流程与例外路径,abf40b9edc7a,1,p8145ba78d0d,驻场、演示与定制的常见盲点,Blind spots in field assignments,企业流程与例外路径
+订单、明细与履约建模,ac61cd3852b5,1,p537c5067728,审核演练 4 · 让规则有据可查,Review 4 · Make rules traceable,订单、明细与履约建模
+把跨班退回放进流程图,n.workflow.b,1,paff0dc01a68,画清数据从哪里来、到哪里去,Trace inbound and outbound data,把跨班退回放进流程图
+利益相关者与冲突处理,a1a63abf9b6d,1,pd0c8842a598,识别使用阻力背后的代价,Understand reluctance to adopt,利益相关者与冲突处理
+把抱怨变成可验证的需求,af6a3e59e20b,1,p2534d10c6d6,访谈中怎样追到实际代价,Interview for the real cost,把抱怨变成可验证的需求
+把“已完成”拆成两个视图,n.discovery.a,1,p6a0e4b5c3a9,让演示回答业务人员的疑问,Demonstrate a decision the user cares about,把“已完成”拆成两个视图
+把“已完成”拆成两个视图,n.discovery.a,2,pdb0a2ed223a,给 Miora 一份能验收的创意简报,A testable creative brief for Miora,把“已完成”拆成两个视图 / 让演示回答业务人员的疑问
+需求探索与试点边界,ac631a70e048,1,p9f10e8b8935,教育场景中的共创试验,Co-design a teaching support trial,需求探索与试点边界
+需求探索与试点边界,ac631a70e048,2,p5e733527baf,用 PEV 让试点逐步拿出证据,Build evidence through PEV,需求探索与试点边界 / 教育场景中的共创试验
+交付范围、速度与质量,abd1d1c8d427,1,pd51391d4cb4,变更请求如何进入本期范围,Manage a scope change,交付范围、速度与质量
+安排实施顺序,a4037e452e52,1,pfce33498273,在多个需求中选择先做的一项,Choose the next use case,安排实施顺序
+让验收条件带上截止时点,n.discovery.b,1,p363190fbedb,把“好用”改成可复测的条件,Make usability claims reproducible,让验收条件带上截止时点
+首次见效时间,a90c3ae8e0ed,1,peed7567345e,审核演练 3 · 决定试点值不值得做,Review 3 · Justify a pilot,首次见效时间
+商业判断与机会成本,a86501ec34eb,1,pab73300eeef,从采购到重复使用,From procurement to repeat use,商业判断与机会成本
+找出总数第一次被放大的地方,n.investigation.a,1,p10ce797fce7,审核演练 5 · 回放四行账单,Review 5 · Replay four invoice lines,找出总数第一次被放大的地方
+数据工程与数据血缘,a1d7d1de01ed,1,p6cfe1cde65e,给每个结论附上可信来源,Keep provenance with every claim,数据工程与数据血缘
+对账中的数据结构与算法,a0ad840e9401,1,p4865f45c638,编写可独立运行的对账技能,Write a self-contained reconciliation skill,对账中的数据结构与算法
+让结算差异带着方向,n.investigation.b,1,p55db585d70f,用 ADP Claw 生成可核对的销售简报,Produce a verifiable sales brief with ADP Claw,让结算差异带着方向
+分开承诺“已记录”和“已通知”,n.design.a,1,pfee64d82878,把使用、管理与托管拆开看,"Separate user, admin and hosted execution",分开承诺“已记录”和“已通知”
+分开承诺“已记录”和“已通知”,n.design.a,2,paf52afd6cb0,项目卡住时先问什么,Questions for a stalled project,分开承诺“已记录”和“已通知” / 把使用、管理与托管拆开看
+后端服务的职责边界,a69e517eb1bf,1,p62a20921a6f,在 ADP 中划分应用能力,Separating responsibilities in ADP,后端服务的职责边界
+后端服务的职责边界,a69e517eb1bf,2,pc9c196001ad,一张 ADP 应用设计表,An ADP application design sheet,后端服务的职责边界 / 在 ADP 中划分应用能力
+选择云区域和服务形态,a117a27ed847,1,peba89c5b165,选择部署位置时先追踪数据,Follow the data before choosing deployment,选择云区域和服务形态
+隐私、用途与保留期限,ae3c0400d46d,1,p19c0c418a2a,分享经验之前先约定使用方式,Agree how shared experience will be used,隐私、用途与保留期限
+用反转条件检验选型,n.design.b,1,p50faa06e149,从失败代价倒推应用结构,Choose architecture from the cost of error,用反转条件检验选型
+给第一条可运行链路配一份金样本,n.prototype.a,1,p63c5b5d39f3,四小时交付一次可复测的小试点,A four-hour testable pilot,给第一条可运行链路配一份金样本
+用 Python 处理业务输入,a3b2d6b77a3a,1,p1da9f5e8244,从一份虚构日报开始,Start with a fictional daily report,用 Python 处理业务输入
+前端是业务状态的窗口,a371f6533e21,1,pab9485fc0fa,用 Ardot 对齐设计与实现,Align design and implementation in Ardot,前端是业务状态的窗口
+离线盘点时怎样让人放心离开页面,n.prototype.b,1,p8448f15923f,审核演练 6 · 让错误推动产品变化,Review 6 · Turn a failure into a change,离线盘点时怎样让人放心离开页面
+用验收约束氛围编程,aebcfefedb55,1,p93469aa4f8b,用 WorkBuddy Code 做一次小修复,A bounded fix with WorkBuddy Code,用验收约束氛围编程
+给重发和更正两把不同的钥匙,n.integration.a,1,p6120a53ff90,交付能被别人维护的连接器,Hand over a maintainable connector,给重发和更正两把不同的钥匙
+接入遗留系统,a2052ebc6628,1,p0851c073651,用只读连接器查询库存,Look up stock through a read-only connector,接入遗留系统
+用同一张表协调两代接口,n.integration.b,1,pbfff016ef70,WMA 运行记录和用量核对,Reconciling WMA runs and usage,用同一张表协调两代接口
+可恢复的数据管道,abc336521039,1,pfe93fbf566e,定时任务也需要负责人,Ownership of scheduled work,可恢复的数据管道
+AI 工程的交付边界,aef815e26bfc,1,pa2ddc823c26,给 AI 选一件合适的工作,Choose a suitable job for AI,AI 工程的交付边界
+先确定问题问的是哪一天,n.intelligence.a,1,p679b2fdbdfa,语言模型如何参与实际工作,From language generation to business actions,先确定问题问的是哪一天
+上下文工程与证据选择,a152d2ac8a0c,1,paa9fa38348a,为每条上下文分配用途,Give each context item a purpose,上下文工程与证据选择
+向量数据库与元数据过滤,a03f9cdd2f64,1,p6a0a2a39df6,知识、连接器和技能如何协作,"Combine knowledge, connectors and skills",向量数据库与元数据过滤
+检索增强生成（RAG）,a8b02681fe1a,1,p46685c9125f,在 ADP 中试做带出处的知识助手,Build a source-backed knowledge assistant,检索增强生成（RAG）
+提示词设计与边界样例,ad31dca8ddbc,1,pe151c707ba8,让提示词有可检查的输出,Make prompt output inspectable,提示词设计与边界样例
+提示词设计与边界样例,ad31dca8ddbc,2,pe1dab933706,用对照实验调整提示词,Tune prompts through a controlled comparison,提示词设计与边界样例 / 让提示词有可检查的输出
+给检索和回答分别记分,n.intelligence.b,1,pee92a197e82,分开检验检索与回答,Evaluate retrieval separately from generation,给检索和回答分别记分
+建立可回放的评测流水线,a74df0490d51,1,p479ddead2cc,把调试记录变成回归用例,Turn a debug trace into a regression case,建立可回放的评测流水线
+把批准绑定到可核对的草稿,n.delegation.a,1,pa20bddefdd9,在审批链里区分发起与批准,Separate request and approval,把批准绑定到可核对的草稿
+把批准绑定到可核对的草稿,n.delegation.a,2,p0f098a0ce66,组装一位有限职责的岗位助手,Build a narrowly scoped role assistant,把批准绑定到可核对的草稿 / 在审批链里区分发起与批准
+能执行任务的 AI 智能体,a2f069fd49a6,1,p6abf1f213bb,智能体运行框架（Harness）的职责,What an agent harness controls,能执行任务的 AI 智能体
+工具调用与函数契约,ab742d2e69c0,1,pfadb91c1c50,选择技能还是自己编写,Adopt or write a skill,工具调用与函数契约
+模型上下文协议（MCP）,af9ec49d7bca,1,p5356ccb5bf0,连接 MCP 时谁在代表谁,Identity delegation for MCP connections,模型上下文协议（MCP）
+记忆、工作状态与业务记录,a05a18910953,1,p6bc5780d8fd,应用变量与长期记忆的边界,Application variables and persistent memory,记忆、工作状态与业务记录
+工具超时之后怎样继续,n.delegation.b,1,p78ff8efc220,执行循环为什么要有退出条件,Stopping an execution loop,工具超时之后怎样继续
+工具超时之后怎样继续,n.delegation.b,2,pff65f5e5e60,让智能体知道何时该停,Give an agent clear completion rules,工具超时之后怎样继续 / 执行循环为什么要有退出条件
+工作流与智能体架构,a642f2705da5,1,pb13e606e375,在工作流、多智能体与 Claw 之间选择,"Choose a workflow, multiple agents or Claw",工作流与智能体架构
+工作流与智能体架构,a642f2705da5,2,pbb8e180f775,给售后服务设计可排查的流程,Build a traceable support workflow,工作流与智能体架构 / 在工作流、多智能体与 Claw 之间选择
+多智能体之间的交接,aeda732f03a7,1,pc8be8047bf6,让多智能体合作写提案,Coauthor a proposal with multiple agents,多智能体之间的交接
+多智能体之间的交接,aeda732f03a7,2,p1dd014657ef,减少协作中的信息损失,Reduce information loss across agents,多智能体之间的交接 / 让多智能体合作写提案
+OpenClaw 的工具范围,accd9c5ce61c,1,p99067a00e20,办公助手的五个排查入口,Five checks for an office assistant,OpenClaw 的工具范围
+调试智能体的决策链,a752fd3512db,1,p1e23a2be7b9,找出工作流中最早偏离的节点,Locate the first divergent workflow step,调试智能体的决策链
+AI 治理与责任分配,a4f5b475526f,1,pde233b86fbc,把治理要求落实到一次调用,Apply governance to one request,AI 治理与责任分配
+用两座仓库验证一条权限规则,n.assurance.a,1,p878254337db,把护栏放到输入、行动和输出,"Place guardrails around input, action and output",用两座仓库验证一条权限规则
+用户身份与服务身份,aa0ed56aa1da,1,p251e48f236b,成员从入职到离岗,Membership from onboarding to departure,用户身份与服务身份
+API 的对象和字段授权,a636f864fc22,1,pbde9d249104,为岗位发布恰当的能力,Roll out capabilities by role,API 的对象和字段授权
+检查修复是否改变相邻规则,n.assurance.b,1,p0569c2bfbd1,评测达标之后还要看什么,Look beyond an aggregate evaluation score,检查修复是否改变相邻规则
+用户验收测试（UAT）,a9bc86e6aec7,1,p9e41b193d4e,用 L0 至 L4 判断项目走到哪一步,Locate a project on a five-level scale,用户验收测试（UAT）
+DevSecOps 中的安全检查,ae24375a5c35,1,p1a1a2d615d2,一次追溯需要哪些日志,Logs for reconstructing a change,DevSecOps 中的安全检查
+把提示词当作可发布的版本,a242b6f94a6e,1,p9604ff21e3d,从草稿到可回退的发布,From draft to reversible release,把提示词当作可发布的版本
+把业务积压写进放量条件,n.rollout.a,1,p69310556760,八项发布证据,Eight pieces of release evidence,把业务积压写进放量条件
+开发与运维共享交付责任,a11f8a43f83e,1,p88469fd29cf,审核演练 7 · 整理可复跑规程,Review 7 · Document a repeatable procedure,开发与运维共享交付责任
+用可观测性定位等待点,aaf33785b378,1,p3b413a8ed00,管理后台与 WMA 的四个排查问题,Four admin and WMA checks,用可观测性定位等待点
+回退时查清谁还在写新格式,n.rollout.b,1,p790ab1c4691,人工接管需要带走哪些信息,Design an effective human handoff,回退时查清谁还在写新格式
+从节省时间里扣掉转移的工作,n.outcomes.a,1,p6a64ff3c6d2,把使用指标与审计证据配对,Connect adoption metrics to audit evidence,从节省时间里扣掉转移的工作
+衡量 AI 投入与回报,a2171437a97d,1,p165fa38d6c3,复用什么时候值得投入,When reuse pays for itself,衡量 AI 投入与回报
+向管理层提出可决策的建议,aecf39e3b8a3,1,p0e63afd6792,审核演练 9 · 汇报与扩展决定,Review 9 · Present an expansion decision,向管理层提出可决策的建议
+上线后的运行与维护,abae0127c18c,1,p3b1cc3c99e4,在智能工作台组织多种应用,Arrange applications in a team workspace,上线后的运行与维护
+能交给下一班使用的技术文档,aa668cc332ef,1,pd9b66149b07,为知识选择合适的载体,Choose the right knowledge format,能交给下一班使用的技术文档
+做一次作者缺席的交接,n.outcomes.b,1,pb2c981e1481,把学习结果带回工作现场,Return to the workplace with a specific test,做一次作者缺席的交接
+做一次作者缺席的交接,n.outcomes.b,2,p71954b82a60,转岗后的第一次复盘,Review the first week in a new role,做一次作者缺席的交接 / 把学习结果带回工作现场
+责任移交与职责分工,af223dc025c1,1,p5a22efe83cd,从首个门店扩到第二家,Expand from one store to a second,责任移交与职责分工
+从现场反馈走到产品改进,a516d9a8955f,1,p29bd2ab8582,审核演练 8 · 迁移到另一类结算,Review 8 · Transfer to another settlement type,从现场反馈走到产品改进
+把咨询交付沉淀为产品能力,a85e3428ed27,1,p8f14cd458c0,从客户经验提炼可复用资产,Extract a reusable asset from field experience,把咨询交付沉淀为产品能力
+把咨询交付沉淀为产品能力,a85e3428ed27,2,pbcfc4b84282,怎样判断经验值得进入共享库,When should experience enter a shared library?,把咨询交付沉淀为产品能力 / 从客户经验提炼可复用资产
+把咨询交付沉淀为产品能力,a85e3428ed27,3,p6b641b077b0,资产库从一次真实复用起步,Start a library with one real reuse,把咨询交付沉淀为产品能力 / 怎样判断经验值得进入共享库

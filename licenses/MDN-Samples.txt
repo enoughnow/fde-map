@@ -1,0 +1,5 @@
+MDN Web Docs · Mozilla Contributors
+https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Attrib_copyright_license
+
+独立的 MDN 示例代码由作者原站提供。本文库不对这些示例重新授权。
+Standalone MDN code examples are available from the publisher. No rights in those examples are granted here.
