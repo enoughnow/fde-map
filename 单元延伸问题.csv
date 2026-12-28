@@ -1,4 +1,4 @@
-﻿路线,单元,共读文献,Article,原文入口,站内定位,段落或章节,单元问题,Question
+﻿路线,单元,单元延伸文献,Article,原文入口,站内定位,段落或章节,单元问题,Question
 从数据表示到程序执行,从源文件追到运行中的指令,Android 应用二进制接口,Android ABIs,https://developer.android.com/ndk/guides/abis,#learn/adc1c1095b2b,,同一份程序能在两台处理器上直接运行吗？查清编译目标再回答。,Can one executable run on both processors? Check the compilation target first.
 从数据表示到程序执行,同一串位如何表达数值和标志,用 struct 解释二进制数据,struct — Interpret bytes as packed binary data,https://docs.python.org/3/library/struct.html,#learn/a4d074a8c91b,,一段库存报文的字节没变，读出的数量为何可能不同？,How can identical bytes in a stock message produce different quantities?
 从数据表示到程序执行,让执行单元共享正确的数据,进程与线程概览,Processes and threads overview,https://developer.android.com/guide/components/processes-and-threads,#learn/a8e5bbeb458a,Threads,把界面更新和耗时查询放在一起时，谁在等待谁？,"When a screen update shares a thread with a slow query, which operation waits?"

@@ -1,12 +1,12 @@
 {
-  "revision": "ef3747926cb904d1",
+  "revision": "60dc7bb92061b1d8",
   "project": "FDE前沿部署工程师",
   "maintainer": "enoughnow",
   "date": "2026-12-17",
   "scope": [
     {
       "component": "Project-owned program, diagrams, course expression, layout and documentation",
-      "terms": "LicenseRef-FDE-Unmodified-7.1",
+      "terms": "LicenseRef-FDE-Unmodified-7.2",
       "notice": "LICENSE.txt",
       "excludes": [
         "listed software",
@@ -63,6 +63,24 @@
       "register": "技术文献短引与出处.csv"
     },
     {
+      "component": "FDE topic explanations and practice cases",
+      "count": 8895,
+      "terms": "Original notes and examples. Linked sources remain with their publishers.",
+      "register": "知识点精读与出处.csv"
+    },
+    {
+      "component": "Technical reference appendix for integrated delivery lessons",
+      "count": 143,
+      "terms": "Linked references with project-written guides. Paired passages come from the existing reading collection under the individual licenses listed in the appendix.",
+      "register": "主线技术参考附录.csv"
+    },
+    {
+      "component": "On-device PDF cross-references",
+      "count": 923,
+      "terms": "Study prompts with page numbers only. No PDF text is redistributed.",
+      "register": "知识点讲义对照.csv"
+    },
+    {
       "component": "On-device PDF passage locator",
       "count": 95,
       "register": "课程页码索引.csv",
@@ -85,8 +103,8 @@
         "licenses/pako.txt",
         "licenses/pako-Zlib.txt"
       ],
-      "artifact": "static/course.8f568c869de2.js",
-      "artifactSHA256": "8f568c869de2a59a9cb83bb458ad611bcebb89197f20a192fa7c618c60eed999",
+      "artifact": "static/course.3467da677d2f.js",
+      "artifactSHA256": "3467da677d2f0aeb5d2894db3d8049c6a88352908dbaf7332de259441c752320",
       "component": "lib/inflate"
     },
     {
@@ -103,8 +121,8 @@
       "notices": [
         "licenses/compiler-MIT.txt"
       ],
-      "artifact": "static/course.8f568c869de2.js",
-      "artifactSHA256": "8f568c869de2a59a9cb83bb458ad611bcebb89197f20a192fa7c618c60eed999",
+      "artifact": "static/course.3467da677d2f.js",
+      "artifactSHA256": "3467da677d2f0aeb5d2894db3d8049c6a88352908dbaf7332de259441c752320",
       "component": "FDE.render"
     },
     {
@@ -131,8 +149,8 @@
     }
   ],
   "licenses": {
-    "LICENSE.txt": "0d5764adb4888cdf12c39a3a6eeca16ead03eb254b08dbbbc9d0b400547200ce",
-    "THIRD_PARTY_NOTICES.txt": "fd18fdda686c0cab770548d6bdba4b77dab0334451984120c7aa0e31d9a4b49a",
+    "LICENSE.txt": "3e08f9ebf94c80be7c3661cf8e3e6297ef2ebda533aa08f1078a4ea171031f46",
+    "THIRD_PARTY_NOTICES.txt": "5a929e155def187e7d30a281ab9a9de316e6350bbed37fe9ac695346e062a23a",
     "Atlas专项说明.txt": "a8318a4b808e314d4925affb8c9eee1c21c384c3250f6bff04acb0ba984deff7",
     "Atlas逐项来源.csv": "4d92ab7eaa90b5a9d110b7207488e0e65ce5bc2cae107c69bef0420878abca2c",
     "文献收录与许可.csv": "12cfb411530f2c00e2681a9ba5e66d3c587413018f86eaec324c0465653081e7",
@@ -3861,10 +3879,13 @@
       "partial": false
     }
   ],
-  "readerEdition": "7.1",
+  "readerEdition": "7.2",
+  "libraryRevision": "ef3747926cb904d1",
   "guides": {
     "register": "阅读指引.csv",
-    "units": "专题单元共读.csv",
+    "units": "单元延伸问题.csv",
+    "topics": "知识点精读与出处.csv",
+    "references": "主线技术参考附录.csv",
     "text": "Notes written for this project. Quoted works retain their own terms."
   },
   "readerDate": "2026-12-28"

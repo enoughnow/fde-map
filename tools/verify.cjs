@@ -1,5 +1,5 @@
 'use strict'
-// A local, read-only integrity check for a 7.1 distribution. No account or network.
+// A local, read-only integrity check for a 7.2 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
@@ -48,6 +48,7 @@ function moduleBody(id){
 const decode=v=>JSON.parse(z.inflateSync(Buffer.from(v,'base64')))
 const table=decode(moduleBody('index'))
 const volumes=files.filter(r=>/^static\/routes-/.test(r[0])).map(([k])=>read(k))
+const oldReasons=decode(moduleBody('main')).reason72
 const unique=new Set(),content=new Map(),units=new Map()
 for(const route of table.r){
  const vals=route.s===table.r[0].s?[moduleBody('main')]:volumes.map(v=>v[route.s]).filter(Boolean)
@@ -83,9 +84,18 @@ for(const row of Object.values(gov)){
  if(row.credit)assert(row.license&&/^https:\/\//.test(row.rights))
 }
 let spans=0,shared=0,refs=0
-for(const [id,v]of Object.entries(pdf)){
+const usedAdjacent=new Set(),attached=Object.entries(evidence.supp)
+assert.equal(attached.length,meta.guide.handoutLessons)
+let totalAttached=0
+for(const [id,refs] of attached){
+ assert(unique.has(id)&&new Set(refs).size===refs.length,id)
+ for(const k of refs){assert(evidence.adjacent[k]);usedAdjacent.add(k);totalAttached++}
+}
+assert.equal(totalAttached,meta.guide.additionalHandoutLinks)
+assert.equal(usedAdjacent.size,Object.keys(evidence.adjacent).length)
+for(const [id,v]of Object.entries({...pdf,...evidence.adjacent})){
  const src=evidence.files[v.kind]
- assert(src&&content.has(id)&&!unique.has(id)&&pair(v.g))
+ assert(src&&(content.has(id)||usedAdjacent.has(id))&&!unique.has(id)&&pair(v.g))
  assert(v.p>0&&v.p<=src.pages&&v.spans.length)
  for(const span of v.spans){
   const [page,start,end,signature]=span
@@ -93,16 +103,126 @@ for(const [id,v]of Object.entries(pdf)){
   assert(page>=1&&page<=src.pages&&start>=0&&end>start)
   spans++
  }
- unique.add(id)
+ if(!usedAdjacent.has(id))unique.add(id)
 }
-assert.equal(spans,meta.guide.localPassages)
-for(const g of table.r[0].g)for(const [id]of g[3])assert(pair(checks[id])&&pair(focus[id]),id)
+assert.equal(spans,meta.guide.privatePassages)
+assert.equal(spans,meta.guide.localPassages+meta.guide.newHandoutPassages)
+const main=table.r[0].g.flatMap(g=>g[3].map(x=>x[0]))
+assert.equal(main.length,meta.guide.main)
+const authored=new Map(),newMain=[],routes=new Map(table.r.map(r=>[r.s,new Set(r.g.flatMap(g=>g[3].map(row=>row[0])))]))
+const identifiers=[new Set(),new Set(),new Set(),new Set()]
+const sources=new Set(),comparisonPrompts=new Set()
+const mainDocUrls=new Set()
+let linked=0,crossChecks=0,primaryPDF=0,primaryBook=0,primaryMain=0
+for(const [key] of files.filter(([k])=>/^static\/lessons-\d+\..+\.bin$/.test(k))){
+ const bundle=JSON.parse(z.inflateSync(get(key)))
+ for(const [s,body] of Object.entries(bundle)){
+  assert(routes.has(s),s)
+  for(const [id,note] of Object.entries(body)){
+   assert(!authored.has(id)&&routes.get(s).has(id),id)
+   authored.set(id,note)
+   assert(pair(note.detail)&&pair(note.example)&&note.refs.length>0,id)
+   for(const [i,t] of [...note.detail,...note.example].entries()){
+    const v=t.normalize('NFKC').toLowerCase().replace(/[\p{P}\s]/gu,'')
+    assert(v.length>=8&&!identifiers[i].has(v),id+' duplicated field '+i)
+    identifiers[i].add(v)
+   }
+   if(s==='delivery'){
+    newMain.push(id)
+    assert(pair(note.guide)&&pair(note.answer)&&pair(note.question)&&pair(note.compare),id)
+    assert.deepEqual(note.question,checks[id],id)
+    primaryMain+=note.refs.length
+   }else assert(!note.n&&pair(unit[units.get(id)])&&note.refs.length>=1&&note.refs.length<=2,id)
+   for(const v of note.refs){
+    assert(Object.keys(v).every(t=>['title','url','section','page','book','row','ask'].includes(t)),id)
+    if(v.ask){
+     assert(s!=='delivery'&&v===note.refs[1]&&pair(v.ask),id)
+     for(const t of v.ask){
+      const normalized=t.normalize('NFKC').replace(/[\p{P}\s]/gu,'').toLowerCase()
+      assert(normalized.length>5&&!comparisonPrompts.has(normalized),id)
+      comparisonPrompts.add(normalized)
+     }
+     crossChecks++
+    }
+    if(s!=='delivery'&&v===note.refs[1])assert(v.ask&&note.refs[0].url.split('#')[0]!==v.url.split('#')[0])
+    const u=new URL(v.url)
+    assert(u.protocol==='https:'&&!u.username&&!u.password&&v.title.trim(),id)
+    for(const key of u.searchParams.keys())assert(!/^(utm_|_gl$|gclid$|fbclid$|srsltid$|wt\.mc_id$)/i.test(key),id)
+    assert(!/(?:^|\.)(?:roadmap\.sh|localhost|local)$/i.test(u.hostname),id)
+    sources.add(v.url.split('#')[0])
+    if(s==='delivery')mainDocUrls.add(v.url.split('#')[0])
+    if(v.page){assert(Number.isInteger(v.page)&&v.page>0,id);primaryPDF++}
+    if(v.book){
+     assert(papers[v.book]&&Number.isInteger(v.row)&&v.row>=0,id)
+     const paragraphs=groups[library.books[v.book][4]][v.book][1]
+     assert(v.row<paragraphs.length,id)
+     primaryBook++
+    }
+    linked++
+   }
+  }
+  routes.delete(s)
+ }
+}
+assert(!routes.size)
+assert.equal(authored.size,meta.guide.closeReadings)
+assert.equal(crossChecks,meta.guide.crossChecks)
+assert.equal(linked,meta.guide.referenceEntries)
+assert.equal(linked,meta.guide.topicReadings+meta.guide.mainReferences+crossChecks)
+assert.equal(primaryPDF,meta.guide.primaryPdfPointers)
+assert.equal(primaryBook,meta.guide.primaryLibraryPointers)
+assert.equal(primaryMain,meta.guide.mainReferences)
+assert.equal(mainDocUrls.size,meta.guide.mainDocuments)
+assert.equal(comparisonPrompts.size,crossChecks*2)
+assert.equal(sources.size,meta.guide.uniqueWebSources)
+assert.equal(newMain.length,meta.guide.newMain)
+assert.equal(newMain.length,meta.guide.companionPassages)
+assert.equal(new Set(newMain.map(k=>JSON.stringify(cards[k]))).size,newMain.length)
+for(let lang=0;lang<=1;lang++)assert.equal(new Set(newMain.map(k=>authored.get(k).compare[lang])).size,newMain.length)
+assert.equal(authored.size-newMain.length,meta.guide.topicReadings)
+assert.deepEqual(main.filter(k=>authored.has(k)).map(k=>authored.get(k).n),Array.from({length:newMain.length},(_,i)=>i+1))
+for(const id of main)assert(pair(checks[id])&&(authored.has(id)||pair(focus[id])),id)
+assert.equal(Object.keys(oldReasons).length,meta.guide.originalSteps)
+const keysOfAnswers=new Set()
+for(const k of main){
+ const values=authored.get(k)?.answer||oldReasons[k]
+ assert(pair(values))
+ for(const v of values){assert(!keysOfAnswers.has(v),k);keysOfAnswers.add(v)}
+}
+assert.equal(keysOfAnswers.size,2*meta.guide.workedAnswers)
+const reader=get(files.find(([k])=>k.startsWith('static/reader.'))[0]).toString('utf8')
+const gateway=reader.match(/const gatewayLab72=\{([^}]+)\}/)[1].split(',').map(s=>s.split(':'))
+const labs=reader.split('const labs72={')[1].split('function workedOut72(')[0]
+const demos=Array.from(labs.matchAll(/^ +(\d+):(?:exercise72\(|slider72\(|\{title:)/gm),m=>Number(m[1])).sort((a,b)=>a-b)
+assert.deepEqual(demos,[...main.filter(k=>authored.has(k)).map(k=>authored.get(k).n),...gateway.map(([id,n])=>{assert(main.includes(id)&&!newMain.includes(id));return Number(n)})])
+assert.equal(demos.length,meta.guide.simulations)
+const samples=JSON.parse(reader.split('const examples72=')[1].split('\n')[0])
+assert.deepEqual(Object.keys(samples).map(Number),demos)
+assert.equal(demos.length,meta.guide.workSamples)
+assert.equal(new Set(Object.values(samples).map(r=>r.f)).size,demos.length)
+for(const n of demos){
+ const r=samples[n]
+ assert.equal(n,r.n)
+ assert(pair(r.t)&&pair(r.hint)&&/^[a-z0-9_.-]+\.(json|jsonl|md|csv|txt)$/i.test(r.f))
+ assert(r.body.length===1||r.body.length===2)
+ for(const t of r.body){
+  assert(t.trim().length>=40&&!t.includes('\ufffd'))
+  if(r.f.endsWith('.json'))JSON.parse(t)
+  if(r.f.endsWith('.jsonl'))t.split('\n').forEach(v=>JSON.parse(v))
+  if(r.f.endsWith('.csv'))assert.equal(new Set(t.split('\n').map(v=>v.split(',').length)).size,1)
+ }
+}
+assert.equal(new Set(demos).size,demos.length)
+for(const id of Object.values(table.leads72))assert(main.includes(id),id)
+console.log('Verified',authored.size,'bilingual notes and cases /',linked,'reference locations /',demos.length,'interactive lessons /',newMain.length,'new steps within',main.length,'main lessons')
 assert.equal(Object.keys(cards).length,unique.size)
 assert.equal(unique.size,meta.guide.cards)
 const bookUses=new Set(),extraUses=new Set()
 for(const key of unique){
  const card=cards[key],zh=new Set(),en=new Set()
- assert(card&&card.length>=2&&card.length<=4,key)
+ const fresh=newMain.includes(key)
+ assert(card&&card.length===(fresh?1:2),key)
+ if(fresh)assert(card[0][0]==='u'||Number.isInteger(card[0][0]),key)
  let external=false
  for(const q of card){
   const [type,id,pos,page]=q

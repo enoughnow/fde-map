@@ -1,21 +1,21 @@
 /* FDE Learning Map / independent, versioned offline copy per Pages repository. */
 'use strict'
-const revision='593af4a7f9abe4a6'
+const revision='aeada33cbb8da760'
 const rows=[
   [
     "LICENSE.txt",
     6013,
-    "0d5764adb4888cdf12c39a3a6eeca16ead03eb254b08dbbbc9d0b400547200ce"
+    "3e08f9ebf94c80be7c3661cf8e3e6297ef2ebda533aa08f1078a4ea171031f46"
   ],
   [
     "PRIVACY.md",
     3536,
-    "e35d05557c41d38c0be4792297d8905c04d98a9ca2da36826853c9253cbec131"
+    "900ec6cd43955db060664119b6071b3f2f1f8a937975a2dbe6ce9b6e41455e16"
   ],
   [
     "THIRD_PARTY_NOTICES.txt",
-    16571,
-    "fd18fdda686c0cab770548d6bdba4b77dab0334451984120c7aa0e31d9a4b49a"
+    17283,
+    "5a929e155def187e7d30a281ab9a9de316e6350bbed37fe9ac695346e062a23a"
   ],
   [
     "docs-cb5c46ced4c68aab/g0.bin",
@@ -89,13 +89,13 @@ const rows=[
   ],
   [
     "index.html",
-    4632,
-    "e454865f364188e681b1a7751d5b09ddb61e3c30dbaf31d8fa6f47ce253916a6"
+    4687,
+    "3b13647ade8d16b511bc11247cf4c9be0937391f6cb0104509616025f182550a"
   ],
   [
     "learning-order/01-路线起点与分支.csv",
     49181,
-    "b7d7277c6e96b0b9d24251dcbe2973e726b9059d85b5b11b55447208dec15616"
+    "8d664825f0a2f43e2a970eaa2c6635d1255602a69fb7445930ec0c4c2b08bdd3"
   ],
   [
     "licenses/Apache-2.0.txt",
@@ -285,22 +285,102 @@ const rows=[
   [
     "privacy.html",
     4277,
-    "6e003bb3cb5cf37ce929f75302f936470994a0fbec3249044293104005096e36"
+    "40525eb4627237ebd783b2a2a75ad5dc5352e57a7a7c0556291649c59197e9b3"
   ],
   [
     "start.html",
-    6364,
-    "b9e0864fbabae6a19016248c883bcd934c7f18e7408ba1fceadb82927a6a17a8"
+    6432,
+    "d73ae55846ac6e9ce7265d79fb982d370a51a2fdab74c4dbd7391c8c0b88a753"
   ],
   [
-    "static/course.8f568c869de2.js",
-    1750034,
-    "8f568c869de2a59a9cb83bb458ad611bcebb89197f20a192fa7c618c60eed999"
+    "static/course.3467da677d2f.js",
+    1826903,
+    "3467da677d2f0aeb5d2894db3d8049c6a88352908dbaf7332de259441c752320"
   ],
   [
-    "static/map.5328b61b9e25.css",
-    122393,
-    "5328b61b9e25d133fc47eb9b693b0355c691903184b48223359db05f3bce007d"
+    "static/lessons-1.9680f604a50f.bin",
+    63796,
+    "9680f604a50f6ef775db155dd27cdf7a749be756024c409860f5664412b1a8ec"
+  ],
+  [
+    "static/lessons-10.e1123348dc7e.bin",
+    244470,
+    "e1123348dc7ec94681a101adc847d2afbad9e8cdad9d14bef450ad6f33ff7513"
+  ],
+  [
+    "static/lessons-11.971a67dab4a7.bin",
+    208865,
+    "971a67dab4a793c98e187d7bea2d4ecf0f1994ab6ef20439247b13405437c682"
+  ],
+  [
+    "static/lessons-12.e2109fb5a170.bin",
+    203675,
+    "e2109fb5a170c218831b1b7c7488c0119b5b9b41386298a10c4c759815891a97"
+  ],
+  [
+    "static/lessons-13.5232f3bd5f3a.bin",
+    230660,
+    "5232f3bd5f3a9633606505b067444965d3704331a33cf2894cbe7e499873526f"
+  ],
+  [
+    "static/lessons-14.3c8411b5ea4b.bin",
+    248633,
+    "3c8411b5ea4b9b0b85bec4a02a5774920690e4b8e366a1693aadde670dd3b9e0"
+  ],
+  [
+    "static/lessons-15.bed619ffce01.bin",
+    230331,
+    "bed619ffce01c2943161e36ba59f71c3d887512d44ceb3b9d8191376afe848c5"
+  ],
+  [
+    "static/lessons-16.513b125d1751.bin",
+    148752,
+    "513b125d1751ea145d90622b62e4f8e5cedf3d1d21743d15d02418f662df5dbe"
+  ],
+  [
+    "static/lessons-2.59f1ce934976.bin",
+    215411,
+    "59f1ce934976d5db8fddb6e2b67c37d3cab598a82ec4131984fb3f21ff98baeb"
+  ],
+  [
+    "static/lessons-3.f84a9f38d38c.bin",
+    199373,
+    "f84a9f38d38ccd839aebd4d18b4b94322b891c207575f01d976bcb17d37e045a"
+  ],
+  [
+    "static/lessons-4.72d9f9a88010.bin",
+    290177,
+    "72d9f9a8801007ba631b1d0c9c73da230a5bf0eeb38cb4ab349712c317e69a81"
+  ],
+  [
+    "static/lessons-5.6aad51fd84ed.bin",
+    282104,
+    "6aad51fd84edab93146dde195a6399f7fba6db43abbb8b169c9d4d3bb4fe08f5"
+  ],
+  [
+    "static/lessons-6.f3e456dac720.bin",
+    210628,
+    "f3e456dac720f0412418ff9251e4dccff061c790771c34cc9bf9a5dc13269ed2"
+  ],
+  [
+    "static/lessons-7.95e7c6957b48.bin",
+    221547,
+    "95e7c6957b4839156f3b0ed6be6b380cc58ac474b465e6aeb44a35699fde5e46"
+  ],
+  [
+    "static/lessons-8.8535cc6c4df0.bin",
+    223098,
+    "8535cc6c4df0d4703ef9999ecb006e9f734d20d4999bc265ebdd97e441c78079"
+  ],
+  [
+    "static/lessons-9.8e00c78712c4.bin",
+    228102,
+    "8e00c78712c4baa70e839cc60a5116d7aea3ffed48d8bf6225561add7bc6d6ce"
+  ],
+  [
+    "static/map.bc0e3cc9d3a2.css",
+    135103,
+    "bc0e3cc9d3a2bef4d8433b5717305c08ac9f74ff37476c0b434769a250cee160"
   ],
   [
     "static/offline.0911cd875b9b.js",
@@ -318,14 +398,14 @@ const rows=[
     "9a0ae33eea19b9db04b15264cd6bb69d86f17c34ea7ce67333d0a9acbc79a7b9"
   ],
   [
-    "static/reader.c2d4918a0215.js",
-    114953,
-    "c2d4918a02157b90bed4ad09e27945eb6f0df64656587ae9fe8788b7a7ff2cf2"
+    "static/reader.da9e9a4ddcb6.js",
+    247042,
+    "da9e9a4ddcb61f21c358099f58c76784b449425abe4341c44c0d9ac74d4d6c24"
   ],
   [
-    "static/readings.df0f2b6aca3f.bin",
-    290770,
-    "df0f2b6aca3f098f1c3945bd20740b36d49802e2789555ff570c1960088b1c2b"
+    "static/readings.40c8444d4a06.bin",
+    323148,
+    "40c8444d4a06910bb84e163eb4006f49e22f81c85e44c587de0dd7526d1a2933"
   ],
   [
     "static/routes-0.066f5edc31c3.json",
@@ -343,9 +423,14 @@ const rows=[
     "127f6cf98c67fa640aa5ffa45ec9b7f73cbcead311b3604764e8719ac57580e1"
   ],
   [
-    "专题单元共读.csv",
-    148250,
-    "c2b4c0f86feb8651e5be9eeb964ed6faed6407fdd4d8f6a7d04957158a109c79"
+    "主线技术参考附录.csv",
+    110996,
+    "81daf94960617d79533a629268776192e9cb8b6fd158cf93589bc1ebbe58d5c6"
+  ],
+  [
+    "单元延伸问题.csv",
+    148256,
+    "9585ca699b856b88c0167e5bde2c26ce6665715685a009f1bc4913b247e04d5c"
   ],
   [
     "技术文献短引与出处.csv",
@@ -355,22 +440,27 @@ const rows=[
   [
     "文献与逐篇署名.html",
     193716,
-    "13772c6612cb044b6c7aef90c27f13da474c29799cc680dd22edf6d8f0580162"
+    "61626a3015e4c298c1fc8014f1c5e4ed54316803b9934ff27817788b435df48e"
   ],
   [
     "服务设计短引与出处.csv",
-    23443,
-    "483387eb45ecfac0a96117635296032f078c071f275711a7eef92ab4ca022098"
+    23454,
+    "6168509c1e140db0f03e38df3e763436fbc6991298189fe8d928ed54680e523e"
   ],
   [
     "来源说明.md",
-    5072,
-    "c1e3c8e4892ef1fac4da4a9ecfa8ead6891c4c4a0118cc368d5861df5b551847"
+    5425,
+    "18e4d85b4cc705706e64a49034be0a68b1ba743af34a012f4da2361b4b03c562"
+  ],
+  [
+    "知识点讲义对照.csv",
+    295566,
+    "7fc9d07873f233f1324ae19abb507a33b959d067bb5a8c12e1a6578245c2e515"
   ],
   [
     "许可分区.json",
-    172853,
-    "00263531450132469c910aacfb30e96620dd13598f20a67a6efbf8c83be966a3"
+    173789,
+    "86a21353963624f4957e994978686b994deb1a41c6010c87851fa7fb5bcdad9f"
   ],
   [
     "课程页码索引.csv",
@@ -380,7 +470,7 @@ const rows=[
   [
     "路线清单.csv",
     46114,
-    "92c06e72fef0c9c2fedeb06e217fea26a97cb8373979e9a0088a4c542d4d89bd"
+    "4758507906586cffdbbcb8cda98fcaeb6e6084cdd00cde8a1e25fd0242aba7d3"
   ],
   [
     "阅读指引.csv",
