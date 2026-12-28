@@ -2,30 +2,43 @@
 
 **[打开学习地图](https://enoughnow.github.io/fde-map/)**　·　[按任务选起点](https://enoughnow.github.io/fde-map/start.html)　·　[双语文献](https://enoughnow.github.io/fde-map/#docs)　·　[English](README.en.md)
 
-一张出库单有两次出库、三次收款，为什么报表里会多出六行？从这个[现场问题](https://enoughnow.github.io/fde-map/#learn/a1164052dc0a)出发，先看数据怎样被连接，再进入 SQL 专题补课，最后回到原来的交付任务。
+同一张订单有两次出库、三次收款，为什么报表里会出现六行？从这个[现场问题](https://enoughnow.github.io/fde-map/#learn/a1164052dc0a)出发，先看数据怎样被连接，再进入 SQL 专题补课，最后回到原来的交付任务。
 
 FDE 学习地图面向想做前沿部署工程师（Forward Deployed Engineer）的开发者和实施顾问。从理解客户业务开始，学到系统集成、AI 应用、部署、验收和移交。手机和电脑共用同一个网址，无需登录。
 
-[![FDE 学习地图 7.0，手机端学习顺序和 SQL 实例](media/cover.png)](https://enoughnow.github.io/fde-map/)
+[![FDE 学习地图 7.1 的主线地图与课程阅读](media/cover.png)](https://enoughnow.github.io/fde-map/)
 
 ## 从哪里开始
 
 | 想做的事 | 入口 |
 | --- | --- |
-| 从头学习 | [第一课](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) · 跟着 12 个阶段、118 节主课往下学 |
+| 从头学习 | [第一课](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) · 沿 5 个阶段、12 个单元、118 节主课往下学 |
 | 看全貌、跳过熟悉的内容 | [按分类查](https://enoughnow.github.io/fde-map/#browse) · 展开方向、路线和单元，直接点知识点 |
 | 用数据核对业务 | [SQL 连接与聚合](https://enoughnow.github.io/fde-map/#learn/a1164052dc0a) · [用 Python 核对明细](https://enoughnow.github.io/fde-map/#path/frames) |
 | 学会管理变更 | [Git 版本与 GitHub 协作](https://enoughnow.github.io/fde-map/#path/revision) |
 | 做一次交付判断 | [出库案例](https://enoughnow.github.io/fde-map/#learn/scene.stock) · [收货地址变更后，原来的授权还有效吗？](https://enoughnow.github.io/fde-map/#learn/scene.permit) |
 | 查术语和资料 | [全局搜索](https://enoughnow.github.io/fde-map/#search) · 电脑可用 `Ctrl K` 或 `⌘ K` |
 
-点击顶部语言按钮可选中文、English 或双语。右上角的分享按钮能复制链接或打开系统分享，链接只包含当前学习位置。
+点阶段可以在原处展开单元，再点课名开始阅读。右侧的浅色标签连接到选学专题。电脑上目录和正文并排显示，手机上点左上角「目录」即可回到当前课。点标题前的圆圈能标记已掌握。中文、English 和中英对照可在顶部切换，分享链接只包含学习位置。
 
-![电脑端学习地图，左侧功能区、中间阶段列表、右侧当前阶段和相关方向](media/desktop.png)
+| 看主线如何分支 | 对照原文读一课 |
+| --- | --- |
+| [展开数据方案阶段](https://enoughnow.github.io/fde-map/#stage/2) | [核对连接前后的行数](https://enoughnow.github.io/fde-map/#learn/a1164052dc0a) |
+| [在主线中展开 SQL](https://enoughnow.github.io/fde-map/#branch/2-sqlops) | [查看 PostgreSQL 手册中的对应段落](https://enoughnow.github.io/fde-map/#read/03607eec7dc9cb75/15) |
 
-## 7.0 收录范围
+![电脑端阅读课文，左侧保留展开的学习路线，右侧显示课程和可溯源的原文](media/desktop.png)
 
-本版沿用 6.0 的全部课程、标识和顺序。课程内容版本为 `ef3747926cb904d1`。
+## 怎样使用精读和讲义
+
+- **核心概念**给出知识点在工作中的用法。主线 118 节另有现场例子和自检题，目录中同名的学习项附有区分提示。
+- **精读**按课选出两段可核对的文字。外部摘引注明作者、原文和许可，点击站内文献可以定位原段。「单元共读」是同一个单元各课共用的参考，附[395 个共读问题](专题单元共读.csv)。标为「本站课程」或「FDE Atlas 实训」的文字来自关联课程或练习。专题的关联由已有内容关系和关键词辅助选择，欢迎指出不合适的引用。
+- **阅读指引**说明读什么、核对什么。站内阅读时长按中文每分钟约 360 字、英文每分钟约 200 词估算，练习和代码耗时另计。参阅[逐篇阅读指引](阅读指引.csv)、[服务设计短引](服务设计短引与出处.csv)和[技术文献短引](技术文献短引与出处.csv)。
+- **自带讲义**。课程注明[95 个主题对应的章节页码](课程页码索引.csv)。持有对应版本的读者可选择自己的腾讯云人工智能 FDE 讲义（158 页）或 ADP FDE 讲义（276 页），在本机查看 104 段对应原文。须与指定文件完全一致。讲义未随网站分发，未选择文件也可以阅读课程和导读。若浏览器无法自动定位整页，请在 PDF 阅读器中输入标注页码。
+- **动手自检**保留课程任务、随堂练习、个人标记和笔记。学完可直接前进到下一节。
+
+## 7.1 收录范围
+
+本版保留之前的全部课程、标识和顺序。地图把主线 12 个单元分为 5 个阶段，专题保留各自的顺序、前置知识和分支。课程内容版本为 `ef3747926cb904d1`。
 
 | 内容 | 数量 | 可核对的清单 |
 | --- | ---: | --- |
@@ -36,6 +49,7 @@ FDE 学习地图面向想做前沿部署工程师（Forward Deployed Engineer）
 | FDE Atlas 实训 | 473 项 | [逐项来源](Atlas逐项来源.csv) |
 | 交付案例及情境任务 | 48 + 8 项 | [案例](交付案例.csv) · [任务](情境任务.csv) |
 | 随附双语文献 | 180 篇，含 52 篇节选 | [阅读与逐篇署名](https://enoughnow.github.io/fde-map/文献与逐篇署名.html) |
+| 补充短引来源 | 40 篇服务设计资料和 114 篇技术文献 | [许可分区](许可分区.json) |
 | 原站文献及视频 | 154 + 22 个入口 | [文献](文献收录与许可.csv) · [视频](视频入口.csv) |
 
 ## 离线学习

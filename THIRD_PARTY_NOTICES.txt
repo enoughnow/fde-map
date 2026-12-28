@@ -1,5 +1,5 @@
 第三方通知与来源说明
-Third-party notices and sources · FDE 7.0 · enoughnow
+Third-party notices and sources · FDE 7.1 · enoughnow
 
 本项目是面向成年开发者和实施顾问的独立学习工具。早期版本曾参考以下站点。6.0 以岗位任务、交付风险和可复现实验组织专业课程。未取得其整体转载许可，未随包分发原路线图的图片、节点正文或其译文，也未携带腾讯云课程讲义、视频或课件。教学表达、交付案例、任务分组和关联方向由本项目组织。标题中的通用术语和产品名供辨认主题使用。文献资料另按每篇所列许可收录。
 This independent study tool for adult developers and implementation consultants consulted the following sites in earlier editions. This edition organizes studies around fieldwork, risk and reproducible tests. No site-wide permission is claimed. The original diagrams, roadmap lesson text and its translations, and Tencent Cloud course handouts, videos and slides are excluded. The project supplies its own case-based teaching, task groups and subject connections. Common terms and product names identify topics. Readings have their own terms.
@@ -151,3 +151,55 @@ https://github.com/enoughnow/fde-atlas
 
 材料按现状提供，不附任何形式的担保。在法律允许的范围内，权利人不对使用这些
 材料所引发的索赔或损失负责。
+
+
+7.1 精读、页码和阅读指引
+7.1 close reading, page references and reading notes
+
+精读区显示原有课程、FDE Atlas 实训和站内文献中的段落，并按主题选用下列公开短引。每个引用位置沿用来源自身的条款。译文、点读入口和阅读提示分开标示。项目原创部分的原样复用限制不适用于第三方作品、依原许可提供的翻译及依法另有权利的部分。引用和链接不表示原作者推荐、认证或参与本项目。
+
+The reader references existing lessons, FDE Atlas workshops and licensed library texts. Each additional excerpt and its translation is offered under the applicable source license. The restriction on changes to the project's own work does not apply to third-party materials or the rights granted by their licenses. References do not imply endorsement.
+
+服务设计短引与出处.csv · 40 sources
+GOV.UK Service Manual · © Crown copyright.
+Contains public sector information licensed under the Open Government Licence v3.0.
+https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+English excerpts from the individual pages in the register. Chinese translations and reading prompts prepared for this project. No government logos or third-party images included.
+
+技术文献短引与出处.csv · 114 sources
+Each row identifies the source, original author or publisher, source page and license. The short English passages are presented with Chinese translations. The credits in the following list also apply to all display modes.
+- The Rust Project Developers. The Rust Programming Language. MIT, see licenses/rust-book-MIT.txt.
+- ethereum.org contributors. Transactions. MIT, see licenses/ethereum-org-MIT.txt.
+- EPFL. Scala collection documentation. CC BY-SA 3.0. Chinese translation distributed under the same terms. https://creativecommons.org/licenses/by-sa/3.0/
+- Juan Linietsky, Ariel Manzur and the Godot community. Godot Engine documentation. CC BY 3.0. https://creativecommons.org/licenses/by/3.0/
+- Google. Shell and C++ Style Guides, prose only. CC BY 3.0. https://creativecommons.org/licenses/by/3.0/
+- GitHub, Inc. and contributors. GitHub Docs. CC BY 4.0. https://creativecommons.org/licenses/by/4.0/
+- Android Open Source Project. Android developer documentation. https://developer.android.com/license
+- JetBrains and contributors. Kotlin documentation.
+- Apple Inc. and the Swift project authors. The Swift Programming Language.
+- OpenSearch contributors. OpenSearch documentation. See licenses/opensearch-NOTICE.txt.
+The included excerpts from the preceding four technical documentation projects are translated under Apache License 2.0. See licenses/PDFJS-APACHE-2.0.txt. No source project has reviewed these translations.
+
+- Google Cloud & Firebase documentation, Microsoft Learn contributors (Azure & Fabric), Meta and the React documentation contributors. CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+- Apache Airflow, Apache Spark, Prometheus documentation and Google ADK documentation excerpts with project translations, Apache License 2.0. See licenses/Apache-2.0.txt, licenses/airflow-NOTICE.txt, licenses/spark-NOTICE.txt and licenses/prometheus-NOTICE.txt.
+- Python Software Foundation, csv and bisect, English prose with Chinese translations, PSF-2.0. See licenses/PSF-Notice.txt and licenses/Python.txt.
+- GraphQL Contributors, Microsoft Corporation, Node.js Website WG contributors, OpenClaw Foundation and opencode, MIT. See the individual notices licenses/dataloader-MIT.txt, licenses/microsoft-beginners-MIT.txt, licenses/nodejs-org-MIT.txt, licenses/openclaw-MIT.txt and licenses/opencode-MIT.txt.
+
+- Pat Morin. Open Data Structures, Chapters 3, 6 and 12. Extracts and Chinese translations. https://opendatastructures.org/ · CC BY 2.5 Canada https://creativecommons.org/licenses/by/2.5/ca/
+- Google for Developers and Google Search Central. Technical writing, search and ML documentation. CC BY 4.0.
+- Google. Software Engineering Practices. Tom Preston-Werner. Semantic Versioning. CC BY 3.0.
+- Spring Framework original authors. Translated excerpts, Apache License 2.0. See licenses/spring-NOTICE.txt.
+- GOV.UK Design System. Contains public sector information licensed under the Open Government Licence v3.0. © Crown copyright.
+- Swift, Kotlin, Scala, Android, OpenSearch, React, Rust, Python and Godot excerpts, source notices and licenses as above. No publishers endorse this project.
+
+专题单元共读.csv · 395 shared reading prompts
+A prompt and a reference for each specialty unit. A shared passage can appear in several lessons. The prompt is original to the project. Publication and quotation counts differ.
+
+阅读指引.csv · 180 bundled readings
+Existing bilingual reference material keeps its original per-work license, notices and code terms. Citations identify local paragraphs. Marked arXiv page references point to the listed PDF versions. Estimated reading times describe the local material and exclude exercises.
+
+课程页码索引.csv · 95 themes
+The public site contains chapter locations, reading notes and checksums for two Tencent Cloud handouts. It does not supply the PDF files or their quoted text. A reader can choose a matching file on their device to display passages in the current tab. Participants are responsible for using a copy they are entitled to read.
+
+PDF.js · Mozilla and the PDF.js contributors
+The locally hosted PDF.js distribution and worker are loaded on demand to read a reader-selected, verified document. Apache License 2.0, see licenses/PDFJS-APACHE-2.0.txt and https://github.com/mozilla/pdf.js. The distributed library and worker files are unmodified. No remote document or analytics service is used.

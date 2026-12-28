@@ -1,21 +1,21 @@
 /* FDE Learning Map / independent, versioned offline copy per Pages repository. */
 'use strict'
-const revision='b65bf638807f81d5'
+const revision='593af4a7f9abe4a6'
 const rows=[
   [
     "LICENSE.txt",
     6013,
-    "f1d18598e7408c4d4363ff727ff4bd2e2ce49f9fbd5f65a6da2d0a3beeb4b4ff"
+    "0d5764adb4888cdf12c39a3a6eeca16ead03eb254b08dbbbc9d0b400547200ce"
   ],
   [
     "PRIVACY.md",
-    2726,
-    "60176afa4cdf735d871549710fe2835fabcd0e9daa1310b1edb3e4f1a85b3102"
+    3536,
+    "e35d05557c41d38c0be4792297d8905c04d98a9ca2da36826853c9253cbec131"
   ],
   [
     "THIRD_PARTY_NOTICES.txt",
-    10835,
-    "542497500f7960d7e4227dba285531eddd04df4d2eada2039e82cab2c00fce8e"
+    16571,
+    "fd18fdda686c0cab770548d6bdba4b77dab0334451984120c7aa0e31d9a4b49a"
   ],
   [
     "docs-cb5c46ced4c68aab/g0.bin",
@@ -89,8 +89,8 @@ const rows=[
   ],
   [
     "index.html",
-    4299,
-    "93305580cb74edaa1e1df10d0cfdf336042076bc4f97ae781966fed46f2547f6"
+    4632,
+    "e454865f364188e681b1a7751d5b09ddb61e3c30dbaf31d8fa6f47ce253916a6"
   ],
   [
     "learning-order/01-路线起点与分支.csv",
@@ -183,6 +183,11 @@ const rows=[
     "8f18f6f84773d027b9c71629f76f34a38381cfb4f94d02b0b718efcf4ca06d93"
   ],
   [
+    "licenses/PDFJS-APACHE-2.0.txt",
+    10174,
+    "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  ],
+  [
     "licenses/PSF-Notice.txt",
     711,
     "7c7c06a16b6fc04acf1cc1010048b72e3aea17bca8fd52ce0c6ce45986ad50b3"
@@ -198,9 +203,49 @@ const rows=[
     "aa45a6dc1af897b8f025ec68956854c4a873b0915655c554919dcdee7566e0c2"
   ],
   [
+    "licenses/airflow-NOTICE.txt",
+    173,
+    "7024a7144a0dceb29065bfc24a5442e2e8225981dcf57d211e2b70278cc36ec8"
+  ],
+  [
     "licenses/compiler-MIT.txt",
     1075,
     "e1df5224ddaec61dfdeb5bb1651a189fba742a614e0daf16dc6dfba50d47d80c"
+  ],
+  [
+    "licenses/dataloader-MIT.txt",
+    1093,
+    "7aada73b2f1213ac59d473a73f25d27a095afc3164d5b5e8e92ba33bafb4f798"
+  ],
+  [
+    "licenses/ethereum-org-MIT.txt",
+    1108,
+    "8073f211f12188f43c9bc7db79fedbcebdfa9a19587ae1b44dc07b2af92a9164"
+  ],
+  [
+    "licenses/microsoft-beginners-MIT.txt",
+    1162,
+    "9906940f61b1f0b533fa7d99baf55178b2808fbe113ea51dfbfad8572ccd5f2b"
+  ],
+  [
+    "licenses/nodejs-org-MIT.txt",
+    1122,
+    "975062c3f803b45b95740578e0310a91b7c7483c9ff3d7022dbb83a75d78cbc3"
+  ],
+  [
+    "licenses/openclaw-MIT.txt",
+    1097,
+    "f2bd1c25c8b93e5c7115c8b91ae3926e8e8089771ce3916469d8af366b003a6c"
+  ],
+  [
+    "licenses/opencode-MIT.txt",
+    1086,
+    "b5c625d157735f04e1b2b7ceccee849130b554bdb23cd58db55a38a257efbbdd"
+  ],
+  [
+    "licenses/opensearch-NOTICE.txt",
+    36,
+    "5d909e4b62f3447e0d5135afacd9c8eb83d489fabf43ebe24644856992409929"
   ],
   [
     "licenses/pako-Zlib.txt",
@@ -213,29 +258,49 @@ const rows=[
     "a04665b3b2de56c66730c1f720f528175739e4104f79073614aa611da1e85539"
   ],
   [
+    "licenses/prometheus-NOTICE.txt",
+    397,
+    "3427d4d455914c2b243c70a370c48e278b090a1060704d8c27c6be3bd5fbb5a1"
+  ],
+  [
+    "licenses/rust-book-MIT.txt",
+    1096,
+    "2995dc8fc3527b36dfa56a16f95e19a52e3b768f3ce407aaa4d044cc71405c8b"
+  ],
+  [
+    "licenses/spark-NOTICE.txt",
+    2376,
+    "bc6f575ea1da1708caebedb4ab2ebfab787246459e1ce07078864eff97ee8d4e"
+  ],
+  [
+    "licenses/spring-NOTICE.txt",
+    1564,
+    "00495f38dd1d09ab3894120225885f9e91d52edce12099ebf150aa88a0c2e343"
+  ],
+  [
     "manifest.webmanifest",
     1555,
     "5a8afc6dc3cbceb3cfa93e27099d037b4a9b645eab6bb14792243a40ed2e42df"
   ],
   [
     "privacy.html",
-    3459,
-    "dc237f419e08f3699c970741a50d12da9d099546eba83e28830718d5daecde1c"
+    4277,
+    "6e003bb3cb5cf37ce929f75302f936470994a0fbec3249044293104005096e36"
   ],
   [
     "start.html",
-    5978,
-    "492900776efecea66e3b3cb36963c4452661553b6d709a7c25a29e0d5b574f11"
+    6364,
+    "b9e0864fbabae6a19016248c883bcd934c7f18e7408ba1fceadb82927a6a17a8"
   ],
   [
-    "static/course.33b749d1311a.js",
-    1749723,
-    "33b749d1311a9f605cb6341fa8e6f160023e083a3b9298ca5b4f2025494e763c"
+    "static/course.8f568c869de2.js",
+    1750034,
+    "8f568c869de2a59a9cb83bb458ad611bcebb89197f20a192fa7c618c60eed999"
   ],
   [
-    "static/map.9adf20fcc6e9.css",
-    72295,
-    "9adf20fcc6e987e6b90b25ec5e418746f72fd0bb7b6b9f1ad05a82125f290957"
+    "static/map.5328b61b9e25.css",
+    122393,
+    "5328b61b9e25d133fc47eb9b693b0355c691903184b48223359db05f3bce007d"
   ],
   [
     "static/offline.0911cd875b9b.js",
@@ -243,9 +308,24 @@ const rows=[
     "0911cd875b9ba12c45dc33f55e5c57375e11df9cfc73d6ed1f6de33ed988a4c9"
   ],
   [
-    "static/reader.d11139eba27a.js",
-    15355,
-    "d11139eba27af1076eba19589912f0ed8b390601c3f52c744976da5da249a9e3"
+    "static/pdf-worker.b718e07028e1.js",
+    1125810,
+    "b718e07028e1d2c99787920a77b4dec7de55f4155b5635c9c6af5a6505ff0633"
+  ],
+  [
+    "static/pdf.9a0ae33eea19.js",
+    484361,
+    "9a0ae33eea19b9db04b15264cd6bb69d86f17c34ea7ce67333d0a9acbc79a7b9"
+  ],
+  [
+    "static/reader.c2d4918a0215.js",
+    114953,
+    "c2d4918a02157b90bed4ad09e27945eb6f0df64656587ae9fe8788b7a7ff2cf2"
+  ],
+  [
+    "static/readings.df0f2b6aca3f.bin",
+    290770,
+    "df0f2b6aca3f098f1c3945bd20740b36d49802e2789555ff570c1960088b1c2b"
   ],
   [
     "static/routes-0.066f5edc31c3.json",
@@ -263,19 +343,49 @@ const rows=[
     "127f6cf98c67fa640aa5ffa45ec9b7f73cbcead311b3604764e8719ac57580e1"
   ],
   [
+    "专题单元共读.csv",
+    148250,
+    "c2b4c0f86feb8651e5be9eeb964ed6faed6407fdd4d8f6a7d04957158a109c79"
+  ],
+  [
+    "技术文献短引与出处.csv",
+    141335,
+    "8967ccca29dcec03cf486be265ec8ad03645b555a2fc0fc701ca895090a089cc"
+  ],
+  [
     "文献与逐篇署名.html",
     193716,
-    "6e347badca70204f0eeff6446b0646887d89d83fabc58e3a995c48098152da19"
+    "13772c6612cb044b6c7aef90c27f13da474c29799cc680dd22edf6d8f0580162"
+  ],
+  [
+    "服务设计短引与出处.csv",
+    23443,
+    "483387eb45ecfac0a96117635296032f078c071f275711a7eef92ab4ca022098"
   ],
   [
     "来源说明.md",
-    4267,
-    "f39ab8441fa6952f19ebd25ce70e25820dd342d9a6a8afe9792f0f5f528dd44a"
+    5072,
+    "c1e3c8e4892ef1fac4da4a9ecfa8ead6891c4c4a0118cc368d5861df5b551847"
+  ],
+  [
+    "许可分区.json",
+    172853,
+    "00263531450132469c910aacfb30e96620dd13598f20a67a6efbf8c83be966a3"
+  ],
+  [
+    "课程页码索引.csv",
+    33037,
+    "58d896743f036f6ed1ff17f2ed302228cdaec90748074be87dd5935d8994cc6f"
   ],
   [
     "路线清单.csv",
     46114,
     "92c06e72fef0c9c2fedeb06e217fea26a97cb8373979e9a0088a4c542d4d89bd"
+  ],
+  [
+    "阅读指引.csv",
+    80483,
+    "2df3f8819500b15499de5fb7f84721472a7bc4a496c5a127e7225fcd63134462"
   ]
 ]
 

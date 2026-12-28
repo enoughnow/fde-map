@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#05645f">
 <meta name="author" content="enoughnow">
-<meta name="description" content="FDE 前沿部署工程师双语学习地图。从读懂客户业务到上线交付，按顺序学习或按分类查找 74 条路线，练习现场决策，离线阅读 180 篇文献。课程与译文含 AI 辅助内容。">
+<meta name="description" content="FDE 前沿部署工程师双语学习地图。沿 5 个阶段从读懂客户业务到上线交付，随时展开 73 条专题路线，精读双语原文，离线学习 180 篇文献。课程与译文含 AI 辅助内容。">
 <meta name="referrer" content="no-referrer">
 <meta name="apple-mobile-web-app-title" content="FDE 地图">
 <meta name="mobile-web-app-capable" content="yes">
 <meta property="og:type" content="website">
 <meta property="og:title" content="FDE 学习地图 · 前沿部署工程师">
-<meta property="og:description" content="从需求访谈到部署交付，循序学习 74 条双语路线，动手完成 473 项实训。支持离线阅读。">
+<meta property="og:description" content="从需求访谈到部署交付，沿主线逐层展开课程、专题与文献。电脑和手机均可离线阅读。">
 <meta property="og:image" content="https://enoughnow.github.io/fde-map/media/cover.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,14 +20,19 @@
 <link rel="icon" type="image/png" sizes="48x48" href="./icons/48.png">
 <link rel="apple-touch-icon" href="./icons/180.png">
 <link rel="manifest" href="./manifest.webmanifest">
-<title>FDE 学习地图 7.0 · 前沿部署工程师</title>
+<title>FDE 学习地图 7.1 · 前沿部署工程师</title>
 <style>body{margin:0;color:#122e38;background:#f6f9f9;font-family:system-ui,sans-serif}#opening{min-height:90vh;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:20px}#opening img{border-radius:16px}#opening small{color:#526774}#opening a{color:#04645e}#opening h1{margin:0;font-size:22px;font-weight:650}#opening :is(p,samp){line-height:1.65;max-width:34em}#opening hr{height:3px;width:144px;margin:4px 0;border:0;border-radius:2px;background:linear-gradient(90deg,#d6edeb 10%,#08837a,#d6edeb 90%) no-repeat center/200% 100%;animation:loading 1.9s linear infinite alternate}@keyframes loading{from{background-position:left}to{background-position:right}}[hidden]{display:none!important}</style>
-<link rel="stylesheet" href="./static/map.9adf20fcc6e9.css">
+<link rel="stylesheet" href="./static/map.5328b61b9e25.css">
 <script src="./static/offline.0911cd875b9b.js" defer></script>
-<script src="./static/course.33b749d1311a.js" defer></script>
-<script src="./static/reader.d11139eba27a.js" defer></script>
+<script src="./static/course.8f568c869de2.js" defer></script>
+<script src="./static/reader.c2d4918a0215.js" defer></script>
 </head>
 <body>
+<header id="head71" hidden></header>
+<div id="workspace71">
+<nav id="path71" aria-label="学习路线" hidden></nav>
+<div id="pane71">
+<div id="bar71" hidden></div>
 <main id="root">
 <section id="opening" role="status">
 <img src="./icons/180.png" alt="" width="64" height="64">
@@ -37,12 +42,15 @@
 <noscript>请在浏览器中开启 JavaScript 以使用学习地图。<br>Enable JavaScript to browse the learning paths.</noscript>
 <a id="reload" href="./">重新加载 · Reload</a>
 </section>
-</main>
+</main><div id="turn71" hidden></div></div></div>
+<nav id="dock71" hidden></nav>
+<aside id="more71" hidden></aside>
+<div id="announce71" class="sr71" aria-live="polite"></div>
 <aside id="toast" role="status" hidden></aside>
 <aside id="dialog" role="dialog" aria-modal="true" hidden></aside>
 <dialog id="info7" aria-labelledby="info-title">
 <form method="dialog" class="info-close"><button aria-label="关闭 / Close" value="close">×</button></form>
-<div class="info-brand"><img width="32" height="32" src="./icons/48.png" alt=""> FDE <span>7.0</span></div>
+<div class="info-brand"><img width="32" height="32" src="./icons/48.png" alt=""> FDE <span>7.1</span></div>
 <h2 id="info-title"></h2>
 <p id="info-scope"></p>
 <div class="info-block">
