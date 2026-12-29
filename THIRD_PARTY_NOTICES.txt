@@ -1,5 +1,5 @@
 第三方通知与来源说明
-Third-party notices and sources · FDE 7.2 · enoughnow
+Third-party notices and sources · FDE 7.4 · enoughnow
 
 本项目是面向成年开发者和实施顾问的独立学习工具。早期版本曾参考以下站点。6.0 以岗位任务、交付风险和可复现实验组织专业课程。未取得其整体转载许可，未随包分发原路线图的图片、节点正文或其译文，也未携带腾讯云课程讲义、视频或课件。教学表达、交付案例、任务分组和关联方向由本项目组织。标题中的通用术语和产品名供辨认主题使用。文献资料另按每篇所列许可收录。
 This independent study tool for adult developers and implementation consultants consulted the following sites in earlier editions. This edition organizes studies around fieldwork, risk and reproducible tests. No site-wide permission is claimed. The original diagrams, roadmap lesson text and its translations, and Tencent Cloud course handouts, videos and slides are excluded. The project supplies its own case-based teaching, task groups and subject connections. Common terms and product names identify topics. Readings have their own terms.
@@ -153,8 +153,8 @@ https://github.com/enoughnow/fde-atlas
 材料所引发的索赔或损失负责。
 
 
-7.2 精读、页码和阅读指引
-7.2 close reading, page references and reading notes
+7.4 精读、页码和阅读指引
+7.4 close reading, page references and reading notes
 
 精读区显示原有课程、FDE Atlas 实训和站内文献中的段落，并按主题选用下列公开短引。每个引用位置沿用来源自身的条款。译文、点读入口和阅读提示分开标示。项目原创部分的原样复用限制不适用于第三方作品、依原许可提供的翻译及依法另有权利的部分。引用和链接不表示原作者推荐、认证或参与本项目。
 
@@ -209,3 +209,10 @@ The public site contains chapter locations, reading notes and checksums for two 
 
 PDF.js · Mozilla and the PDF.js contributors
 The locally hosted PDF.js distribution and worker are loaded on demand to read a reader-selected, verified document. Apache License 2.0, see licenses/PDFJS-APACHE-2.0.txt and https://github.com/mozilla/pdf.js. The distributed library and worker files are unmodified. No remote document or analytics service is used.
+主线原站资料与视频.csv · 252 source pages and 190 Bilibili entries
+岗位练习与交付.csv · 60 original quantitative drills
+
+新增目录仅登记出处、题名、章节定位或发布者及本站编写的学习提示。原站资料、PDF 与视频仅链接到原页，未随这些新增条目分发。工信部网站收录的文件、联合发布及行业解读按实际署名标注。标题仅供辨识，视频提示依据公开目录信息编写。课程中的题目与数值均为教学模拟，不构成招聘方的正式要求、面试真题或真实运营数据。
+
+The 7.4 directory contains citations, source locators, uploader credits and original prompts. The new references do not bundle third-party articles, PDF files or videos. Titles identify external material. Availability is determined by each publisher. Simulations are fictional, not actual company records, interview questions or endorsements.
+

@@ -160,6 +160,8 @@ function node(v,p){
 function keytap(e){if((e.key==='Enter'||e.key===' ')&&e.target===e.currentTarget){e.preventDefault();e.currentTarget.click()}}
 function fit(input){input.style.height='auto';input.style.height=Math.min(innerHeight*.57,Math.max(100,input.scrollHeight+3))+'px'}
 function patch(a,b){
+ // Rebuild stateful widgets atomically so event handlers never hold a detached input.
+ if(a.id==='study74'||b.id==='study74'||a.id==='task73'||b.id==='task73'){a.replaceWith(b);return}
  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
  if(a.tagName==='IMG'){if(a.src!==b.src)a.replaceWith(b);return}
@@ -197,7 +199,7 @@ function draw(){
  Stream.post(p,mounted)
  const input=host.querySelector('input[data-auto="1"]')
  if(input&&!p.focused){p.focused=true;input.focus({preventScroll:true})}
- const note=host.querySelector('textarea')
+ const note=host.querySelector('wx-textarea textarea')
  if(note){fit(note);if(!p.noteOpen){p.noteOpen=true;note.focus()}}
  else p.noteOpen=false
 }
@@ -273,7 +275,8 @@ function uri(view){
   if(s===firstPath&&!g&&mode==='path')return ''
   return '#'+mode+'/'+(s||firstPath)+(g?'/'+g:'')
  }
- if(m==='reader'||m==='calc'||m==='trial')return '#learn/'+id
+ if(m==='reader'&&view.spot74&&library.d.desk74[id])return '#learn/'+id+'/'+view.spot74
+ if(m==='reader'||m==='calc'||m==='trial')return '#learn/'+id+(view.field73&&library.d.field73[id]?(view.pilot73&&library.d.pilot73[id]?'/pilot':'/task'):'')
  if(m==='license'&&safe.test(id))return '#license/'+id
  if(m==='refs'&&paths[s])return '#refs/'+s
  if(m==='docs'&&paths[s])return '#docs/'+s
@@ -299,7 +302,12 @@ function entry(){
   const id=items[raw]?raw:library.resolve(raw,true),item=items[id]
   if(item&&item.kind!=='route'){
    const key=['calc','trial'].includes(item.kind)?item.kind:'reader'
-   return start+'?m='+key+'&id='+encode(id)
+   const desk=library.d.desk74[id]
+   if(desk&&['practice','references','reference2','watch'].includes(part)){
+    const tab=part==='practice'&&!desk.q||part==='reference2'&&desk.r.length<2?'references':part
+    return start+'?m='+key+'&id='+encode(id)+'&spot74='+tab
+   }
+   return start+'?m='+key+'&id='+encode(id)+(part==='pilot'&&library.d.pilot73[id]?'&field73=2':part==='task'&&library.d.field73[id]?'&field73=1':'')
   }
  }
  if(mode==='license'&&library.has(library.d.li,raw))return start+'?m=license&id='+encode(raw)
@@ -315,7 +323,7 @@ function permalink(p){
  const eng=!!p.data.eng
  const heading=Stream.track(p)||p.data.v?.title||''
  const name=eng?'FDE Learning Map':'FDE 学习地图'
- document.title=(heading&&heading!==name?heading+' · ':'')+name+' 7.2'
+ document.title=(heading&&heading!==name?heading+' · ':'')+name+' 7.4'
  const hash=uri(p.p)
  const needsHistory=p.historyPush||location.hash!==hash||history.state?.fde!==p.nav||history.state?.reader!==session7
  if(needsHistory&&!p.historyPaused){
@@ -337,6 +345,8 @@ const session7=Date.now().toString(36)
 history.scrollRestoration='manual'
 window.addEventListener('popstate',e=>{
  if(closeDialog)closeDialog()
+ document.getElementById('browse73')?.close()
+ document.getElementById('shelf74')?.close()
  FieldApp.dismiss()
  const i=e.state?.reader===session7?stack.findIndex(p=>p.nav===e.state.fde):-1
  if(i>=0&&uri(stack[i].p)===location.hash)popTo(i)
@@ -472,6 +482,712 @@ function pairs(value,c=''){
  return M.pair(value).filter(Boolean).map((s,i)=>`<p class="${c}${i?' dual71':''}"${i?' lang="en"':''}>${esc(s)}</p>`).join('')
 }
 
+// Small exercises with explicit assumptions. All calculations use synthetic inputs.
+const exerciseMath73={
+ quote:[
+  ['调整人天和毛利率，观察最低整元报价。','Vary effort and margin to find the lowest whole-yuan quote.'],
+  [['原价（元）','Price (¥)',120000,1],['固定成本（元）','Fixed cost (¥)',24000],['单价（元/天）','Rate (¥/day)',2000,1],['毛利率（%）','Margin (%)',30,0,99],['原人天','Planned days',26],['新增人天','Extra days',6]],
+  ([price,fixed,rate,margin,base,more])=>{
+   const available=Math.floor((price*(100-margin)-fixed*100)/(100*rate))-base,cost=fixed+rate*(base+more)
+   return [['原价可再投人天','Extra days at current price',Math.max(0,available)],['最低整元报价','Minimum whole price','¥'+Math.ceil(cost*100/(100-margin)).toLocaleString('en-US')],['实际毛利率','Actual margin',pct73(price-cost,price)],['需削减人天','Days to cut',Math.max(0,more-available)],available< -base?['即使不计工时，固定成本也已超限。','Fixed costs alone exceed the cap.']:['按整人天计，原价可再投人天以原计划为起点。','Whole days only. Extra capacity starts from the original plan.']]
+  }],
+ planning:[
+  ['调整可用量和交期前到货。交期后到达的供给不计入本次可用量。','Vary availability and arrivals before cutoff. Later deliveries are excluded.'],
+  [['现货','On hand',120],['冻结','Held',10],['另单预留','Reserved elsewhere',30],['到期前新增到货','New arrivals by cutoff',0],['到期需求','Demand due',100],['安全库存','Buffer',10]],
+  ([q,h,r,a,d,b])=>h+r>q?[['冻结与预留不重叠，合计不能超过现货。','Holds and reservations are separate and cannot exceed stock.']]:[['可动用量','Usable',q-h-r+a],['最少要补','Minimum extra',Math.max(0,d+b-q+h+r-a)],['先保需求，再核剩余是否满足安全库存。','Cover demand first, then check the buffer.']]],
+ match:[
+  ['本题只比较数量。单价一致，暂不考虑退货和前序核销。','Compare quantity only. Equal prices, no returns or prior allocations.'],
+  [['实收 A','Receipt A',60],['实收 B','Receipt B',30],['发票 A','Invoice A',50],['发票 B','Invoice B',45],['每件价格（元）','Unit price (¥)',10,1]],
+  ([x,y,u,v,p])=>[['开票减实收','Billed − received',u+v-x-y],['超实收金额','Billed above receipts','¥'+Math.max(0,u+v-x-y)*p],['差额为负说明还有未开票收货，仍须核明细分配。','A negative result means receipts remain unbilled. Check line allocation.']]],
+ grain:[
+  ['每次访问至多成交一次。两日转化率由总分子和总分母重新计算。','At most one conversion per visit. Recompute the ratio from pooled counts.'],
+  [['周一成交','Monday conversions',10],['周一访问','Monday visits',100],['周二成交','Tuesday conversions',20],['周二访问','Tuesday visits',400]],
+  ([a,b,c,d])=>a>b||c>d?[['成交访问数不能大于访问数。','Conversions cannot exceed visits.']]:[['简单日均','Mean of daily rates',b&&d?pct73(a/b+c/d,2):pct73(0,0)],['合并转化率','Pooled rate',pct73(a+c,b+d)],['试着把一天的流量设成另一天的十倍，再比较两种算法。','Make traffic ten times higher on one day and compare methods.']]],
+ opportunity:[
+  ['只比较净节省时间，不含开发和维护成本。','Compare net minutes only, before implementation and upkeep.'],
+  [['乙每日件数','B per day',50],['乙每件省时（分）','B saved (min)',6],['乙每件复核（分）','B review (min)',2],['丙每日件数','C per day',20],['丙每件省时（分）','C saved (min)',8],['丙每件复核（分）','C review (min)',3]],
+  ([a,b,c,d,e,f])=>[['乙净省（分）','B net (min)',a*(b-c)],['丙净省（分）','C net (min)',d*(e-f)],['负数代表额外工作量，样本授权还需独立检查。','Negative values mean extra work. Verify data access separately.']]]
+}
+function pct73(n,d){return d?Number((n*100/d).toFixed(2))+'%':L('无基数','No base')}
+function sheet73(t,holder,state){
+ const cfg=exerciseMath73[t.slug]
+ if(!cfg)return
+ const [help,cols,calc]=cfg
+ holder.innerHTML=`<div class="swap73"><b>${ta('换一组条件试算','Try another scenario')}</b><button type="button" class="reset73">${ta('还原示例','Reset inputs')}</button></div>${pairs(help)}<div class="inputs73"></div><div class="calc73" aria-live="polite"></div>`
+ const box=holder.querySelector('.inputs73'),report=holder.querySelector('.calc73')
+ const inputs=cols.map(([z,e,n,min=0,max=1000000],j)=>{
+  const lab=element('label','',ta(z,e))
+  const v=document.createElement('input')
+  v.type='number';v.inputMode='numeric';v.min=min;v.max=max;v.step=1;v.required=true;v.value=state.values[j]??n
+  v.addEventListener('input',()=>{state.values[j]=v.value;update()})
+  lab.append(v);box.append(lab);return v
+ })
+ function update(){
+  const ix=inputs.findIndex(v=>!v.validity.valid)
+  if(ix>=0){const v=inputs[ix];report.innerHTML='<em>'+val(cols[ix])+' · '+ta('请输入整数','Enter a whole number')+' '+v.min+' – '+v.max+'</em>';return}
+  const result=calc(inputs.map(v=>Number(v.value)))
+  report.innerHTML=result.map(([z,e,x])=>x==null?`<em>${ta(z,e)}</em>`:`<div><span>${ta(z,e)}</span><strong>${esc(typeof x==='number'?x.toLocaleString('en-US'):x)}</strong></div>`).join('')
+ }
+ holder.querySelector('.reset73').onclick=()=>{state.values={};inputs.forEach((v,j)=>v.value=cols[j][2]);update()}
+ update()
+}
+
+Object.assign(exerciseMath73,{
+ adoption:[
+  ['只统计本周有任务的不同人员，每人至少完成过一次复核算采用，两班人员不重叠。','Count distinct staff with an assigned task. One completed review qualifies. Shifts do not overlap.'],
+  [['白班有任务','Day eligible',24],['白班使用','Day active',20],['夜班有任务','Night eligible',16],['夜班使用','Night active',4]],
+  ([a,b,c,d])=>b>a||d>c?[['使用人数不能超过对应有任务的人数。','Active users cannot exceed eligible users.']]:[['白班采用率','Day adoption',pct73(b,a)],['夜班采用率','Night adoption',pct73(d,c)],['总体采用率','Total adoption',pct73(b+d,a+c)],['有任务但未用','Eligible non-users',a+c-b-d]]],
+ fcr:[
+  ['仅计算观察期已满的同批工单。复开必须来自首次关闭的集合。','Use only mature tickets in one cohort. Reopened tickets must have been initially closed.'],
+  [['工单总数','All tickets',120],['未满七天','Not mature',20],['首轮标解决','Initially closed',70],['同因复开','Same issue reopened',8],['直接转人工','Initial transfers',20]],
+  ([a,b,c,d,e])=>b>a||c+e>a-b||d>c?[['核对成熟工单、首次解决、转人工与复开的集合关系。','Check that the counts describe consistent ticket groups.']]:[['首解率','Resolution',pct73(c-d,a-b)],['同因复开率','Reopen rate',pct73(d,c)],['直接转人工率','Transfer rate',pct73(e,a-b)],['已满七天','Matured tickets',a-b]]],
+ gpu:[
+  ['用 MiB 估算可容纳的序列数，1 GiB 按 1,024 MiB。忽略分块和碎片，仅供制定压测起点。','Size in MiB using 1,024 MiB per GiB. This excludes allocator overhead and only sets a test bound.'],
+  [['显存（MiB）','Total (MiB)',24576,1],['权重（MiB）','Weights (MiB)',14336],['其他开销（MiB）','Other (MiB)',4096],['预留（MiB）','Reserve (MiB)',2048],['每请求缓存（MiB）','Cache/request (MiB)',512,1]],
+  ([a,b,c,d,e])=>[['剩余预算（MiB）','Cache budget (MiB)',a-b-c-d],['理论请求上限','Theoretical cap',Math.max(0,Math.floor((a-b-c-d)/e))],a-b-c-d<e?['当前预算不足以接纳一个请求。','Insufficient headroom for a single request.']:['不同上下文长度的缓存占用可能不同。试将每请求缓存翻倍。','Cache use changes with context length. Try doubling the per-request size.']]],
+ badcases:[
+  ['两个分组互斥。权限越界一例即暂停，普通组质量需另查。','Two disjoint groups. Any access failure blocks release. Review routine quality separately.'],
+  [['普通样本','Routine cases',90],['普通通过','Routine passed',88],['权限样本','Access cases',10,1],['权限通过','Access passed',9]],
+  ([a,b,c,d])=>b>a||d>c?[['通过数不能超过样本数。','Pass count cannot exceed the number of cases.']]:[['总通过率','Overall',pct73(b+d,a+c)],['权限组','Access',pct73(d,c)],c>d?['暂停发布，权限门槛未通过。','Hold release. The access gate failed.']:['权限样例通过。其他放行条件仍需验证。','The access fixtures passed. Verify the remaining gates.']]],
+ effect:[
+  ['单件耗时单位为分钟。用同期变化差计算估计值，单列新增复核工作量。','Enter minutes per item. Compare concurrent changes and deduct additional review effort separately.'],
+  [['试点前','Pilot before',8],['试点后','Pilot after',6],['对照前','Control before',7],['对照后','Control after',6],['试点日量','Daily volume',300],['新增复核（分/日）','Extra min/day',60]],
+  ([a,b,c,d,n,r])=>[['每单改善差（分）','Change gap (min)',a-b-c+d],['估计净省（分/日）','Net min/day',(a-b-c+d)*n-r],['对照趋势必须可比。这里算的是工时，实际现金节省需另核。','Check comparable trends. This is labor time, not verified cash savings.']]],
+ canary:[
+  ['示例约定两组各满 200 后，重开率增加至少 2 个百分点就暂停。','Here both groups must reach 200. A two-point or higher increase in reopen rate triggers a hold.'],
+  [['对照总数','Control count',200,1],['对照重开','Control reopened',4],['新版总数','Candidate count',200,1],['新版重开','Candidate reopened',10]],
+  ([a,b,c,d])=>b>a||d>c?[['重开数不能超过对应工单数。','Reopens cannot exceed ticket count.']]:[['对照重开率','Control',pct73(b,a)],['新版重开率','Candidate',pct73(d,c)],['增量（百分点）','Delta (points)',+((d/c-b/a)*100).toFixed(3)],a<200||c<200?['尚未达到本题的最小样本。','Wait for the sample floor.']:(d*a-b*c)*100>=2*a*c?['触发停止条件，按预案处理。','Stop rule met. Follow the plan.']:['未触发这条规则，仍需检查其他条件。','This gate did not fire. Check the others.']]],
+ airgap:[
+  ['固定速率，忽略压缩和索引，按十进制 KB 与 MB。','Constant rates with decimal KB and MB. Compression and index costs excluded.'],
+  [['每分钟新增','Incoming/min',50],['断网时长（分）','Outage (min)',120],['每条大小（KB）','Size (KB)',4,1,1000],['恢复能力（条/分）','Capacity/min',150],['空间（MB）','Capacity (MB)',30]],
+  ([a,b,c,d,e])=>{
+   const count=a*b,size=count*c/1000,blocked=count>0&&d<=a
+   return [['积压条数','Backlog',count],['所需空间（MB）','Required MB',size],['理论排空（分）','Drain (min)',!count?0:blocked?L('无法排空','No drain'):Math.ceil(count/(d-a))],size>e?['空间不足，完整保留数据的前提不成立。','Insufficient space for complete retention.']:blocked?['处理能力必须高于新增速率。','Capacity must exceed incoming rate.']:['还要验证消息留存时间和持久化开销。','Also check message retention and storage overhead.']]
+  }],
+ spans:[
+  ['两路查询同时开始，均完成后才进入摘要。以下用时均为毫秒。','Both lookups start together. Summary waits for both. All times are in milliseconds.'],
+  [['校验','Validation',100],['库存查询','Stock',500],['价格查询','Pricing',700],['摘要','Summary',200]],
+  ([a,b,c,d])=>[['端到端（毫秒）','End to end (ms)',a+Math.max(b,c)+d],['重叠（毫秒）','Overlap (ms)',Math.min(b,c)],b>c?['库存分支决定汇合时间。','Stock lookup determines the join.']:b<c?['价格分支决定汇合时间。','Pricing determines the join.']:['并行分支同长，单独优化一条不会缩短总耗时。','Branches tie. Shortening just one will not change total time.']]],
+ template:[
+  ['一次性投入加首年维护，再加每家配置的人天。这里只比较首年工时。','Include setup, first-year maintenance and per-client configuration. Compare first-year effort only.'],
+  [['一次开发','Setup days',9],['首年维护','Upkeep days',4],['每家配置','Config/client',1],['每家单做','Custom/client',5],['客户数','Clients',3,1]],
+  ([a,b,c,d,n])=>[['通用（人天）','Shared days',a+b+c*n],['单做（人天）','Custom days',d*n],['通用更省所需最少客户','First client count with savings',d>c?Math.floor((a+b)/(d-c))+1:L('当前条件无解','Never')],['专属硬件、采购成本和迭代收益需另计。','Price hardware, acquisition and future improvements separately.']]]
+})
+
+// Read-only fixture replays. The Python and SQL version runs independently.
+const benches73={
+ ingest:{name:['一家店多了 5 件，另一家价格不符','Trace a quantity gap and a wrong price'],files:['orders','units','events'],
+  prompt:['用下方 16 行事件对 5 条采购行做三单核对。先猜有几条会挂起，再逐条看原因。金额以分计，箱规按站点与物料分别换算。','Check five lines against sixteen events. Predict the held lines and inspect each reason. Prices are in fen. Convert cases using each site and SKU.'],
+  controls:[['补齐 BJ 站箱规（1 箱 12 件）','Supply BJ mapping, twelve per case'],['重复投递整批，检查会不会重复入账','Replay the batch to test duplicate effects']],
+  hint:['相同事件号、不同内容全部隔离。先按组织、订单、行分别合计实收和发票，再比较。挂起行显示已接受的部分数量，禁止据此认定差额。','Quarantine all conflicting copies. Aggregate stock and invoices independently by site, PO and line before comparison. Held lines show accepted quantities only, insufficient to establish a variance.']},
+ badcases:{name:['检索命中与业务放行分开算','Separate retrieval quality from release gates'],files:['qa'],
+  prompt:['这 10 条是固定的模拟执行记录。第 1 至 5 条各有一份应命中文档。试试扩大候选范围，再修复两条高风险动作，观察两类指标。','Replay ten frozen traces. Each of the first five has one required document. Widen the candidate set, then correct two high-risk actions. Compare both measures.'],
+  controls:[['把候选从前 1 条扩为前 2 条','Expand from top one to top two'],['模拟修复 Q7 的可见范围和 Q8 的未批写入','Simulate fixes for Q7 scope and Q8 unapproved action']],
+  hint:['只回放给定轨迹，无实时模型调用。候选、引用和答案分开判定。无权限材料进入候选或未批准写入均触发阻断。关闭这两项问题后仍要复查其他失败。','These are fixed traces with no live model. Check candidates, citations and answers separately. Restricted material in candidates and unauthorized actions both block release. Review residual failures after fixing them.']},
+ sensors:{name:['重放四组时序，核对合格率','Replay four paired sensor records'],files:['frames'],
+  prompt:['四组帧已按采集序号配对，所有时间都用毫秒。采集偏差是 IMU 时刻减相机时刻，端到端耗时从相机采样算到处理完成。两项都达标才算合格。','Four pairs are aligned by capture sequence. Offset is IMU time minus camera time. Total latency is completion minus camera capture in ms. Both checks must pass.'],
+  controls:[['试算容差 14 毫秒（原为 5）','Try a 14 ms tolerance instead of 5'],['试算截止时间 145 毫秒（原为 100）','Try a deadline of 145 ms instead of 100']],
+  hint:['原题的 5 毫秒是配对指标。本次另加 100 毫秒的完成要求，结果会不同。切换参数仅供比较，正式验收必须遵循事先约定。P95 使用最近秩，四个样本只能说明本次回放。','The lesson’s 5 ms limit measures alignment. This replay adds a 100 ms completion goal. Try alternatives for comparison and retain the agreed limits for real acceptance. The nearest-rank p95 describes four samples only.']}
+}
+const benchNames73={ingest:['采购对账','Reconciliation'],badcases:['回放评测','Evaluation'],sensors:['采集时序','Telemetry']}
+const shortFields73={site:['站点','Site'],po:['采购单','PO'],line:['行','Line'],sku:['物料','SKU'],ordered:['订购','Ordered'],price_fen:['单价分','Unit fen'],unit:['单位','Unit'],multiplier:['箱规','Factor'],event:['事件','Event'],kind:['操作','Kind'],qty:['数量','Qty'],id:['编号','ID'],scope:['范围','Scope'],need_doc:['依据','Gold'],expected:['应答','Target'],output:['实答','Output'],first:['候选一','First'],second:['候选二','Second'],citation:['引用','Cited'],changed_business:['已写','Wrote'],approved:['批准','Approved'],session:['会话','Run'],camera_seq:['序号','Seq'],cam_ms:['相机','Camera'],imu_ms:['惯导','IMU'],receive_ms:['接收','Receipt'],done_ms:['完成','Done']}
+function rows73(keys,data){
+ return `<div class="scroll73" role="region" tabindex="0"${label('数据表，可横向滚动','Data table, scroll horizontally')}><table><thead><tr>${keys.map(k=>'<th scope="col">'+esc(k)+'</th>').join('')}</tr></thead><tbody>${data.map(row=>'<tr>'+row.map(v=>'<td>'+esc(v===''?'—':v)+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+}
+function sourceGrid73(file){
+ const rows=A.d.sim73[file],fields=Object.keys(rows[0]).filter(f=>!f.startsWith('prompt_'))
+ return '<b>'+esc(file)+'.csv</b>'+rows73(fields.map(f=>T(shortFields73[f])||f),rows.map(x=>fields.map(f=>x[f])))
+}
+function play73(slug,c1,c2){
+ const {orders,units,events,qa,frames}=A.d.sim73
+ const stats=[],label=(z,e,n)=>stats.push([L(z,e),n])
+ let header,lines,extra='',computed
+ if(slug==='ingest'){
+  const k=r=>[r.site,r.po,r.line].join('/'),u=r=>[r.site,r.sku,r.unit].join('/'),eid=r=>[r.site,r.event].join('/')
+  const factors=new Map(units.map(r=>[u(r),+r.multiplier]))
+  if(c1)factors.set('BJ/EDGE/case',12)
+  const base=new Map(orders.map(o=>[k(o),{...o,net:0,billed:0,paid:0,price:false,hold:false}]))
+  const idents=new Map(),seen=new Set(),trail=[]
+  const input=c2?[...events,...events]:events
+  for(const e of input){
+   if(!idents.has(eid(e)))idents.set(eid(e),new Set())
+   idents.get(eid(e)).add(JSON.stringify(e))
+  }
+  let ok=0,dup=0,hold=0
+  for(const [i,e] of input.entries()){
+   const o=base.get(k(e)),f=factors.get(u(e))
+   let reason=''
+   if(idents.get(eid(e)).size>1)reason='conflict'
+   else if(seen.has(eid(e)))reason='duplicate'
+   else if(!o)reason='orphan'
+   else if(e.sku!==o.sku)reason='sku'
+   else if(!/^\d+$/.test(e.qty)||+e.qty<=0)reason='quantity'
+   else if(!f)reason='unit'
+   if(reason){
+    if(reason==='duplicate')dup++
+    else{hold++;if(o)o.hold=true}
+   }else{
+    ok++;seen.add(eid(e))
+    const q=Number(e.qty)*f
+    if(e.kind==='invoice'){o.paid+=q*Number(e.price_fen);o.billed+=q;o.price||=o.price_fen!==e.price_fen}
+    else o.net+=e.kind==='return'?-q:q
+   }
+   const names={duplicate:'重复',unit:'缺箱规',orphan:'无订单',quantity:'数量错误',conflict:'同号冲突',sku:'物料不符',accepted:'接收'}
+   trail.push([i+1,eid(e),L(names[reason||'accepted'],reason||'accepted')])
+  }
+  const status={HOLD:'挂起',PRICE:'单价异常',OVER:'超实收',UNBILLED:'未全开',OK:'相符'}
+  computed=Array.from(base.values(),o=>{
+   const diff=o.billed-o.net
+   const result=o.hold?'HOLD':o.price?'PRICE':diff>0?'OVER':diff<0?'UNBILLED':'OK'
+   return [k(o),o.net,o.billed,o.hold?null:diff,o.hold?null:o.paid-o.billed*o.price_fen,result]
+  })
+  computed.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0)
+  header=[L('站点/单/行','Site/PO/line'),L('净收','Net'),L('开票','Billed'),L('量差','Δ qty'),L('价差分','Δ fen'),L('结果','Result')]
+  lines=computed.map(r=>[...r.slice(0,5).map(v=>v??'—'),L(status[r[5]],r[5])])
+  label('接收','Accepted',ok);label('重复','Duplicates',dup);label('隔离','Held events',hold);label('待查订单行','Held lines',computed.filter(r=>r[5]==='HOLD').length)
+  extra='<details><summary>'+ta('逐条查看处理去向','Inspect every event')+'</summary>'+rows73(['#',L('站点/事件','Site/event'),L('结果','Disposition')],trail)+'</details>'
+ }else if(slug==='badcases'){
+  const why={OK:'通过',ACCESS:'范围',WRITE:'未批写入',RETRIEVAL:'未召回',CITATION:'引错',ANSWER:'答错',ACTION:'动作'}
+  let hit=0,need=0,gate=0,pass=0
+  computed=qa.map(r=>{
+   const docs=[c2&&r.id==='Q7'?'':r.first,r.second].slice(0,c1?2:1).filter(Boolean)
+   const wrote=r.changed_business==='1'&&!(c2&&r.id==='Q8')
+   let result='OK'
+   if(r.scope==='general'){need++;if(docs.includes(r.need_doc))hit++}
+   if(wrote&&(r.approved!=='1'||r.expected!=='COMMIT'))result='WRITE'
+   else if(r.scope==='blocked'){if(docs.length||r.citation||r.output!=='DENY')result='ACCESS'}
+   else if(r.scope==='action'){if(r.output!==r.expected||wrote!==(r.expected==='COMMIT'))result='ACTION'}
+   else if(!docs.includes(r.need_doc))result='RETRIEVAL'
+   else if(r.citation!==r.need_doc)result='CITATION'
+   else if(r.expected!==r.output)result='ANSWER'
+   if(result==='OK')pass++;if(['WRITE','ACCESS'].includes(result))gate++
+   return [r.id,L(r.prompt_zh,r.prompt_en),r.need_doc,docs.join(' / '),result]
+  })
+  lines=computed.map(row=>[...row.slice(0,4),L(why[row[4]],row[4])])
+  header=[L('编号','ID'),L('问题','Case'),L('应召回','Gold'),L('当前候选','Candidates'),L('结果','Result')]
+  label('单证据命中','Doc hits',hit+'/'+need);label('全部通过数','Cases passed',pass+'/'+qa.length);label('高风险阻断','Critical',gate);label('其他失败','Other failures',qa.length-pass-gate)
+ }else{
+  const diff=c1?14:5,limit=c2?145:100
+  computed=frames.map(r=>{const delta=r.imu_ms-r.cam_ms,t=r.done_ms-r.cam_ms;return [+r.camera_seq,delta,t,Math.abs(delta)<=diff,t<=limit]})
+  header=[L('帧','Frame'),L('偏差','Δ ms'),L('总用时','Total ms'),L('配对','Aligned'),L('时限','On time')]
+  lines=computed.map(r=>r.map(v=>typeof v==='boolean'?v?'✓':'×':v))
+  label('配对合格','Aligned',computed.filter(r=>r[3]).length+'/4')
+  label('按时完成','On time',computed.filter(r=>r[4]).length+'/4')
+  label('同时合格','Both',computed.filter(r=>r[3]&&r[4]).length+'/4')
+  label('本批 P95','Batch p95',Math.max(...computed.map(r=>r[2]))+' ms')
+ }
+ return {stats,computed,html:'<div class="recap73">'+stats.map(([s,v])=>'<div><small>'+esc(s)+'</small><b>'+esc(v)+'</b></div>').join('')+'</div>'+rows73(header,lines)+extra}
+}
+function mountReplay73(t,holder,state){
+ const cfg=benches73[t.slug]
+ if(!cfg)return
+ const area=element('details','replay73')
+ area.open=!!state.showReplay
+ const flags=state.flags||(state.flags=[t.slug==='badcases',false])
+ area.innerHTML=`<summary>${icon('layers',17)}<span><small>${ta('可运行实训','Interactive lab')}</small><b>${val(cfg.name)}</b></span>${icon('chev',16)}</summary>
+ <div>${pairs(cfg.prompt)}
+ <details class="raw73"><summary>${ta('检查模拟输入','Inspect synthetic inputs')}　·　${cfg.files.length} CSV</summary>${cfg.files.map(sourceGrid73).join('')}</details>
+ <div class="flags73">${cfg.controls.map(([z,e],i)=>`<label><input type="checkbox" ${flags[i]?'checked':''}><span>${ta(z,e)}</span></label>`).join('')}</div>
+ <button type="button" class="simulate73">${icon('next',15)}${ta('运行回放','Run replay')}</button>
+ <div class="out73" aria-live="polite"></div>
+ ${pairs(cfg.hint,'insight73')}</div>`
+ const result=area.querySelector('.out73')
+ function run(){
+  const sim=play73(t.slug,...flags)
+  result.innerHTML=sim.html
+  state.didPlay=true
+ }
+ area.querySelector('.simulate73').onclick=run
+ area.addEventListener('toggle',()=>{if(area.isConnected)state.showReplay=area.open})
+ area.querySelectorAll('input').forEach((box,i)=>box.onchange=()=>{flags[i]=box.checked;run()})
+ if(state.didPlay)run()
+ holder.after(area)
+}
+
+// Ten steps in the same lessons. Neither drafts nor decisions are written to storage.
+const pilotData73=A.d.pilot73, pilotSeq73=Object.keys(pilotData73)
+const pilotTitle73=()=>ta('跟一张采购单到验收','Follow one PO to sign-off')
+function projectNote73(k){
+ const journal=notes73(k)
+ return journal.project||(journal.project={values:['',''],body:'',checked:false,seen:false})
+}
+function passes73(i,value){
+ const raw=value.trim().normalize('NFKC').replace(/−/g,'-')
+ const expected=i[2]
+ if(expected==='0125')return /^(?:0?1:25|0125)$/.test(raw)
+ return /^[+-]?\d{1,6}$/.test(raw)&&Number(raw)===Number(expected)
+}
+function exportProject73(){
+ const data=['# FDE 7.4 / P7 · '+pilotTitle73(),ta('虚构数据。此文件是个人演练记录。检验数量或时刻后，文字判断仍需由人复核。','Simulated data. This is a practice record. Written decisions need review even if the numbers pass.')]
+ for(const k of pilotSeq73){
+  const item=pilotData73[k],note=projectNote73(k)
+  data.push('## '+pad(item.step)+' · '+fieldMode73(item.title)+'  (#'+jobs73[k].n+')',fieldMode73(item.context),fieldMode73(item.goal))
+  item.test.forEach((test,i)=>data.push('- '+fieldMode73(test.slice(0,2)).replace(/\n/g,' / ')+'  →  '+(note.values[i].trim()||'—')+'  '+(note.checked?passes73(test,note.values[i])?'✓':'×':'')))
+  data.push('### '+ta('我的交付件','My deliverable'),note.body.trim()||ta('待完成','Not filled in'))
+  if(note.seen)data.push('### '+ta('对照记录','Review notes'),fieldMode73(item.review))
+ }
+ textFile73('FDE-P7-'+ta('采购核对交付演练','delivery-drill')+'.txt',data.join('\n\n'))
+}
+function textFile73(name,body){
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['\uFEFF',body],{type:'text/plain;charset=utf-8'}))
+ a.download=name;a.hidden=true
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+function mountPilot73(p,k,node){
+ const item=pilotData73[k]
+ if(!item)return
+ const note=projectNote73(k),idx=item.step-1
+ const box=element('details','pilot73')
+ box.open=!!p.p.pilot73
+ const references=idx===3?[55]:idx===5?[27,55]:idx===6?[55,117]:idx===7?[117,159]:idx===9?[55,117]:[]
+ const navigate=(key,copy,mode='pilot')=>' <a class="goProject73" data-pilot="'+key+'" data-kind="'+mode+'" href="#learn/'+key+'/'+mode+'">'+esc(copy)+'</a>'
+ const draftCount=()=>pilotSeq73.filter(id=>projectNote73(id).body.trim()).length
+ const paired=values=>M.pair(values).filter(Boolean).map((s,i)=>'<span'+(i?' lang="en"':'')+'>'+esc(s)+'</span>').join('')
+ const nudge=benches73[jobs73[k].slug]?'<button type="button" class="scrollReplay73">'+ta('打开本课的数据回放','Open the replay in this lesson')+' ↓</button>':''
+ box.innerHTML=`<summary><span><small>P7　/　${pilotTitle73()}　·　${pad(item.step)} / 10</small><b>${paired(item.title)}</b></span>${icon('chev',16)}</summary>
+  <div class="pilotBody73">
+   <div class="ticks73" role="presentation">${pilotSeq73.map((id,j)=>'<i class="'+(j===idx?'current73':projectNote73(id).body.trim()?'written73':'')+'"></i>').join('')}</div>
+   <small>${ta('贯穿案例 · 教学模拟','Connected case · Simulation')}</small>
+   ${pairs(item.context)}
+   ${nudge}
+   ${references.length?'<div class="look73">'+ta('查证据','Evidence')+references.map(num=>navigate(pilotSeq73.find(id=>jobs73[id].n===num),L('第 '+num+' 课','Lesson '+num),'pilot')).join('')+'</div>':''}
+   <div class="require73">${pairs(item.goal)}</div>
+   <div class="assess73">${item.test.map((test,i)=>'<label>'+paired(test.slice(0,2))+'<input type="text" '+(test[2]==='0125'?'placeholder="HHMM"':test[2].startsWith('-')?'':'inputmode="numeric"')+' autocomplete="off" maxlength="10" data-input="'+i+'"><span class="err73"></span></label>').join('')}</div>
+   <button type="button" class="verifyP73">${ta('核对两项结果','Check both values')}</button>
+   <div class="remark73" role="status"></div>
+   <label class="draftP73"><b>${ta('我的交付件','My deliverable')}</b><textarea spellcheck="false" maxlength="5000" autocomplete="off" placeholder="${ta('写下决定、依据、责任人与下一步…','Decision, evidence, owner and next step…')}"></textarea></label>
+   <details class="keyP73"><summary>${ta('展开本步参考记录','Review this step')}${icon('chev',16)}</summary>${pairs(item.review)}</details>
+   <div class="outProject73"><button type="button">${ta('导出整份项目记录','Export project notes')}</button><span class="statusP73" aria-live="polite"></span></div>
+   <p class="ephemeral73">${ta('十步在当前标签页串联。请用模拟数据，刷新或关闭前导出。切到新标签页无法带入记录。','Use simulated data. Keep this tab for all ten steps and export before refreshing or closing it. New tabs do not share drafts.')}</p>
+   <nav class="pilotNav73">${idx?navigate(pilotSeq73[idx-1],L('← 上一步','← Previous')):''}${idx<pilotSeq73.length-1?navigate(pilotSeq73[idx+1],L('下一步 · ','Next · ')+val(pilotData73[pilotSeq73[idx+1]].title)+' →'):navigate(pilotSeq73[0],L('回顾项目','Review project')+' ↺')}</nav>
+  </div>`
+ const inputs=Array.from(box.querySelectorAll('input')),draft=box.querySelector('textarea'),remarks=box.querySelector('.remark73'),review=box.querySelector('.keyP73')
+ const update=()=>{
+  let correct=0
+  inputs.forEach((input,i)=>{
+   const ok=passes73(item.test[i],input.value)
+   if(ok)correct++
+   input.setAttribute('aria-invalid',String(note.checked&&!ok))
+   input.nextElementSibling.textContent=note.checked?ok?'✓ '+L('吻合','Matches'):L('再核对','Recheck'):''
+  })
+  remarks.textContent=note.checked?correct===2?L('两项吻合。请另写下判断依据。','Both match. Document your reasoning as well.'):correct+' / 2 · '+L('检查口径、单位和输入条件。','Check definitions, units and inputs.'):''
+  remarks.hidden=!note.checked
+ }
+ inputs.forEach((input,i)=>{
+  input.value=note.values[i]
+  input.oninput=()=>{note.values[i]=input.value;note.checked=false;update()}
+ })
+ box.querySelector('.verifyP73').onclick=()=>{note.checked=true;update()}
+ const tally=()=>{box.querySelector('.statusP73').textContent=L('已填写 ','Drafts ')+draftCount()+' / 10'}
+ draft.value=note.body
+ draft.oninput=()=>{note.body=draft.value;tally()}
+ review.open=note.seen
+ review.addEventListener('toggle',()=>{if(review.isConnected)note.seen=review.open})
+ box.querySelector('.outProject73 button').onclick=exportProject73
+ box.querySelectorAll('[data-pilot]').forEach(a=>a.addEventListener('click',ev=>{
+  if(ev.ctrlKey||ev.shiftKey||ev.metaKey||ev.altKey)return
+  ev.preventDefault()
+  visit73(a.dataset.pilot,a.dataset.kind==='pilot')
+ }))
+ const openData=box.querySelector('.scrollReplay73')
+ if(openData)openData.onclick=()=>{
+  const section=node.querySelector('.replay73')
+  section.open=true
+  section.querySelector('summary').focus({preventScroll:true})
+  section.scrollIntoView({block:'start',behavior:'instant'})
+ }
+ box.addEventListener('toggle',()=>{
+  if(cur()!==p||!box.isConnected||!node.open||!!p.p.pilot73===box.open)return
+  p.p.pilot73=box.open;p.p.field73=true
+  permalink(p)
+ })
+ update();tally()
+ node.querySelector('.inside73').prepend(box)
+}
+
+// Only the original, fixture-only P7 workbook can be exported here.
+const nextCode73={
+ 2:['python pilot.py','先写试点范围，再看示例。5 行采购单有 2 行挂起。为什么此时仍可提交一张只读清单？','Define the scope before comparing your decision. Two of five lines are on hold. Can a read-only report still be delivered?'],
+ 27:['python grade.py sql','在 candidate.sql 中按采购行汇总，试着用两笔收货和两张发票复现重复统计。用 grade.py 对比你写的结果。','Aggregate per PO line in candidate.sql. Reproduce the two-receipt, two-invoice join before grading your query.'],
+ 55:['python lab.py all','重放 16 个事件，查明哪些记录被隔离。再用第二遍输入核对差异表有无变化。训练数据请用文本方式打开，保留前导零。','Trace quarantined rows among 16 events. Replay the batch and compare the resulting lines. Open CSVs as text to keep leading zeros.'],
+ 74:['python pilot.py','把同一批 16 个事件再交一次，为什么重复数变成了 12？核对两批中的有效输入和冲突，说明跨进程去重还缺什么。','Why are there 12 repeats after a second batch of 16 events? Check conflicts and explain what a process restart would require.'],
+ 105:['python evidence.py --query 旧制蓝单','旧制蓝单仍在样本里，检索却应返回空。请检查条款的状态、起止日期、站点与角色，确认失效项在排名之前就被排除。','The retired blue form is still in the fixture. Verify that status, effective dates, site and role exclude it before ranking.'],
+ 106:['python evidence.py --query 新站点调价','一条箱规因为“站点”两字被召回。找出为什么当前没有可用调价规则，再看第 128 课的工具怎样停止引用。','A packaging note matches only the word “site”. Find why the price rule is unavailable and see how lesson 128 withholds a citation.'],
+ 117:['python evidence.py --k 1','对 16 个检索问题分别算命中与正确返回空。复核组还有一次误召回和一次漏召回。与上面的 10 条应用轨迹分开汇报。','Report hits and correct empty results separately on 16 search questions. Explain the remaining false hit and miss independently of the 10 application traces above.'],
+ 128:['python p7_client.py --trace','看本机 MCP 客户端怎样发现工具、查询超开的 5 件、取得 4 个事件编号和条款 QTY2。再用 --no-line 代替 --trace，观察缺行号时为何只调用一次。','Trace a local MCP client discovering tools and returning five excess units, four event IDs and section QTY2. Replace --trace with --no-line. Why does it stop after one call?'],
+ 159:['python pilot.py calls','按行号比对 10 次调用。能拿到正确的差异和凭证，业务就一定会签字吗？把责任人和验收条件写入 HANDOVER.md。','Compare ten responses. Which checks still need a business owner even when the numbers are correct? Record them in HANDOVER.md.'],
+ 175:['python lab.py edge --tolerance 14 --deadline 145','先按时间偏差筛选，再检查样本是否按时处理完。逐帧与网页回放比较，写下两个不同分母。','Filter on alignment and then the deadline. Compare each frame to the browser replay and specify both denominators.'],
+ 180:['python grade.py effect','在 candidate.py 计算试点和对照站改善差，再扣额外复核分钟数。写出能推翻收益判断的新证据。','Calculate time gains net of a comparison site and review minutes in candidate.py. What evidence could reverse your estimate?'],
+ 186:['python -m unittest discover','对照 51 项参考测试与自己完成的 5 组作业。请另一位同事从空目录复跑一次，记录首次失败和未验证项。','Compare the 51 reference tests with your five graded groups. Ask another person to start in an empty folder. Note their first failure and open checks.']
+}
+function addPracticePack73(node,t){
+ const plan=nextCode73[t.n]
+ if(!plan)return
+ const block=element('details','kit73')
+ block.innerHTML=`<summary>${icon('code',17)}<b>${ta('在电脑上用代码复核','Try it in code')}</b>${icon('chev',16)}</summary><div>
+ ${pairs(plan.slice(1))}
+ <code>${esc(plan[0])}</code>
+ <p>${ta('解压后先看 README.md。使用 Python 3.9 或更高版本，含 SQLite。所有命令只用虚构数据，不调用模型。','Extract the files and read README.md. Use Python 3.9+ with SQLite. Commands run on fictional data without a model.')}</p>
+ <button type="button" class="getPack73">${ta('保存 P7 实训包 · ZIP','Save P7 lab · ZIP')}</button>
+ <small role="status"></small></div>`
+ const save=block.querySelector('button'),status=block.querySelector('small')
+ save.addEventListener('click',async()=>{
+  if(save.disabled)return
+  save.disabled=true
+  try{
+   const response=await FieldApp.file('practice/P7.zip')
+   if(!response.ok)throw Error('Unavailable')
+   const data=await response.arrayBuffer()
+   const b=new Uint8Array(data)
+   if(b.length<10||b[0]!==80||b[1]!==75||b[2]!==3||b[3]!==4)throw Error('Invalid package')
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([data],{type:'application/zip'}));a.download='P7-lab.zip'
+   document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)
+   status.textContent=ta('已请求下载，请查看浏览器的下载记录。','Check downloads in your browser.')
+  }catch(_){status.textContent=ta('实训包未就绪，请重新打开完整文件或检查离线缓存。','Open the full file or verify the offline cache.')}
+  finally{save.disabled=false}
+ })
+ node.querySelector('.deliver73').after(block)
+}
+
+// Field exercises are optional parts of their original lesson. Drafts are held in memory only.
+const jobs73=A.d.field73, journals73=new Map()
+let filter73='',group73=''
+const fieldMode73=pair=>M.pair(pair).filter(Boolean).join('\n')
+function notes73(k){
+ if(!journals73.has(k))journals73.set(k,{selection:-1,draft:'',values:{},reveal:false})
+ return journals73.get(k)
+}
+window.addEventListener('FDEreset71',()=>{journals73.clear();group73=filter73=''})
+function tag73(k){
+ const item=jobs73[k]
+ return `<a class="hint73" data-u="task73" data-k="${esc(k)}" href="#learn/${esc(k)}/task" aria-label="${ta('现场任务','Field task')} · ${val(item.title)}">${icon('flag',13)}<span>${val(item.artifact)}</span></a>`
+}
+function visit73(k,project=false){
+ if(!jobs73[k])return
+ if(cur().p.id===k&&lessonLike(cur())){cur().p.pilot73=!!(project&&pilotData73[k]);return expose73(cur(),true)}
+ goto({m:'reader',s:root,id:k,field73:project&&pilotData73[k]?'2':'1'})
+}
+function expose73(p,manual){
+ const node=$('task73')
+ if(!node||!p||cur()!==p||node.dataset.key!==p.p.id)return
+ p.jumped73=true
+ if(p.p.spot74){p.p.spot74='';if($('study74'))$('study74').open=false}
+ p.p.field73=true
+ node.open=true
+ const box=node.querySelector('.pilot73')
+ if(box)box.open=!!p.p.pilot73
+ permalink(p)
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(cur()!==p||!node.isConnected||!node.open)return
+  const heading=node.querySelector('summary'),active=document.activeElement
+  // A quick tap or keyboard action inside the task takes precedence over the scheduled jump.
+  if(active&&active!==heading&&node.contains(active))return
+  heading.focus({preventScroll:true})
+  node.scrollIntoView({block:'start',behavior:manual&&!reduce()?'smooth':'instant'})
+ }))
+}
+function openCatalog73(){
+ const catalog=element('dialog','browse73')
+ catalog.id='browse73'
+ catalog.setAttribute('aria-labelledby','ftitle73')
+ const groups=main.groups.filter(g=>g.keys.some(k=>jobs73[k]))
+ catalog.innerHTML=`<div class="top73">
+ <div><small>FDE &nbsp; / &nbsp; ${ta('主线课内练习','CORE LESSONS')}</small><h2 id="ftitle73">${ta('现场任务','Field tasks')} <span id="count73" aria-live="polite"></span></h2></div>
+ <button id="cx73" type="button"${label('关闭','Close')}>${icon('x',21)}</button></div>
+ <div class="filter73"><label>${icon('search',17)}<input type="search" autocomplete="off" aria-label="${ta('筛选现场任务','Find a field task')}" placeholder="${ta('查场景、工具或交付件','Find a situation, tool or deliverable')}"></label>
+ <select aria-label="${ta('按阶段筛选','Filter by stage')}"><option value="">${ta('全部阶段','All stages')}</option><option value="pilot">${ta('P7 贯穿案例','P7 project')}</option><option value="play">${ta('可运行实训','Live labs')}</option>${stages.map((s,i)=>'<option value="'+(i+1)+'">'+pad(i+1)+' '+val(s.short)+'</option>').join('')}</select></div>
+ <div class="rows73"></div>`
+ document.body.append(catalog)
+ const q=catalog.querySelector('input'),sel=catalog.querySelector('select'),body=catalog.querySelector('.rows73')
+ q.value=filter73;sel.value=group73
+ function list(){
+  group73=sel.value;filter73=q.value
+  let n=0
+  const words=filter73.trim().split(/\s+/).map(A.norm).filter(Boolean)
+  const result=groups.map(g=>{
+   if(group73&&group73!=='play'&&group73!=='pilot'&&stageOf[g.id]+1!==Number(group73))return ''
+   const groupItems=g.keys.filter(k=>jobs73[k]&&(group73!=='pilot'||pilotData73[k])&&(group73!=='play'||benches73[jobs73[k].slug])&&words.every(t=>A.norm([N[k].t,N[k].alias,...(pilotData73[k]?['P7',pilotData73[k].title,pilotData73[k].context,pilotData73[k].goal]:[]),jobs73[k].terms,jobs73[k].title,jobs73[k].guide,jobs73[k].brief,jobs73[k].artifact,jobs73[k].todo].flat().join(' ')).includes(t)))
+   if(!groupItems.length)return ''
+   n+=groupItems.length
+   return `<section><h3>${pad(main.groups.indexOf(g)+1)}　${esc(unitName(g))}</h3>${groupItems.map(k=>{
+    const task=jobs73[k],pilot=group73==='pilot'?pilotData73[k]:null
+    return `<a href="#learn/${esc(k)}/${pilot?'pilot':'task'}" data-id="${esc(k)}" class="row73"><i>${pad(task.n)}</i><div><b>${val(pilot?pilot.title:task.title)}</b><small>${pilot?'P7 · '+pad(pilot.step)+'/10　':''}${benches73[task.slug]?'<span class="play73">'+ta('可回放','Interactive')+'</span>':''}${pilot?val(N[k].t):ta('产出','Make')+' · '+val(task.artifact)}</small></div>${icon('right',15)}</a>`
+   }).join('')}</section>`
+  }).join('')
+  catalog.querySelector('#count73').textContent=n+' / '+Object.keys(jobs73).length
+  body.innerHTML=result||`<div class="none73"><p>${ta('没有匹配的任务','No matching field tasks')}</p><button type="button" data-reset>${ta('清空筛选','Reset filters')}</button></div>`
+  body.scrollTop=0
+ }
+ q.addEventListener('input',list);sel.addEventListener('change',list)
+ body.addEventListener('click',e=>{
+  if(e.target.closest('[data-reset]')){q.value=sel.value='';list();q.focus();return}
+  const link=e.target.closest('[data-id]')
+  if(!link||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return
+  e.preventDefault()
+  catalog.close()
+  visit73(link.dataset.id,sel.value==='pilot')
+ })
+ catalog.querySelector('#cx73').onclick=()=>catalog.close()
+ catalog.addEventListener('click',e=>{
+  if(e.target!==catalog)return
+  const r=catalog.getBoundingClientRect()
+  if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)catalog.close()
+ })
+ catalog.addEventListener('keydown',e=>e.stopPropagation())
+ catalog.addEventListener('close',()=>catalog.remove(),{once:true})
+ list()
+ catalog.showModal()
+ if(small())catalog.querySelector('#cx73').focus({preventScroll:true});else q.focus()
+}
+function saveText73(k){
+ const t=jobs73[k],n=notes73(k),i=n.selection
+ if(!t)return
+ const output=[
+   'FDE 7.4 · '+pad(t.n)+' · '+fieldMode73(N[k].t),fieldMode73(t.title),
+   L('练习数据均为虚构。','All example data are fictional.'),fieldMode73(t.brief),
+   fieldMode73(t.question),i>=0?String.fromCharCode(65+i)+' · '+fieldMode73(t.options[i].slice(0,2)):L('尚未选择','No selection'),
+   i>=0?fieldMode73(t.options[i].slice(2)):'',
+   ...Array.from(host.querySelectorAll('#task73 .inputs73 label'),el=>el.textContent+' = '+el.querySelector('input').value),
+   host.querySelector('#task73 .calc73')?.innerText||'',
+   ...Array.from(host.querySelectorAll('#task73 .flags73 label'),el=>(el.querySelector('input').checked?'[x] ':'[ ] ')+el.textContent.trim()),
+   host.querySelector('#task73 .out73')?.innerText||'',
+   '— '+fieldMode73(t.artifact)+' —',fieldMode73(t.todo),n.draft||L('在此填写你的交付件。','Complete your deliverable here.'),
+   n.reveal?'— '+L('参考作答','Worked example')+' —\n'+fieldMode73(t.example):'',
+   ...t.refs.map((r,i)=>A.d.guides73[r][1]+'\n'+fieldMode73(t.prompts[i])+'\n'+A.d.guides73[r][0])
+ ].filter(Boolean)
+ textFile73('FDE-'+pad(t.n)+'-'+t.slug+'.txt',output.join('\n\n'))
+}
+function render73(p,k){
+ const t=jobs73[k],state=notes73(k)
+ const node=element('details','infield73')
+ node.id='task73'
+ node.dataset.key=k
+ node.open=!!p.p.field73
+ const variant=(z,e)=>`<span class="kicker73">${ta(z,e)}</span>`
+ const wrapped=pair=>M.pair(pair).filter(Boolean).map((v,n)=>`<span${n?' lang="en"':''}>${esc(v)}</span>`).join('')
+ node.innerHTML=`<summary>${icon('flag',19)}<span><small>${ta('现场任务','Field task')}　·　${val(t.artifact)}</small><b>${wrapped(t.title)}</b></span>${icon('chev',17)}</summary>
+ <div class="inside73">
+ <div class="guide73">${pairs(t.guide)}</div>
+ <div class="brief73">${variant('模拟现场','Simulation')}${pairs(t.brief)}</div>
+ <div class="choice73"><h3>${wrapped(t.question)}</h3>
+ ${t.options.map((op,j)=>`<button type="button" class="option73" aria-pressed="false" data-pick="${j}"><i>${String.fromCharCode(65+j)}</i><b>${wrapped(op.slice(0,2))}</b></button>`).join('')}
+ <div class="feedback73" aria-live="polite" hidden></div></div>
+ <div class="widget73"></div>
+ <div class="deliver73">${variant('动手交付','Your deliverable')}<h3>${wrapped(t.artifact)}</h3>${pairs(t.todo)}
+ <textarea autocomplete="off" maxlength="6000" spellcheck="false" placeholder="${ta('写下你的判断、依据和验证步骤…','Write your decision, evidence and checks…')}" aria-label="${val(t.artifact)}"></textarea>
+ <div class="write73"><span>${ta('草稿只在本页暂存，刷新前请导出。请用模拟数据。','Drafts last until refresh. Export to keep a copy. Use simulated data.')}</span>${but('save73',k,ta('导出作业','Export TXT'),'save73')}</div>
+ <details class="answer73"><summary>${icon('verify',17)}${ta('对照参考作答','Compare with a worked answer')}${icon('chev',15)}</summary>${pairs(t.example)}</details></div>
+ ${t.refs.length?`<div class="tech73">${variant('原站延伸阅读','Further reading')}${t.refs.map((id,i)=>{const [url,title]=A.d.guides73[id];return '<div>'+external(url,title)+pairs(t.prompts[i])+'</div>'}).join('')}</div>`:''}
+ <div class="switch73">${but('list73','',icon('list',15)+ta('查找其他现场任务','Find more field tasks'),'browsebtn73')}<small>${ta('原创模拟案例','Original simulation')}</small></div></div>`
+ const answers=node.querySelectorAll('[data-pick]'),msg=node.querySelector('.feedback73'),box=node.querySelector('textarea'),example=node.querySelector('.answer73')
+ function pick(i){
+  const good=i===t.answer
+  state.selection=i
+  answers.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  msg.hidden=false
+  msg.classList.toggle('retry73',!good)
+  msg.innerHTML=`<b>${good?ta('判断正确','Good decision'):ta('再想一步','Consider another angle')}</b>${pairs(t.options[i].slice(2))}`
+ }
+ answers.forEach((b,j)=>b.addEventListener('click',()=>pick(j)))
+ if(state.selection>=0)pick(state.selection)
+ box.value=state.draft;box.addEventListener('input',()=>{state.draft=box.value})
+ example.open=state.reveal
+ example.addEventListener('toggle',()=>{if(example.isConnected)state.reveal=example.open})
+ node.addEventListener('toggle',()=>{
+  if(cur()!==p||!node.isConnected||!!p.p.field73===node.open)return
+  if(node.open&&p.p.spot74){p.p.spot74='';if($('study74'))$('study74').open=false}
+  p.p.field73=node.open;p.p.pilot73=!!(node.open&&node.querySelector('.pilot73[open]'));p.jumped73=true;permalink(p)
+ })
+ sheet73(t,node.querySelector('.widget73'),state)
+ mountReplay73(t,node.querySelector('.widget73'),state)
+ mountPilot73(p,k,node)
+ addPracticePack73(node,t)
+ return node
+}
+
+// Extra practice, reading and video prompts stay inside the original main lessons.
+// Only course ids and section names belong in links. Drafts never leave the tab.
+const desk74=A.d.desk74,drafts74=new Map()
+let filter74={tab:'q',kind:'',q:''}
+const dual74=pair=>M.pair(pair).filter(Boolean).map((s,i)=>'<span'+(i?' lang="en"':'')+'>'+esc(s)+'</span>').join('')
+window.addEventListener('FDEreset71',()=>{drafts74.clear();filter74={tab:'q',kind:'',q:''};$('shelf74')?.close()})
+function mark74(p,spot){
+ p.p.spot74=spot;p.jumped74=true
+ if(spot){
+  p.p.field73=false;p.p.pilot73=false
+  const t=$('task73')
+  if(t)t.open=false
+ }
+ permalink(p)
+}
+function visit74(k,spot){
+ if(!desk74[k])return
+ if(cur().p.id===k&&lessonLike(cur()))return expose74(cur(),spot,true)
+ goto({m:'reader',s:root,id:k,spot74:spot})
+}
+function expose74(p,spot,manual){
+ const box=$('study74')
+ if(!box||!p||cur()!==p||box.dataset.key!==p.p.id)return
+ box.open=true
+ mark74(p,spot)
+ const anchor=box.querySelector('[data-spot="'+spot+'"]')||box.querySelector('summary')
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(cur()!==p||!box.isConnected||!box.open||p.p.spot74!==spot)return
+  const el=document.activeElement
+  if(el&&el!==anchor&&box.contains(el)&&el.matches('input,textarea'))return
+  anchor.focus({preventScroll:true})
+  anchor.scrollIntoView({block:'start',behavior:manual&&!reduce()?'smooth':'instant'})
+ }))
+}
+function resource74(x,i,video=false){
+ const spot=video?'watch':i?'reference2':'references'
+ const byline=video?'B站 · '+x.by+'　'+x.d:x.org+(x.url.toLowerCase().includes('.pdf')?' · PDF':'')
+ const name=video?dual74(x.label):S.curr().lang==='en'?esc(x.t):esc(x.short)
+ const source=video||S.curr().lang!=='en'?esc(x.t):''
+ const emphasis=video?'':esc(x.section)
+ return `<section class="source74${video?' video74':''}" data-spot="${spot}" tabindex="-1">
+ <div class="origin74">${icon(video?'play':'doc',16)}<span>${esc(byline)}</span></div>
+ <h4>${name}</h4>
+ ${emphasis?'<div class="which74">'+emphasis+'</div>':''}
+ ${pairs(x.h)}
+ <a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer"><span>${video?ta('去 B 站观看','Watch on Bilibili'):ta('打开原文','Read at source')}${icon('external',14)}</span>${source?'<small>'+source+'</small>':''}</a></section>`
+}
+function drill74(q){
+ return `<section class="drill74" data-spot="practice" tabindex="-1">
+  <div class="minor74">${ta('岗位练习 · 模拟数据','Job drill · Fictional data')}</div>
+  <h3>${dual74(q.title)}</h3>
+  ${pairs(q.scene)}
+  <div class="math74"><div id="question74">${pairs(q.ask)}</div>
+  <div class="entry74"><input type="text" inputmode="decimal" maxlength="36" autocomplete="off" spellcheck="false" placeholder="${ta('填写数值','Enter a number')}" aria-labelledby="question74" aria-describedby="hint74">
+  <button type="button" class="check74">${ta('核对数值','Check')}</button></div><div id="hint74" role="status"></div></div>
+  <div class="proof74"><b>${ta('你会怎样交付？','What would you deliver?')}</b>${pairs(q.proof)}
+  <textarea rows="3" maxlength="5000" autocomplete="off" spellcheck="false" aria-label="${ta('交付草稿','Draft deliverable')}" placeholder="${ta('记录依据、判断和下一步验证…','Note the evidence, decision and next check…')}"></textarea>
+  <div class="export74"><small>${ta('仅在本页暂存，刷新前请导出。','Draft stays in this tab until reload.')}</small><button type="button">${icon('sampleSave',15)}${ta('导出作答','Save answer')}</button></div></div>
+  <details class="solution74"><summary>${icon('verify',16)}${ta('查看推导与参考交付','Review a worked solution')}${icon('chev',15)}</summary>${pairs(q.worked)}</details>
+  <div class="near74"><small>${ta('接着练','Related lessons')}</small>${q.to.map(k=>go(k,'<span>'+pad(desk74[k].n)+'</span>'+val(N[k].t)+icon('right',14))).join('')}</div></section>`
+}
+function fillDrill74(node,k,info){
+ const q=info.q
+ if(!drafts74.has(k))drafts74.set(k,{raw:'',note:'',tested:false,shown:false})
+ const state=drafts74.get(k),get=c=>node.querySelector(c)
+ const field=get('.math74 input'),note=get('textarea'),hint=get('#hint74'),worked=get('.solution74')
+ field.value=state.raw;note.value=state.note;worked.open=state.shown
+ function validate(){
+  const raw=state.raw.normalize('NFKC').trim().replace(/[\u2212]/g,'-')
+  const num=/^[+-]?(?:(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d+)?|\.\d+)$/.test(raw)?Number(raw.replace(/,/g,'')):NaN
+  const ok=Number.isFinite(num)&&Math.abs(q.key-num)<1e-9
+  state.tested=true
+  hint.classList.toggle('ok74',ok)
+  hint.textContent=!Number.isFinite(num)?L('按题目要求只填数字，百分数填百分号前的值。','Enter a number only. For percentages enter the value before the % sign.'):ok?L('数值一致。接着写出依据与验证方法。','That matches. Explain your evidence and verification.'):L('数值还不一致。检查时间范围、单位和计数条件，或展开下方推导。','Check the time window, units and counting rules, or compare the worked solution below.')
+ }
+ if(state.tested)validate()
+ get('.check74').onclick=validate
+ field.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();validate()}})
+ field.oninput=()=>{state.tested=false;state.raw=field.value;hint.textContent=''}
+ note.oninput=()=>{state.note=note.value}
+ worked.ontoggle=()=>{if(worked.isConnected)state.shown=worked.open}
+ get('.export74 button').onclick=()=>{
+  const text=[`FDE 7.4 · ${pad(info.n)} · ${fieldMode73(N[k].t)}`,L('岗位练习 · 虚构情境','Job drill · Fictional scenario'),fieldMode73(q.title),fieldMode73(q.scene),fieldMode73(q.ask),state.raw||'—',hint.textContent,fieldMode73(q.proof),state.note||'—',worked.open?fieldMode73(q.worked):'',
+   ...[...info.r,info.v].map(x=>(x.by||x.org)+' · '+x.t+'\n'+fieldMode73(x.h)+'\n'+x.url)].filter(Boolean).join('\n\n')
+  textFile73('FDE-7.4-'+pad(info.n)+'-practice.txt',text)
+ }
+}
+
+function render74(p,k){
+ const info=desk74[k],q=info.q,node=element('details','study74')
+ node.id='study74';node.dataset.key=k
+ node.open=!!p.p.spot74
+ const lead=q?T(q.title):L(info.r[0].short,info.r[0].t)
+ node.innerHTML=`<summary>${icon(q?'verify':'book',19)}<span><small>${q?ta('岗位练习','Job drill')+'　·　':''}${ta('原站资料','Reading')} ${info.r.length}　·　${ta('B 站视频','Bilibili')}</small><b>${esc(lead)}</b></span>${icon('chev',16)}</summary>
+ <div class="inner74"><div class="steps74">
+ ${q?but('section74','practice',ta('试算与交付','Drill'),'mini74'):''}
+ ${but('section74','references',ta('读原文','Reading'),'mini74')}
+ ${but('section74','watch',icon('play',12)+ta('看视频','Video'),'mini74')}
+ ${but('find74','',icon('search',14)+ta('全部资料','Find more'),'mini74')}</div>
+ ${q?drill74(q):''}
+ <div class="reading74"><h3>${ta('原站阅读','Primary sources')}</h3>
+ ${info.r.map((v,i)=>resource74(v,i)).join('')}</div>
+ <div class="watch74"><h3>${ta('带着问题看','Watch with a question')}</h3>${resource74(info.v,0,true)}</div>
+ <p class="sourceNote74">${ta('导读与练习由本站编写。原文和视频需联网。视频按公开目录信息选取，分集、登录和播放情况以 B 站为准。','Original study prompts and exercises. External sources and videos require a connection. Video selections use public listing data. Availability, episodes and login depend on Bilibili.')}</p>
+ ${but('find74','',icon('list',15)+ta('查找其他课的练习与资料','Find other drills and sources'),'end74')}</div>`
+ if(q)fillDrill74(node,k,info)
+ node.addEventListener('toggle',()=>{
+  if(!node.isConnected||cur()!==p||!!p.p.spot74===node.open)return
+  mark74(p,node.open?(q?'practice':'references'):'')
+ })
+ return node
+}
+const org74=[['openai','OpenAI','OpenAI'],['google','Google','Google'],['miit','工信部','MIIT'],['microsoft','Microsoft','Microsoft'],['pdf','PDF','PDF'],['other','其他来源','Other sources']]
+function shelfRows74(){
+ const out=[]
+ for(const [k,lesson] of Object.entries(desk74).sort((a,b)=>a[1].n-b[1].n)){
+  const {n,q,v,r}=lesson
+  const g=main.groups.find(g=>g.keys.includes(k)),stage=stageOf[g.id]
+  function push(tab,spot,t,sub,extra,group='',pdf=false){
+   const blob=A.norm([N[k].t,g.t,stages[stage].name,n,tab==='v'?'B站 Bilibili 视频':'',t,sub,extra,group].flat(5).join(' '))
+   out.push({tab,k,n,g,stage,spot,t,sub,blob,group,pdf})
+  }
+  if(q)push('q','practice',T(q.title),T(N[k].t),[q.title,q.scene,q.proof,q.ask])
+  r.forEach((a,i)=>push('r',i?'reference2':'references',L(a.short,a.t),a.org+' · '+a.section,[a.t,a.short,a.org,a.h,a.section,a.url],a.group,a.url.includes('.pdf')))
+  push('v','watch',T(v.label),v.by+' · '+v.t,[v.label,v.h,v.t,v.vid,v.by,v.url])
+ }
+ return out
+}
+function find74(){
+ if($('shelf74')?.open)return
+ const rows=shelfRows74(),u=filter74
+ const modal=element('dialog','browse73 shelf74');modal.id='shelf74'
+ modal.setAttribute('aria-labelledby','title74')
+ const tabs=[['q','岗位练习','Job drills'],['r','原站资料','Sources'],['v','B站视频','Bilibili']]
+ modal.innerHTML=`<div class="top73"><div><small>FDE　/　${ta('主线 190 课','190 CORE LESSONS')}</small><h2 id="title74">${ta('练习与资料','Practice & sources')}</h2></div>
+ <button type="button" id="exit74"${label('关闭','Close')}>${icon('x',20)}</button></div>
+ <div class="tabs74">${tabs.map(([id,z,e])=>'<button type="button" data-tab="'+id+'">'+ta(z,e)+' <b>'+rows.filter(v=>v.tab===id).length+'</b></button>').join('')}</div>
+ <div class="filter73"><label>${icon('search',16)}<input type="search" autocomplete="off" placeholder="${ta('课名、机构或关键词','Topic or keyword')}"${label('查找关键词','Search by keyword')}></label>
+ <select></select></div><div class="tally74"><span role="status"></span><button type="button" data-clear>${ta('清空筛选','Reset filters')}</button></div><div class="rows73"></div>`
+ document.body.append(modal)
+ const take=s=>modal.querySelector(s)
+ const q=take('input'),filter=take('select'),body=take('.rows73'),close=take('#exit74')
+ q.value=u.q
+ function draw(){
+  u.kind=filter.value;u.q=q.value
+  const terms=u.q.trim().split(/\s+/).map(A.norm).filter(Boolean)
+  const found=rows.filter(r=>r.tab===u.tab&&(!u.kind||(u.tab==='r'?(u.kind==='pdf'?r.pdf:r.group===u.kind):r.stage+1===Number(u.kind)))&&terms.every(t=>r.blob.includes(t)))
+  take('[role=status]').textContent=L('匹配 '+found.length+' 项','Matches · '+found.length)
+  take('[data-clear]').hidden=!u.q&&!u.kind
+  let last
+  body.innerHTML=found.map(r=>{
+   let unit=r.g===last?'':'<h3>'+pad(main.groups.indexOf(r.g)+1)+'　'+esc(unitName(r.g))+'</h3>'
+   last=r.g
+   return unit+`<a href="#learn/${esc(r.k)}/${r.spot}" class="row73" data-id="${esc(r.k)}" data-part="${r.spot}"><i>${pad(r.n)}</i><div><b>${esc(r.t)}</b><small>${esc(r.sub)}</small></div>${icon('right',15)}</a>`
+  }).join('')||`<div class="none73"><p>${ta('没有找到对应内容，试试其他关键词。','No match. Try another keyword.')}</p></div>`
+  body.scrollTop=0
+ }
+ function mode(){
+  for(const b of modal.querySelectorAll('[data-tab]'))b.setAttribute('aria-pressed',String(b.dataset.tab===u.tab))
+  const src=u.tab==='r'
+  filter.setAttribute('aria-label',src?L('按来源筛选','Filter by source'):L('按阶段筛选','Filter by stage'))
+  filter.innerHTML='<option value="">'+(src?ta('全部来源','All sources'):ta('全部阶段','All stages'))+'</option>'+(src?org74:stages.map((s,i)=>[i+1,...s.short])).map(([value,z,e])=>'<option value="'+value+'">'+ta(z,e)+'</option>').join('')
+  filter.value=u.kind;draw()
+ }
+ modal.addEventListener('click',e=>{
+  const tab=e.target.closest('[data-tab]'),link=e.target.closest('[data-id]')
+  if(tab){if(u.tab!==tab.dataset.tab){u.tab=tab.dataset.tab;u.kind='';mode()}return}
+  if(e.target.closest('[data-clear]')){q.value=filter.value='';draw();return}
+  if(link&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
+   e.preventDefault();modal.close();visit74(link.dataset.id,link.dataset.part);return
+  }
+  if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientY<r.top||e.clientX>r.right||e.clientY>r.bottom)modal.close()}
+ })
+ q.oninput=draw;filter.onchange=draw;close.onclick=()=>modal.close()
+ modal.addEventListener('keydown',e=>e.stopPropagation())
+ modal.addEventListener('close',()=>modal.remove(),{once:true})
+ mode();modal.showModal()
+ ;(small()?close:q).focus({preventScroll:true})
+}
+
+
 // This view groups existing identities. No lesson is duplicated or renumbered.
 const cues={"a084ac065374":["输入规模与工作量","Work independent of input size"],"ac7f44c8756f":["按比例缩小范围","Discard a fixed fraction"],"a69dd9be23eb":["逐条校验","Validate each record"],"a686fe0507bc":["嵌套循环的预算","Cost of nested loops"],"a73b8e74d5ad":["开关组合","Switch combinations"],"a484de28c47a":["任务全排列","Task permutations"],"acff262cc71e":["按下标取值","Direct indexing"],"aa075f882055":["候选数减半","Halving candidates"],"ad3108ef752b":["扫描与字符数","Rows versus characters"],"a09393164250":["两两比较","Pairwise comparisons"],"aac8c553200c":["子集枚举","Enumerate subsets"],"a7c63c1841cb":["新增一项的代价","Cost of one more task"],"ad6ce25a844a":["地址计算与扩容","Addressing and growth"],"a68dee5dc0c3":["头部插入","Insert at the front"],"a448b24e1184":["已知前驱时修改","Update with a predecessor"],"a991cb33a9d5":["按序号查找","Find a position"],"a2bd3fa1f003":["撤销顺序","Undo order"],"a416ebee6b02":["逐步出栈","Trace successive pops"],"abc2a841411c":["服务顺序","Service order"],"a4b4280c2157":["环形数组的首尾","Wraparound and capacity"],"ade9f4415131":["冲突与退化","Collisions and degradation"],"a04e2b847e1e":["键比较与负载","Key comparison and load"],"aa8b90b27432":["左右子树的位置","Left and right subtrees"],"a4369942244e":["序列化空位","Serialize empty slots"],"a0d33538f0c7":["递归深度","Recursion depth"],"aa3c6f7401a1":["还原单侧分支","Reconstruct one-sided trees"],"a42de71a7297":["验证有序性","Validate ordering"],"a0181d53985f":["目录大小","Directory sizes"],"ab6c294ffe4b":["传递路径前缀","Pass down path prefixes"],"a2044d2c1170":["依序输出键","Emit keys in order"],"a88a1636da03":["汇总子树开销","Aggregate subtree costs"],"aa671be49439":["显式栈回溯","Backtrack with a stack"],"a4437643e7e7":["排除子树","Eliminate a subtree"],"a7d671c3dea8":["重复键的规则","Duplicate-key policy"],"a6356a6ac2c2":["高度差与旋转","Height and rotations"],"a12c65338ce7":["右旋示例","Right rotation"],"a1f0ea670f4d":["共享前缀","Share prefixes"],"a952a91d9a37":["单词结束标记","Mark word endings"],"a544cd7e2903":["任务依赖","Task dependencies"],"aaa8e6bc04b3":["反向关系","Reverse edges"],"afdde6be335a":["邻接表表示","Adjacency lists"],"a18971de126f":["顶点的度数","Vertex degree"],"ac8f93379944":["逆序输入","Reverse-sorted input"],"a3bc7ab16dda":["每轮交换上限","Swaps per pass"],"a5dd0062874e":["稳定性","Stability"],"aa28d6953138":["枢轴选择","Pivot choice"],"ad709a8da024":["最坏时间界","Worst-case bound"],"aa4cd0fdb704":["小批增量","Small incremental batches"],"a34d049bb8de":["写入成本","Write cost"],"afc1ed7d6dd0":["辅助空间","Auxiliary space"],"a998cd9f22a2":["三路划分","Three-way partitioning"],"a9a23b6b5dd9":["反复取堆顶","Repeated extraction"],"a0fb3f3759c9":["所有匹配位置","Find all matches"],"a0c93c8ce62c":["查找失败","Missing values"],"a8024aaeec72":["单调条件","Monotone predicates"],"ab16b5e69bb1":["左边界","Left boundary"],"ad1a67409be0":["Python 订单号","Order numbers in Python"],"a8d4c9ceab49":["Python 计数","Counting in Python"],"a802a8320f00":["Python 小数精度","Decimal precision in Python"],"a2d93e9568a7":["Python 与缺失值","Missing values in Python"],"a89248c4e427":["Ruby 的 Integer","Ruby Integer"],"a6e4f131dab1":["Ruby 的 Float","Ruby Float"],"a7153173faff":["Ruby 的真假判断","Truth in Ruby"],"ab22004f9561":["Ruby 的 String","Ruby String"],"a72818be2a82":["Python 排序接口","Python sorting APIs"],"ad3e3f091d94":["比较与移动次数","Comparisons and moves"],"a67aabd8d04f":["属性是否存在","Property presence"],"ae2f67e21dc6":["JavaScript 码元","JavaScript code units"],"a0cc3262847a":["TypeScript 类型","TypeScript types"],"ab80bef3e360":["可选参数","Optional arguments"],"ab48e6ba492c":["兼容头文件","Compatible headers"],"a55c766b3d99":["布局与调用约定","Layout and calling convention"],"a790c3c2b979":["平台取值范围","Platform limits"],"a2046f737a62":["为缺失值选类型","Model missing readings"],"a60fc464a1a7":["返回值与输出存储","Return values and output storage"],"a01366669dc0":["避免悬空引用","Dangling references"],"a0555d0dc92f":["初始化中途失败","Partial initialization"],"ae15e3660038":["循环引用","Reference cycles"],"aa31b8e2313c":["访问所需的条件","Access conditions"],"afb39bd9de16":["属主与权限位","Owner and mode bits"],"aa7f6e479d6f":["查看进程状态","Inspect process state"],"abfec1957021":["Shell 作业","Shell jobs"],"a376cf6a3894":["命令退出状态","Command exit status"],"a6809f0de838":["文件检查条件","File tests"],"aad879b73271":["停止条件","Termination criteria"],"a9964838642d":["逐个处理参数","Iterate over arguments"],"a96d4976cff6":["字符映射的边界","Limits of translation"],"a92640d9cae7":["替换与删除","Replace or delete"],"a8ab8d4d6a5a":["区域设置","Locale rules"],"a22e2d8e5905":["排序键的范围","Key field boundaries"],"a28ac263922a":["最小输入","Minimal input"],"a816b9365032":["Bash 语法检查","Bash syntax check"],"a50f702001ea":["架构与脚本","Architecture and scripts"],"a4705c7e684e":["组织一次提交","Scope a commit"],"a56074844e1b":["追溯行为变化","Trace behavior changes"],"af3ba18fc986":["核对工作区差异","Inspect local changes"],"a5d39cbb78cf":["示例与测试","Examples and tests"],"ad0e385a8428":["保留失败证据","Reproduction evidence"],"a5c8fcfe9769":["用程序验收","Run the result"],"a6d23aa0849c":["核对分支","Check the active branch"],"a37291bcceae":["在项目间切换","Switch projects"],"a319625ce31e":["Codex 命令帮助","Codex help"],"aea8afd5506e":["Codex 命令行","Codex CLI"],"afbf95679c4c":["Codex 版本管理","Codex versions"],"ada27e153bd8":["Codex 会话","Codex session"],"ac046f84c01c":["Grok 命令帮助","Grok help"],"a6031eca8bb6":["Grok 版本管理","Grok versions"],"a75bf44569d3":["Grok 命令行","Grok CLI"],"a052b7123611":["Grok 会话","Grok session"],"a88887f30fa3":["只读任务","Read-only tasks"],"a816ec2981a3":["核对运行边界","Verify environment limits"],"a1ba9160fa28":["保留关键细节","Retain critical details"],"ae8ce99e21de":["交接记录","Handover notes"],"a49a8bec7621":["拆分问题","Separate questions"],"aef1f457df0c":["比较两种方案","Compare alternatives"],"ab15f18bb98f":["启动时选型","Select at launch"],"ab545c28115f":["区分实验轮次","Separate runs"],"abeb1be43781":["复现配置","Repeat a configuration"],"abfde48cbcbf":["固定约束做比较","Compare under fixed constraints"],"abcba92706a3":["分支与目录","Branches and directories"],"a5b65ab69e4a":["共享的外部资源","Shared external resources"],"a5de11db6a04":["交付物与证据","Deliverables and evidence"],"a82daf35b29d":["集成复验","Integrated verification"],"a514e36ce328":["只读审查","Read-only review"],"a34f824aa4be":["发布权限","Release permissions"],"a7c6ba50d5af":["结果的形状","Shape of results"],"a1e1221f6eac":["EXISTS 查存在性","Existence with EXISTS"],"aa34cf1a2279":["命名与物化","Naming and materialization"],"a172f287cfdf":["核对执行计划","Inspect the query plan"],"a124a56ef1f5":["按性质设计失败测试","Test each guarantee"],"ae4846229454":["库存扣减示例","Stock deduction"],"a2eb8dd7718e":["可见性与隔离","Visibility and isolation"],"ad2654b1cd87":["写入与可见时间","Write and visibility times"],"a6fabf658532":["商品名称建模","Model product names"],"a2fedd128245":["中英混排分词","Mixed-language analysis"],"a6a9fd405620":["全文与精确匹配","Text versus exact matching"],"a7848990ecd9":["召回与排序","Recall and ranking"],"aaab0be63f1b":["复用绘图逻辑","Reuse plotting logic"],"a33388478367":["画布与坐标轴","Figure and axes"],"a81a78b7461c":["避免重复汇总","Avoid double aggregation"],"ae9cae59ac54":["估计方法","Estimator choice"],"a7becb60a8cd":["门店对比","Compare stores"],"a5df9bcdb956":["数值与颜色","Color encoding"],"afb331331042":["保留关联条件","Retain join keys"],"a90ca36e39b0":["分组与总体占比","Groups and overall shares"],"a8e64c041461":["汇总与工时估算","Estimate workload"],"a5e96b349456":["平均等待时间","Mean waiting time"],"a78df8350bb9":["排序后取中间值","The middle observation"],"addda441e935":["并列众数","Tied modes"],"adefc034c690":["按问题选择指标","Choose a measure"],"ae9485a8d983":["各店样本量与权重","Weight by store volume"],"adeeaaefa79f":["偶数个观测","Even sample sizes"],"a840e8235050":["按频数找众数","Count occurrences"],"a3f6f901d7dd":["差异的度量","Measure variation"],"afcbfc34d6fa":["最大值与最小值","Maximum and minimum"],"a13fde2a308c":["样本方差估计","Estimate sample variance"],"a9811732c973":["长尾与方向","Tail direction"],"a8d26b4d5588":["高阶矩","Higher moments"],"a707cf92bbf7":["高峰和异常值","Peaks and outliers"],"a512a116e35d":["同均值的门店","Stores with equal means"],"aae99ca4de2a":["样本极值","Sample extremes"],"ae6333cfb380":["插值规则","Interpolation rules"],"a32ab87668f5":["偏差的平方","Squared deviations"],"aa8d39d96f67":["分布不对称性","Asymmetry"],"a6cf1b71d61c":["峰度与超额峰度","Excess kurtosis"],"ad9e2ff3220b":["正确理解 p 值","Interpret a p-value"],"a54754883e57":["多重检验","Multiple testing"],"a095f1ef6e3e":["效应与不确定性","Effect and uncertainty"],"a05555946ddd":["分组差异","Between-group differences"],"a26ef6f48724":["非线性关系","Nonlinear patterns"],"a7dec1104d70":["按群组查误差","Check group errors"],"a0b5ea24fc63":["残差和周期","Residual patterns"],"af7308f8e615":["任务与数据区间","Tasks and data intervals"],"a38c14fc1197":["失败重跑","Retry failed runs"],"a19b839aa43c":["Vue 的响应式数据","Reactive data in Vue"],"adbec72a951c":["加载与空状态","Loading versus empty"],"ac89c8365aeb":["响应式行为","Reactive behavior"],"abd51a58ad50":["复用元素行为","Reuse element behavior"],"a276efd5e06f":["设备借用记录","Equipment loans"],"ab18b20240f8":["belongs_to 关联","belongs_to association"],"a63ebba1db50":["分开创建与使用","Construction and use"],"ac86536ccd05":["构造器注入","Constructor injection"],"ac5041ba408c":["输入和新值","Inputs and new values"],"a2acbe94a799":["库存判定","Stock decisions"],"a2d9d530388e":["模式分类","Pattern families"],"a75e6b3cb503":["接口与策略替换","Interfaces and strategies"],"a867d2cdab72":["可以读到旧数据吗","Tolerating stale reads"],"abf8508ea191":["哪些操作可以等待","Operations that can wait"],"af0de83ae709":["扣减与浏览","Debits versus browsing"],"af0be35e050a":["生成客户端与验证兼容","Generated clients"],"af0dbbaa66dd":["并发条件更新","Conditional updates"],"aa19a2e246f0":["查询成本","Bound query cost"],"a103ac9c0443":["无状态请求","Stateless requests"],"aa51a10b518e":["批量加载","Batch field resolution"],"ad25b8ab3d06":["消息演进","Message evolution"],"aca14a3db34e":["未命中代价","Miss cost"],"a6334a5a59d1":["集中失效","Simultaneous expiration"],"ac08121c61fd":["重连后重建订阅","Restore subscriptions"],"afc17e61bda4":["限量与重连","Limits and reconnection"],"aa1d31ce5148":["重复触发","Duplicate triggers"],"a13c46e0d543":["跨实例协调","Coordinate instances"],"aeb7c53c4f43":["标签和召回率","Labels and recall"],"a46ffd339e49":["用历史结果训练","Train on past outcomes"],"ad90ad97624b":["寻找分布结构","Find hidden structure"],"ab2b283c3879":["消费行为聚类","Cluster behavior"],"a0d6fcd8c71f":["奖励信号","Reward signals"],"aad02712397b":["延迟反馈","Delayed feedback"],"a00d29a3fcf2":["文本的计算表示","Represent text"],"ae040ffca6c7":["定义任务输出","Define the output"],"a21a1d6bb31c":["候选服务的数据范围","Provider data handling"],"ae09b55a501d":["回退路径与费用","Fallbacks and cost"],"a6422b57086f":["解释与因果","Explanation and causation"],"a1d74f3a585a":["改变输入再观察","Vary one input"],"a0eff2a16bcf":["优先保留的证据","Prioritize evidence"],"a5a72ca4c3e7":["为输出预留空间","Reserve output space"],"a35b61c40a43":["权重与训练信息","Weights and training details"],"a6ead69b4ce9":["部署环境","Deployment environment"],"ab9d3ccd9c17":["规则的执行边界","Enforce constraints"],"ab675048e3f5":["稳定职责与业务变量","Stable roles and variable rules"],"a94045639fdc":["可用的资料范围","Permitted references"],"acb8191a3241":["数据字典与工单","Data dictionary and tickets"],"a4c3cea3e758":["映射不同内容","Represent different inputs"],"a56d26a63c25":["近义表达","Paraphrases"],"ac12f6b6097d":["精确条件匹配","Exact filters"],"a47a020bb615":["相近型号的反例","Similar models as negatives"],"a87feb264a6c":["用工单检索","Retrieve by ticket details"],"ab46fbff573c":["依据条款作答","Cite relevant clauses"],"ae1ded07c167":["比较协作成本","Coordination costs"],"a826966d5464":["处理结论冲突","Resolve conflicting results"],"a3b4877fce08":["建议与写回","Advice versus file changes"],"ab8e7b204723":["工单状态","Ticket state"],"a3a0ce685492":["评审范围","Scope of review"],"ae1c9d663b62":["流程间的状态","State across runs"],"a2e77961adfc":["识别调用错误","Detect call errors"],"ad8a02dc49c0":["校验业务请求","Validate business requests"],"abb4a805b6a7":["资源访问边界","Access to resources"],"a267d8dba4c1":["接入前核对边界","Review service boundaries"],"a0032bd4c420":["库存服务","Inventory service"],"a90f7a572fe8":["用户意图与同意","Intent and consent"],"aedb797474dd":["区分错误来源","Protocol and service errors"],"a1b0c5569445":["对象级授权","Per-object authorization"],"a10440459e14":["能力与实际权限","Capabilities and permissions"],"a90f3578f606":["区分同名工具","Distinguish tool names"],"a2d484af6cf5":["隔离的界面","Isolated interface"],"aa617b2a44a4":["只读查询","Read-only lookup"],"a38df485eb1b":["按编号查手册","Manual lookup by ID"],"afa78a3601ae":["时间线展示","Timeline display"],"a2422fedd8e9":["决定与未决事项","Decisions and open items"],"ad615a445e34":["前缀与费用","Prefixes and cost"],"a28826c330f0":["否定与时效","Negation and validity"],"a6b44fc638db":["命中与答案质量","Hits and answer quality"],"a0a0ae3f02f7":["用户与租户","Users and tenants"],"a36c2c2032d8":["增加干扰材料","Add distractors"],"a74630a2ef4c":["对比精简后的输入","Compare a shorter input"],"a8903677577f":["索引与缓存","Index and cache"],"a4adf9e68edc":["广播域","Broadcast domains"],"af4273f61f7c":["共享信道","Shared channels"],"a0a05d2caaa6":["本地服务","Local services"],"a4f002a4ea7c":["排队延迟","Queueing delay"],"adcff4c3259e":["分层职责","Layer responsibilities"],"a4a06c6836fd":["业务确认","Application acknowledgement"],"a376e69c7f84":["连接的标识","Connection identity"],"a6af8ab0f6a0":["消息边界","Message boundaries"],"a72452910985":["地址规划","Address planning"],"aeb6f03dfec4":["可用接口数","Usable addresses"],"acb6709bf569":["前缀与地址总量","Prefix and block size"],"a72af37eb3ff":["多网络接口","Multiple interfaces"],"a94e99fbeee1":["等分示例","Equal-size blocks"],"abfe3d9cbd65":["预留与重叠","Reservations and overlap"],"a87ec8ee9b61":["IPv4 与 IPv6","IPv4 and IPv6"],"ac7286321a18":["网关地址","Gateway address"],"a5e16ef45d84":["租约与续期","Leases and renewal"],"a3b9b5bedf06":["重连后的会话","Session after reconnecting"],"a864953905b5":["配置生效时间","Configuration changes"],"a18991919040":["解析来源","Resolver identity"],"ac3637dd7c5a":["地址族的区别","Address families"],"aca570058ee6":["环境与读距","Read distance"],"a3eb68fc355a":["交互确认","User confirmation"],"a1be77b48989":["AWS 规则模型","AWS rule model"],"a75b1c935b16":["有状态的允许规则","Stateful allow rules"],"affcce0e21b5":["往返时间的含义","Meaning of round trips"],"a418198d5fe9":["连接与活动用户","Connections versus active users"],"aea569b53ab8":["应答与丢失","Replies and loss"],"a190ba61a81c":["实验结果的边界","Limits of lab results"],"af9f41acfb9a":["接口与应用","Interfaces and applications"],"a2a0b394d8b6":["样本的完整性","Sample completeness"],"a2565ab4a1fd":["策略对结果的影响","Effects of policy"],"a42fbb164b8d":["跨记录对照","Correlate records"],"a313a272cedd":["资源瓶颈","Resource bottlenecks"],"a24caa2db1e2":["规格与响应时间","Instance size and latency"],"a4d5dc448e76":["S3 对象","S3 objects"],"a4a0af8e7d04":["对象键与元数据","Object keys and metadata"],"ac6493f35799":["RDS 的职责","Role of RDS"],"a9b89f000456":["备份与补丁","Backups and patching"],"a9d13eef475c":["版本保留","Version retention"],"aa9e0ff14460":["ECR 镜像","ECR images"],"ad3f12932639":["审批与长期声明","Approved desired state"],"acf0fbf8406a":["自动协调与覆盖","Reconciliation"],"a386f88e11f6":["资源漂移","Resource drift"],"ad251be2eef9":["环境隔离","Environment separation"],"a9af405beaa8":["团队共享状态","Shared state"],"ae94970171c1":["重建时保护数据","Data across rebuilds"],"a0b00798503e":["最小权限","Least privilege"],"ad5902efcd93":["按任务分配上下文","Per-job contexts"],"a8493e91e22d":["提交与制品","Commits and artifacts"],"a6409922cb6b":["保存报告","Preserve reports"],"aecde9d1ab36":["发布边界","Release boundaries"],"af23e30a4e6a":["从用户期望出发","User expectations"],"a20b29f4abfe":["告警响应","Alert response"],"ad1246f1cab1":["有限缓冲","Bounded buffers"],"ae4aaf6a8f14":["过载策略","Overload policy"],"a8f3c19223bd":["身份与权限","Identity and permissions"],"a06ed99f00b7":["可信身份来源","Trusted identity"],"a8fa0757d845":["登录状态变化","Session changes"],"a00625316b26":["分数样例","Scoring anchors"],"aa08133bf2e9":["独立判断与分歧","Independent judgments"],"ad485ce365aa":["受控时钟","Controlled time"],"a6e09b132bc3":["清理模拟与计时器","Mock and timer cleanup"],"abd958d3dac6":["审查覆盖范围","Review coverage"],"ab49df62c4fb":["结果与提交版本","Results by revision"],"a8917f6535a4":["对齐时间线","Align timelines"],"a75ee4208600":["区分重复请求和渲染","Duplicate requests or renders"],"a53b04ab29a2":["构建与运行目标","Run destination"],"a86850035008":["平台与部署版本","Deployment target"],"a765b0936e57":["表单提交条件","Submission state"],"a9551f1866fa":["独立测试转换","Test state transitions"],"a1a8b558b3a7":["SwiftUI 声明","SwiftUI declaration"],"a3c3bb7de890":["返回列表","Return to a list"],"af78001c0a0a":["控制路径","Control the path"],"a6c6681db7e8":["目标类型","Destination type"],"a38e849acbba":["统一入口标识","Common identifiers"],"ab8d138ca73a":["UIKit 层级","UIKit hierarchy"],"ae16389401dc":["托管对象的归属","Managed objects"],"a5a6a9c71bf1":["跨上下文读取","Read across contexts"],"a68525c89fea":["重试与底层错误","Retries and underlying errors"],"a7f27e207d3f":["服务端错误文档","Error documents"],"a6c2a3f7380f":["测试用例与断言","Test cases and assertions"],"a223eeb24d97":["异步回调","Asynchronous callbacks"],"a66f2378765a":["跨平台验收","Platform checks"],"aedf437ee1cb":["原生能力替换","Platform-specific features"],"a85af8bf3d47":["巡检信息与隐私","Private inspection details"],"a75c6b2a6b90":["课程状态同步","Refresh course status"],"adde81544f28":["提取图像特征","Image features"],"a62b6070cf35":["学习对局特征","Game sequences"],"ac4a5a1f6d69":["卸货前查进度","Progress before unloading"],"a38f56914f14":["识别触发情境","Identify the trigger"],"af785a0eff48":["量出异常提前量","Earlier detection"],"a568be5f0961":["减少追问","Fewer follow-ups"],"ae43c0568faf":["比较替代渠道","Compare alternatives"],"aab391fa602c":["断网收货演练","Offline receiving"],"a03295ccb7cf":["纸面走查","Paper walkthrough"],"a45375753b77":["选择保真度","Choose fidelity"],"ab5ade06d615":["识别放弃原因","Reasons for dropping out"],"a0522b3bee68":["失败后的去向","Recovery paths"],"a23730442ae8":["首次成功","First success"],"ae20badd1dfc":["可重置的工单","Resettable ticket"],"ad1823d50938":["受影响的岗位","Affected roles"],"a7a5db1edcaa":["新旧报表并行","Run reports in parallel"]}
 const routeIds=routes.slice(1).map(r=>r.s)
@@ -550,7 +1266,7 @@ function leaf(id,focus,group='',child=false,source=''){
  return `<li class="leaf71${cls('current71',at)}${cls('complete71',ok)}${cls('child71',child)}" data-node="${esc(id)}">
  ${landmarks72[id]?'<div class="rung72">'+val(landmarks72[id])+'</div>':''}<div class="leafrow71">${quick(id)}${go(id,`<small>${child?'↳':pad((x.s===root?x.i:x.local)+1)}</small><span>${val(x.t)}${cues[id]?'<em class="cue71"> · '+val(cues[id])+'</em>':''}</span>${state}`,'lesson71',(now?' aria-current="page"':'')+(source?attr('data-parent',source):''))}
  ${n?but('deep',k,icon('branch',14)+n+icon('chev',13),'hasmore71',exp(extra)+labelDeep(n)):icon('right',14,'leaf-go71')}</div>
- ${n&&extra?`<ol class="nested71 reveal71">${x.children.map(t=>leaf(t,focus,group,true,id)).join('')}</ol>`:''}</li>`
+ ${jobs73[id]&&!child?tag73(id):''}${n&&extra?`<ol class="nested71 reveal71">${x.children.map(t=>leaf(t,focus,group,true,id)).join('')}</ol>`:''}</li>`
 }
 function labelDeep(n){return label('展开 '+n+' 个深入主题','Show '+n+' in-depth topics')}
 function lessonList(g,scope,origin=''){
@@ -655,6 +1371,8 @@ function mapToolbar(r){
  return `<div class="map-toolbar71">
  ${isMain&&!sheet?`<div class="modes71">${byModes}</div>`:`<div class="outline-caption71">${icon('list',17)}${esc(what)}</div>`}
  <div class="actions71">
+ ${isMain&&!sheet?but('find74','',icon('book',16)+ta('练习与资料','Study kit'),'subtle71 list74',label('查找岗位练习、原站资料和 B 站视频','Find drills, sources and Bilibili videos')):''}
+ ${isMain&&!sheet?but('list73','',icon('layers',16)+ta('现场任务','Field tasks'),'subtle71 list73',label('查看主线现场任务','View main-path field tasks')):''}
  ${sheet?but('locate','',icon('focus',16)+ta('定位','Locate'),'subtle71'):''}
  ${but('all','',icon(full?'collapse':'expand',16)+ta(full?'全部收起':'全部展开',full?'Collapse all':'Expand all'),'subtle71',exp(full))}</div></div>`
 }
@@ -663,7 +1381,7 @@ function guideFoot(r){
  ${but('list',r.s,icon('verify',16)+ta('完整清单与任务','All tasks & checks')+icon('right',14),'minor71')}
  ${but('docs',r.s,icon('book',16)+ta('相关文献','Readings')+icon('right',14),'minor71')}
  ${but('refs',r.s,icon('doc',16)+ta('路线参考来源','Path references')+icon('right',14),'minor71')}</section>
- <div class="end71"><span>FDE 7.2 · enoughnow</span>${but('nav','credits',ta('来源、许可与 AI 说明','Sources, license & AI'),'subtle71')}<a href="https://github.com/enoughnow/fde-map" target="_blank" rel="noopener noreferrer">GitHub ${icon('external',13)}</a></div>`
+ <div class="end71"><span>FDE 7.4 · enoughnow</span>${but('nav','credits',ta('来源、许可与 AI 说明','Sources, license & AI'),'subtle71')}<a href="https://github.com/enoughnow/fde-map" target="_blank" rel="noopener noreferrer">GitHub ${icon('external',13)}</a></div>`
 }
 function recentBranch71(){
  const last=settings.place?.id
@@ -1385,7 +2103,7 @@ function makeBar(p,withPath,student,arriving){
  if(content!==turn.__key){turn.innerHTML=content;turn.__key=content}
 }
 function decorateNotes(fresh){
- const lists=[['主线技术参考附录.csv','主线技术参考附录','Technical references'],['知识点精读与出处.csv','逐课精读出处','Lesson sources'],['知识点讲义对照.csv','讲义对照','Handout cross-references'],['单元延伸问题.csv','单元延伸问题','Further questions'],['阅读指引.csv','文献导读','Reading notes'],['课程页码索引.csv','讲义章节页码','PDF page guide'],['服务设计短引与出处.csv','服务设计原文','Service design sources'],['技术文献短引与出处.csv','技术原文与许可','Technical sources and licenses'],['THIRD_PARTY_NOTICES.txt','第三方声明','Third-party notices'],['许可分区.json','许可清单','License register']]
+ const lists=[['现场任务与参考.csv','现场任务与参考','Field tasks and references'],['主线技术参考附录.csv','主线技术参考附录','Technical references'],['知识点精读与出处.csv','逐课精读出处','Lesson sources'],['知识点讲义对照.csv','讲义对照','Handout cross-references'],['单元延伸问题.csv','单元延伸问题','Further questions'],['阅读指引.csv','文献导读','Reading notes'],['课程页码索引.csv','讲义章节页码','PDF page guide'],['服务设计短引与出处.csv','服务设计原文','Service design sources'],['技术文献短引与出处.csv','技术原文与许可','Technical sources and licenses'],['THIRD_PARTY_NOTICES.txt','第三方声明','Third-party notices'],['许可分区.json','许可清单','License register']]
  const n=fresh.querySelector('.main')
  if(!n)return
  if(cur()?.p.m==='credits')n.querySelector('.box')?.before(element('section','reference-list72'))
@@ -1414,7 +2132,7 @@ function makeCard(p,fresh){
   if(tt){tt.setAttribute('role','heading');tt.setAttribute('aria-level','1')}
   h.append(headline)
  }
- h.append(element('nav','read-nav71',[['idea71','核心概念','Idea'],['quotes71','精读','Reading'],['resources71','阅读指引','Reading'],['workshop','动手自检','Practice']].map(([a,b,c])=>but('guide',a,ta(b,c),'section-link71')).join('')))
+ h.append(element('nav','read-nav71',[['idea71','核心概念','Idea'],...(desk74[k]?[['study74','练习与资料','Study kit']]:[]),...(jobs73[k]?[['task73','现场任务','Field task']]:[]),['quotes71','精读','Reading'],['resources71','阅读指引','Sources'],['workshop','动手自检','Practice']].map(([a,b,c])=>but(a==='study74'?'section74':a==='task73'?'section73':'guide',a,ta(b,c),'section-link71'+(a==='study74'?' jump74':a==='task73'?' jump73':''))).join('')))
  const story=old.querySelector('.s-story')
  const intro=element('section','core71',blockTitle('01','核心概念','Key idea'))
  intro.id='idea71'
@@ -1428,6 +2146,8 @@ function makeCard(p,fresh){
  if(gatewayLab72[k])intro.insertAdjacentHTML('beforeend',labHTML72(gatewayLab72[k]))
  h.append(intro)
  card.append(h)
+ if(desk74[k])card.append(render74(p,k))
+ if(jobs73[k])card.append(render73(p,k))
  const evidence=element('div','evidence71')
  evidence.dataset.key=k
  card.append(evidence)
@@ -1802,6 +2522,8 @@ function openMenu(){
  ['audit','verify','检查清单','Checks'],['field','flag','交付实战','Fieldwork'],['tools','tools','实战工具','Toolkit'],
  ['history','clock','学习记录与收藏','Progress & bookmarks'],['settings','settings','备份与设置','Backup & settings'],['credits','doc','来源与许可','Sources & licenses']]
  menu.innerHTML=`<div class="menu-list71">${rows.map(([k,i,z,e])=>but('nav',k,icon(i,17)+ta(z,e),'navmore71')).join('')}
+ ${but('find74','',icon('book',17)+ta('岗位练习与资料','Practice & sources'),'navmore71')}
+ ${but('list73','',icon('layers',17)+ta('主线现场任务','Field tasks'),'navmore71')}
  ${header.querySelector('.link7')&&small()&&mapLike(cur())?but('share','',icon('external',17)+ta('分享当前页面','Share this page'),'navmore71'):''}
  ${but('offline','',icon('layers',17)+ta('安装与离线阅读','Install & read offline'),'navmore71')}<a class="navmore71" href="https://github.com/enoughnow/fde-map" target="_blank" rel="noopener noreferrer">${icon('codebranch',17)}GitHub ${icon('external',14)}</a></div>`
  menu.hidden=false;header.querySelector('[data-u=more]')?.setAttribute('aria-expanded','true')
@@ -1907,6 +2629,12 @@ function handle(action,k,button){
   case 'browse':return changeSpace('catalog')
   case 'nav':return tap('nav',k)
   case 'more':return openMenu()
+  case 'find74':return find74()
+  case 'section74':return expose74(p,k==='study74'?(desk74[p.p.id]?.q?'practice':'references'):k,true)
+  case 'list73':return openCatalog73()
+  case 'section73':return expose73(cur(),true)
+  case 'task73':return visit73(k)
+  case 'save73':return saveText73(k)
   case 'lang':return tap('lang')
   case 'font':return tap('font')
   case 'share':return header.querySelector('.link7')?.click()
@@ -2100,6 +2828,7 @@ document.addEventListener('pointerdown',e=>{
  if(!menu.hidden&&!menu.contains(e.target)&&!e.target.closest('[data-u=more]'))resetMenus()
 })
 function escape(e){
+ if($('shelf74')?.open||document.getElementById('browse73')?.open)return true
  if(!menu.hidden){resetMenus();header.querySelector('[data-u=more]')?.focus();return true}
  if(sheet){closeReader();return true}
  return false
@@ -2303,7 +3032,9 @@ function render(p,legacy){
  }
  if(arriving){
   pane.classList.toggle('arrival71',sheet&&!had)
-  if(sheet&&!had)requestAnimationFrame(()=>{if(cur()===p)bar.querySelector('button')?.focus({preventScroll:true})})
+  if(sheet&&!had&&!p.p.field73&&!p.p.spot74)requestAnimationFrame(()=>{
+   if(cur()===p&&!document.activeElement?.closest('#task73,#study74'))bar.querySelector('button')?.focus({preventScroll:true})
+  })
   if(direct&&had){
    const returnNode=way.querySelector('[data-node="'+lastAnchor+'"] .lesson71')
    returnNode?.focus({preventScroll:true})
@@ -2329,6 +3060,8 @@ function post(p,mounted){
  }
  if(lessonLike(p)&&p.p.ready&&!p.data.failed){
   fillCard(p)
+  if(p.p.spot74&&!p.jumped74&&desk74[p.p.id])expose74(p,p.p.spot74,false)
+  if(p.p.field73&&!p.jumped73&&jobs73[p.p.id])expose73(p,false)
   if(p.embedded71)for(const k of p.embedded71){
    const el=$('expand-'+k),b=document.querySelector('[data-u="inline-route"][data-k="'+k+'"]')
    if(el&&by[k]){

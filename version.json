@@ -45,12 +45,34 @@
     "newHandoutPassages": 188,
     "privatePassages": 292,
     "mainWithHandout": 71,
+    "deskRevision": "a51df604ca503087",
+    "lessonDesks": 190,
+    "drills74": 60,
+    "sourceGuides74": 252,
+    "videoGuides74": 190,
+    "origins74": {
+      "openai": 55,
+      "google": 63,
+      "miit": 24,
+      "microsoft": 28,
+      "other": 82
+    },
+    "pdfGuides74": 10,
+    "practiceRevision": "7ca2d318ccf20272",
+    "fieldCodeLinks": 12,
+    "fieldCodeSha256": "80939c5ebac01aff0d38be7de3262dfaa80e6f74cf4401e8a126144afa68fcc4",
+    "fieldExercises": 90,
+    "fieldWorksheets": 14,
+    "fieldReplays": 3,
+    "projectSteps": 10,
+    "fieldReadingLinks": 96,
+    "fieldPrompts": 123,
     "workSamples": 77,
     "topicLabels": 358
   },
   "name": "FDE 学习地图",
-  "version": "7.2.0",
-  "release": "aeada33cbb8da760",
+  "version": "7.4.0",
+  "release": "0ed6b9ca7a644808",
   "contentRevision": "60dc7bb92061b1d8",
   "orderSha256": "29f2567e65e8aa5a1ef503d3e74df7040f548a25a01e47d034b6bc4da8983e87",
   "counts": {
@@ -85,23 +107,23 @@
     "recommendedDependencies": 12190
   },
   "offline": {
-    "files": 95,
-    "bytes": 14692675,
+    "files": 99,
+    "bytes": 15662829,
     "sha256": [
       [
         "LICENSE.txt",
         6013,
-        "3e08f9ebf94c80be7c3661cf8e3e6297ef2ebda533aa08f1078a4ea171031f46"
+        "8b6374bd3334c9b3c0a03a7a4fac5e86ffe9dd4f531c10d79cf98975783d448e"
       ],
       [
         "PRIVACY.md",
-        3536,
-        "900ec6cd43955db060664119b6071b3f2f1f8a937975a2dbe6ce9b6e41455e16"
+        4332,
+        "e5bd3942b630fd8dd9c851fb825d108ea809b097f0b362c804ee72a94582fb9c"
       ],
       [
         "THIRD_PARTY_NOTICES.txt",
-        17283,
-        "5a929e155def187e7d30a281ab9a9de316e6350bbed37fe9ac695346e062a23a"
+        18216,
+        "b04c9584f1e2ac9539422abd98e2f91552d1e44468d2e7d884d02f44f1db6100"
       ],
       [
         "docs-cb5c46ced4c68aab/g0.bin",
@@ -176,7 +198,7 @@
       [
         "index.html",
         4687,
-        "3b13647ade8d16b511bc11247cf4c9be0937391f6cb0104509616025f182550a"
+        "08a5d9fae45ae31ee728877a648e3f027441cd6f80948f96d6b883fc0ca4b413"
       ],
       [
         "learning-order/01-路线起点与分支.csv",
@@ -369,19 +391,24 @@
         "5a8afc6dc3cbceb3cfa93e27099d037b4a9b645eab6bb14792243a40ed2e42df"
       ],
       [
+        "practice/P7.zip",
+        48753,
+        "80939c5ebac01aff0d38be7de3262dfaa80e6f74cf4401e8a126144afa68fcc4"
+      ],
+      [
         "privacy.html",
-        4277,
-        "40525eb4627237ebd783b2a2a75ad5dc5352e57a7a7c0556291649c59197e9b3"
+        5087,
+        "69317d17c76976befbd9e0381021283183f27497c70f9940ba61a7d825a3144a"
       ],
       [
         "start.html",
-        6432,
-        "d73ae55846ac6e9ce7265d79fb982d370a51a2fdab74c4dbd7391c8c0b88a753"
+        6797,
+        "a74c02ffeac90fa99870bf7601bdbf440c24f2c8b442a9893c2f7b529dc2d68d"
       ],
       [
-        "static/course.3467da677d2f.js",
-        1826903,
-        "3467da677d2f0aeb5d2894db3d8049c6a88352908dbaf7332de259441c752320"
+        "static/course.7f21c959c514.js",
+        2231133,
+        "7f21c959c51479e2ed28d99a78e04269544331c14df468a20e7e69a138ab89eb"
       ],
       [
         "static/lessons-1.9680f604a50f.bin",
@@ -464,9 +491,9 @@
         "8e00c78712c4baa70e839cc60a5116d7aea3ffed48d8bf6225561add7bc6d6ce"
       ],
       [
-        "static/map.bc0e3cc9d3a2.css",
-        135103,
-        "bc0e3cc9d3a2bef4d8433b5717305c08ac9f74ff37476c0b434769a250cee160"
+        "static/map.32615c68dca7.css",
+        159140,
+        "32615c68dca7fc4a3b614d0d1d5279b2a10b53dd454a31386faf7f032513d76d"
       ],
       [
         "static/offline.0911cd875b9b.js",
@@ -484,9 +511,9 @@
         "9a0ae33eea19b9db04b15264cd6bb69d86f17c34ea7ce67333d0a9acbc79a7b9"
       ],
       [
-        "static/reader.da9e9a4ddcb6.js",
-        247042,
-        "da9e9a4ddcb61f21c358099f58c76784b449425abe4341c44c0d9ac74d4d6c24"
+        "static/reader.95769ff3de9c.js",
+        309162,
+        "95769ff3de9c80520fb6a6440008a54a39cb2e745c8c209016b031e8c87c7566"
       ],
       [
         "static/readings.40c8444d4a06.bin",
@@ -509,6 +536,11 @@
         "127f6cf98c67fa640aa5ffa45ec9b7f73cbcead311b3604764e8719ac57580e1"
       ],
       [
+        "主线原站资料与视频.csv",
+        289593,
+        "14e844c65384facdc3dc7c4845429a3edb652ace3db7bf81206553b7f17daf8f"
+      ],
+      [
         "主线技术参考附录.csv",
         110996,
         "81daf94960617d79533a629268776192e9cb8b6fd158cf93589bc1ebbe58d5c6"
@@ -519,6 +551,11 @@
         "9585ca699b856b88c0167e5bde2c26ce6665715685a009f1bc4913b247e04d5c"
       ],
       [
+        "岗位练习与交付.csv",
+        55853,
+        "3dff1debf2497b26ebb3398bb5d202a88a4c0a6d73becd8b51889293b4283614"
+      ],
+      [
         "技术文献短引与出处.csv",
         141335,
         "8967ccca29dcec03cf486be265ec8ad03645b555a2fc0fc701ca895090a089cc"
@@ -526,7 +563,7 @@
       [
         "文献与逐篇署名.html",
         193716,
-        "61626a3015e4c298c1fc8014f1c5e4ed54316803b9934ff27817788b435df48e"
+        "096a30228fb28b7b737e25821988db62c63e5a873ae18ec200934a26b15f1a42"
       ],
       [
         "服务设计短引与出处.csv",
@@ -535,8 +572,13 @@
       ],
       [
         "来源说明.md",
-        5425,
-        "18e4d85b4cc705706e64a49034be0a68b1ba743af34a012f4da2361b4b03c562"
+        6582,
+        "23178d6d693d588a30dca0820cba2472f7620b2f9e0b3064322727084838558a"
+      ],
+      [
+        "现场任务与参考.csv",
+        80031,
+        "4580e114a634c302c91e267a381aed284b16e85ea2a7da2b4d162ac12d0abd6c"
       ],
       [
         "知识点讲义对照.csv",
@@ -545,8 +587,8 @@
       ],
       [
         "许可分区.json",
-        173789,
-        "86a21353963624f4957e994978686b994deb1a41c6010c87851fa7fb5bcdad9f"
+        175265,
+        "326524498eacf2ac022998f2cd3758ecebe96e5107d1c2bf2831c8652d5b4163"
       ],
       [
         "课程页码索引.csv",

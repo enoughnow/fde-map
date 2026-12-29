@@ -8,6 +8,27 @@ This bilingual study tool is for developers and implementation consultants prepa
 
 [![In lesson 108 the learner toggles policy, order and scan records while keeping the main sequence visible](media/desktop.png)](https://enoughnow.github.io/fde-map/#learn/n.rag-pack)
 
+## 7.4 · Practice in the lesson
+
+Open **Study kit** on the map to filter drills by stage, find a publisher or look up a video. Selecting a result keeps the course outline in view. The numerical check and reading prompts work offline. External sources require internet access.
+
+- [Lesson 33](https://enoughnow.github.io/fde-map/#learn/a0ad840e9401/practice) separates material usage from an inventory discrepancy. Decide what production and the warehouse each need to check.
+- [Lesson 115](https://enoughnow.github.io/fde-map/#learn/n.intelligence.b/practice) measures retrieval and answer quality separately.
+- [Lesson 117](https://enoughnow.github.io/fde-map/#learn/a74df0490d51/practice) asks whether to expand a rollout after a change in case mix. Compare the weighted result with the [video prompt](https://enoughnow.github.io/fde-map/#learn/a74df0490d51/watch).
+
+The [60 new drills](岗位练习与交付.csv) include fictional data, a calculation, a deliverable, a worked solution and two related lessons. The reader checks the number. Use the worked example to review your reasoning. Export drafts before refreshing.
+
+The [study guide](主线原站资料与视频.csv) adds 252 primary-source links and 190 Bilibili videos across all 190 core lessons. Filter for OpenAI (55), Google (63), China’s MIIT website (24, including joint publications and an industry commentary), Microsoft (28) or PDF (10 across publishers). Video selections use public listing information and have not all been watched end to end. Availability, sign-in and playback vary by publisher. The guide contains original study prompts and links only.
+
+## Follow one PO to sign-off
+
+A warehouse receives 90 units. Finance sees 95 billed. Should the assistant reverse the difference? Start the [P7 project in lesson 2](https://enoughnow.github.io/fde-map/#learn/n.mandate.a/pilot). Work through ten steps from scope and reconciling receipts to acceptance and handover.
+
+- **Find a field task.** Filter by stage or search for a skill in the 90 bilingual tasks across all twelve units. Each has a decision, feedback for three choices, a deliverable and a worked example. Fourteen include adjustable calculations. The [exercise register](现场任务与参考.csv) lists 96 external links. Each of the 123 reading prompts is tailored to its task in both languages.
+- **Verify the result on your computer.** [Download the P7 lab](practice/P7.zip). Test the search failure from lesson 106. In lesson 128 run `python p7_client.py --trace` to trace the local MCP client from purchase line to citation. Requires Python 3.9+ with SQLite. All inputs are fictional. No model or network is required.
+- **Replay a scenario.** Trace [16 transactions](https://enoughnow.github.io/fde-map/#learn/a3b2d6b77a3a/task), [ten fixed evaluation traces](https://enoughnow.github.io/fde-map/#learn/a74df0490d51/task) or [four sensor pairs](https://enoughnow.github.io/fde-map/#learn/a2e2422be3f9/task). The examples use synthetic data in your browser.
+- **Export your work.** Choose the P7 project filter and continue in the same tab. Twenty values can be checked. Have a colleague review your written decisions. Drafts stay in page memory. Export before refreshing or leaving and use fictional data only.
+
 ## Pick a starting point
 
 - [Begin the delivery path](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) and follow 190 lessons across 12 units in five stages.
@@ -16,7 +37,7 @@ This bilingual study tool is for developers and implementation consultants prepa
 - Try the [warehouse scenario](https://enoughnow.github.io/fde-map/#learn/scene.stock) or consider [what happens when an approval becomes outdated](https://enoughnow.github.io/fde-map/#learn/scene.permit).
 - [Search the library](https://enoughnow.github.io/fde-map/#search) with Ctrl K or ⌘ K. The share link contains the current destination only.
 
-Version 7.2 keeps every previous card ID in its original relative order and integrates 72 new lessons into the existing path. The 11,725 learning cards cover 11,267 topics, 363 checks and 95 embedded AI and ADP topics. The 407 units, 473 workshops, 48 cases and 8 scenarios are all included. The [ordered inventory](learning-order/03-全部学习项顺序.csv) and [release record](version.json) document coverage.
+Version 7.4 retains all 7.2 card IDs and lesson order. Field tasks appear inside their parent lessons. The 11,725 learning cards cover 11,267 topics, 363 checks and 95 embedded AI and ADP topics. The 407 units, 473 workshops, 48 cases and 8 scenarios are all included. The [ordered inventory](learning-order/03-全部学习项顺序.csv) and [release record](version.json) document coverage.
 
 ## Read in context
 
@@ -24,15 +45,15 @@ Open a stage in place, expand a unit and pick a lesson. A side path like [SQL](h
 
 Each of the 8,823 cards that previously relied on shared unit readings now has its own bilingual explanation, worked example and source. Open the related reading section to find the earlier attributed excerpts and [395 optional unit prompts](单元延伸问题.csv). Some earlier connections used course relationships and keyword matches. Follow a local citation to inspect the [original paragraph](https://enoughnow.github.io/fde-map/#read/03607eec7dc9cb75/15).
 
-Each new lesson includes a distinct, licensed passage and a reading question under **Technical references**. Try the [MCP roles lesson](https://enoughnow.github.io/fde-map/#learn/n.mcp-architecture). Count the clients behind a single window, then select the excerpt title to see it in context.
+Each of the 72 AI application lessons includes a distinct, licensed passage and a reading question under **Technical references**. Try the [MCP roles lesson](https://enoughnow.github.io/fde-map/#learn/n.mcp-architecture). Count the clients behind a single window, then select the excerpt title to see it in context.
 
-All 190 core lessons include a question with an expandable explanation. The 72 new lessons and five existing core lessons each have a hands-on example. These 77 exercises use fictional data and run entirely in the browser. Open **Sample** under an exercise to inspect or save the fixture, such as [retrieval labels](https://enoughnow.github.io/fde-map/#learn/n.rag-score), [MCP message pairs](https://enoughnow.github.io/fde-map/#learn/n.mcp-tools) or [SKILL.md](https://enoughnow.github.io/fde-map/#learn/n.skill-md). No API keys or model subscriptions are needed. [Browse the technical appendix](https://enoughnow.github.io/fde-map/#credits) in lesson order or download the [main path bibliography](主线技术参考附录.csv) and [sources for 8,895 notes](知识点精读与出处.csv).
+All 190 core lessons include a question with an expandable explanation. The 72 AI application lessons and five existing core lessons each have a hands-on example. These 77 exercises use fictional data and run entirely in the browser. Open **Sample** under an exercise to inspect or save the fixture, such as [retrieval labels](https://enoughnow.github.io/fde-map/#learn/n.rag-score), [MCP message pairs](https://enoughnow.github.io/fde-map/#learn/n.mcp-tools) or [SKILL.md](https://enoughnow.github.io/fde-map/#learn/n.skill-md). No API keys or model subscriptions are needed. [Browse the technical appendix](https://enoughnow.github.io/fde-map/#credits) in lesson order or download the [main path bibliography](主线技术参考附录.csv) and [sources for 8,895 notes](知识点精读与出处.csv).
 
 The [handout page index](课程页码索引.csv) covers 95 topics and the [cross-references](知识点讲义对照.csv) add 923 connections to related lessons. Select matching copies of the 158-page Tencent Cloud AI FDE handout and 276-page ADP FDE handout to view 292 passages in this tab. The public site includes page references and reading advice. The PDF files and their text stay on your device.
 
 ## Use offline
 
-If you have version 7.1, use the cloud icon to check for updates and apply the new release. Keep the first visit online. The cloud icon shows storage status. Once it reads “Offline ready”, you can reopen the site in the same browser with all paths, workshops and 180 bilingual readings, including 52 excerpts. The 154 link-only references and 22 video entries need an internet connection.
+If you have an earlier version, use the cloud icon to check for updates and apply the new release. Keep the first visit online. The cloud icon shows storage status. Once it reads “Offline ready”, you can reopen the site in the same browser with all paths, workshops and 180 bilingual readings, including 52 excerpts. The 154 link-only references and 22 video entries need an internet connection.
 
 In Safari on iOS use Share → Add to Home Screen. Chrome on Android offers Install app or Add to Home screen. On desktop, use Chrome or Edge to install, or bookmark the site. Connect on the first standalone launch too. Data may be cleared by your device. [Settings](https://enoughnow.github.io/fde-map/#settings) includes local backup and restore. See [Privacy](PRIVACY.md).
 

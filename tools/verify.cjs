@@ -1,5 +1,5 @@
 'use strict'
-// A local, read-only integrity check for a 7.2 distribution. No account or network.
+// A local, read-only integrity check for a 7.4 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
@@ -253,5 +253,134 @@ assert.equal(extraUses.size,Object.keys(gov).length)
 assert.equal(refs,meta.guide.excerpts)
 assert.equal(shared,meta.guide.sharedExcerpts)
 console.log('Verified',unique.size,'cards /',refs,'references /',bookUses.size,'reading sources /',extraUses.size,'excerpt sources /',spans,'PDF locators')
+// Supplemental work stays inside the existing main path.
+const {field73:field,guides73:guides,sim73:fixtures,pilot73:project,practiceRev}=table
+assert.equal(practiceRev,meta.guide.practiceRevision)
+assert(/^[0-9a-f]{16}$/.test(practiceRev))
+assert.equal(Object.keys(field).length,meta.guide.fieldExercises)
+assert.equal(Object.keys(field).length,90)
+assert.equal(Object.keys(guides).length,meta.guide.fieldReadingLinks)
+assert.equal(Object.keys(guides).length,96)
+const p7=get('practice/P7.zip')
+assert.equal(hash(p7),meta.guide.fieldCodeSha256)
+assert(files.some(([k])=>k==='practice/P7.zip'))
+assert.equal(p7.readUInt32LE(0),0x04034b50)
+const toolLessons=Array.from(reader.split('const nextCode73={')[1].split('function addPracticePack73')[0].matchAll(/^ (\d+):\[/gm),m=>Number(m[1]))
+assert.equal(toolLessons.length,meta.guide.fieldCodeLinks)
+assert.deepEqual(toolLessons,[2,27,55,74,105,106,117,128,159,175,180,186])
+assert(toolLessons.every(n=>field[main[n-1]]))
+const slugs=new Set(),timelines=[],practiceRefs=new Set(),itemsSeen=new Set(),exerciseLabels=new Set()
+const usedUnits=new Set(),fieldZH=new Set(),fieldEN=new Set()
+for(const [id,t] of Object.entries(field)){
+ assert(main[t.n-1]===id&&itemsSeen.has(t.n)===false,id)
+ assert(!slugs.has(t.slug)&&/^[a-z][a-z0-9-]+$/.test(t.slug))
+ assert.equal(Object.hasOwn(t,'evidence'),false)
+ itemsSeen.add(t.n);slugs.add(t.slug);usedUnits.add(units.get(id))
+ for(const p of ['title','guide','brief','question','artifact','todo','example']){
+  const column=t[p]
+  assert(pair(column)&&column.length===2&&column.every(x=>!x.includes('\ufffd')),id+' '+p)
+  for(const x of column){
+   const key=p+' '+x.trim().toLowerCase()
+   assert(!exerciseLabels.has(key),key)
+   exerciseLabels.add(key)
+  }
+ }
+ assert(Number.isInteger(t.answer)&&t.answer>=0&&t.answer<3,id)
+ assert(t.options.length===3&&t.options.every(op=>op.length===4&&pair(op)&&pair(op.slice(2))),t.slug)
+ assert(new Set(t.options.map(a=>a[0])).size===3&&new Set(t.options.map(a=>a[1])).size===3)
+ assert(t.refs.length>0&&t.refs.length===t.prompts.length,id)
+ for(const text of t.prompts){
+  assert(pair(text)&&text.length===2&&!fieldZH.has(text[0])&&!fieldEN.has(text[1]),id)
+  fieldZH.add(text[0]);fieldEN.add(text[1])
+ }
+ for(const ref of t.refs){assert(Object.hasOwn(guides,ref),ref);practiceRefs.add(ref)}
+ assert(table.aliases72[id].includes(t.title[0])&&table.aliases72[id].includes(t.title[1]))
+ if(project[id]){
+  const q=project[id];timelines.push(t.n)
+  assert.equal(q.step,timelines.length)
+  for(const p of ['title','context','goal','review'])assert(pair(q[p]),p)
+  assert(q.test.length===2&&q.test.every(v=>pair(v)&&/^-?\d+$/.test(v[2])))
+ }
+}
+assert.equal(usedUnits.size,12)
+assert.equal(fieldZH.size,meta.guide.fieldPrompts)
+assert.equal(fieldEN.size,123)
+assert.deepEqual(timelines,[2,27,55,74,117,128,159,164,180,186])
+assert.equal(timelines.length,Object.keys(project).length)
+assert.equal(timelines.length,meta.guide.projectSteps)
+assert.deepEqual(practiceRefs,new Set(Object.keys(guides)))
+for(const r of Object.values(guides)){
+ const u=new URL(r[0])
+ assert(pair(r)&&r.length===2&&u.protocol==='https:'&&!u.username&&!u.password)
+ assert(!/(?:^|\.)(?:zhipin\.com|roadmap\.sh|local|localhost)$/i.test(u.hostname))
+}
+assert.deepEqual(Object.fromEntries(Object.entries(fixtures).map(([key,rows])=>[key,rows.length])),{orders:5,events:16,units:6,qa:10,frames:4})
+assert.deepEqual(fixtures.qa.map(a=>a.id),Array.from({length:10},(_,n)=>'Q'+(n+1)))
+assert.equal(new Set(fixtures.orders.map(a=>[a.site,a.po,a.line].join('/'))).size,5)
+const sheets=Array.from(reader.split('const exerciseMath73={')[1].split('function pct73')[0].matchAll(/^ ([a-z]+):\[/gm),m=>m[1])
+const more=Array.from(reader.split('Object.assign(exerciseMath73,{')[1].split('\n})')[0].matchAll(/^ ([a-z]+):\[/gm),m=>m[1])
+const simulations=Array.from(reader.split('const benches73={')[1].split('const benchNames73=')[0].matchAll(/^ ([a-z]+):\{/gm),m=>m[1])
+assert.equal(new Set([...sheets,...more]).size,meta.guide.fieldWorksheets)
+assert.equal(simulations.length,meta.guide.fieldReplays)
+assert([...sheets,...more,...simulations].every(s=>slugs.has(s)))
+const fieldList=get('现场任务与参考.csv').toString('utf8')
+assert(!fieldList.includes('zhipin.com'))
+assert(Object.keys(field).every(id=>fieldList.includes('#learn/'+id+'/task')))
+assert(Object.values(guides).every(row=>fieldList.includes(row[0])))
+console.log('Verified',slugs.size,'field tasks /',practiceRefs.size,'reading links /',fieldZH.size,'custom reading prompts /',sheets.length+more.length,'worksheets /',simulations.length,'replays /',timelines.length,'connected P7 steps')
+
+
+// Verify the shipped material independently of the build-time inputs.
+{
+ const rows=table.desk74,info=meta.guide
+ const files74=['主线原站资料与视频.csv','岗位练习与交付.csv']
+ const [refs,practice]=files74.map(f=>get(f).toString('utf8'))
+ assert(files74.every(f=>files.some(row=>row[0]===f)))
+ assert.deepEqual(Object.keys(rows).sort(),main.slice().sort())
+ assert.equal(Object.keys(rows).length,info.lessonDesks)
+ assert.equal(table.deskRev,info.deskRevision)
+ assert.equal(hash(Buffer.from(JSON.stringify(rows))).slice(0,16),table.deskRev)
+ assert.equal(/zhipin\.com|job_detail|securityId=|geekId=/.test(JSON.stringify(rows)+refs+practice),false)
+ const sets={titles:new Set(),videos:new Set(),urls:new Set(),zh:new Set(),en:new Set()}
+ const org={},append=(p)=>{assert(pair(p));sets.zh.add(p[0]);sets.en.add(p[1])}
+ let pdf=0
+ for(const [i,k] of main.entries()){
+  const x=rows[k]
+  assert.equal(x.n,i+1)
+  assert(x.r.length>=1&&x.r.length<=2)
+  const uri='#learn/'+k+'/'
+  assert(refs.includes(uri+'references')&&refs.includes(uri+'watch'))
+  for(const ref of x.r){
+   assert(ref.section&&ref.t&&ref.short&&ref.org&&ref.group)
+   const u=new URL(ref.url)
+   assert(u.protocol==='https:'&&!u.username&&!u.password)
+   org[ref.group]=(org[ref.group]||0)+1
+   if(u.pathname.toLowerCase().endsWith('.pdf')){pdf++;assert(/^#page=\d+$/.test(u.hash))}
+   sets.urls.add(u.hostname+u.pathname.replace(/\/$/,''))
+   assert(refs.includes(ref.url))
+   append(ref.h)
+  }
+  const v=x.v
+  assert(v.by&&v.t&&pair(v.label)&&/^\d{4}-\d\d-\d\d$/.test(v.d))
+  assert(/^https:\/\/www\.bilibili\.com\/video\/(?:BV[a-z0-9]{10}|av\d+)\/(?:\?p=\d+)?$/i.test(v.url))
+  assert(refs.includes(v.url)&&v.url.includes('/'+v.vid+'/'))
+  sets.videos.add(v.vid);append(v.h)
+  if(x.q){
+   const q=x.q
+   assert.equal(x.r.length,2)
+   assert.deepEqual(Object.keys(q).sort(),['ask','key','proof','scene','title','to','worked'])
+   for(const a of ['title','scene','ask','proof','worked'])assert(pair(q[a]))
+   assert(Number.isFinite(q.key)&&q.to.length===2&&new Set([...q.to,k]).size===3&&q.to.every(dest=>main.includes(dest)))
+   assert(practice.includes(uri+'practice')&&table.aliases72[k].includes(q.title[0]))
+   sets.titles.add(q.title[0])
+  }
+ }
+ const totals=[sets.titles.size,sets.urls.size,sets.videos.size,pdf,sets.zh.size,sets.en.size]
+ assert.deepEqual(totals,[60,252,190,10,442,442])
+ assert.deepEqual(totals.slice(0,4),[info.drills74,info.sourceGuides74,info.videoGuides74,info.pdfGuides74])
+ assert.deepEqual(org,info.origins74)
+ assert.deepEqual([org.openai,org.google,org.miit,org.microsoft],[55,63,24,28])
+ console.log('Verified 190 lesson kits / 60 calculations / 252 primary links / 190 Bilibili entries / 442 bilingual guides')
+}
 console.log('FDE',meta.version,'·',meta.release,'OK')
 console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blocks,'blocks /',files.length,'offline files')
