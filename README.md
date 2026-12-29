@@ -1,12 +1,31 @@
 # FDE 学习地图
 
-**[打开学习地图](https://enoughnow.github.io/fde-map/)**　·　[按任务选起点](https://enoughnow.github.io/fde-map/start.html)　·　[双语文献](https://enoughnow.github.io/fde-map/#docs)　·　[English](README.en.md)
+**[打开学习地图](https://enoughnow.github.io/fde-map/)**　·　[按任务选起点](https://enoughnow.github.io/fde-map/start.html)　·　[文献中心](https://enoughnow.github.io/fde-map/#docs)　·　[English](README.en.md)
 
 货车 20:00 发车，应装 12 箱，19:40 只有 8 箱扫码。复核员问“大模型能告诉我这单今天能走吗？” 先[定义现场需要的判断](https://enoughnow.github.io/fde-map/#learn/n.llm-assistant)，再[逐项加入规则、订单和扫码记录](https://enoughnow.github.io/fde-map/#learn/n.rag-pack)，看哪条证据能改变结论。
 
 FDE 学习地图面向想做前沿部署工程师（Forward Deployed Engineer）的开发者和实施顾问。从理解客户业务开始，学到系统集成、AI 应用、部署、验收和移交。手机和电脑共用同一个网址，无需登录。
 
 [![FDE 学习地图 8.0 的主线地图与课程阅读](media/cover.png)](https://enoughnow.github.io/fde-map/)
+
+## 8.1　先读懂概念，再看它怎样改变一次判断
+
+[讲义目录](https://enoughnow.github.io/fde-map/#concepts)　·　[术语与例解](https://enoughnow.github.io/fde-map/#terms)　·　[第一课](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6)　·　[大语言模型](https://enoughnow.github.io/fde-map/#learn/a2cacc8fac81)　·　[检索增强生成](https://enoughnow.github.io/fde-map/#learn/a8b02681fe1a)　·　[智能体](https://enoughnow.github.io/fde-map/#learn/a2f069fd49a6)　·　[MCP](https://enoughnow.github.io/fde-map/#learn/af9ec49d7bca)　·　[技能](https://enoughnow.github.io/fde-map/#learn/n.agent-skills)
+
+11,725 个学习项都可以从概念开始。190 节主线课和 95 个嵌入主题各有自己的讲解。73 条子路线按 395 个单元讲原理，每个知识点还配有针对这一项的解释。首次读到单元时，原理随课展开。接着看具体例子和相关资料，再决定是否做自检和 P7 实训。
+
+正文中带点状下划线的词可以原地展开。术语表按 11 个方向整理了 200 个中英文概念，每个都有例子和关联课程。
+
+共有 680 篇双语讲义，配 680 幅图解和 1430 个视图。8,823 处既有精读前增加了概念导读，另 2,617 处补充了解释与示例。原来只与整章或延伸阅读关联的 2,102 个学习项，现可直接打开各自的双语阅读问题与原站出处。
+
+## 资料从哪里来
+
+
+[打开文献中心](https://enoughnow.github.io/fde-map/#docs)　·　[历史补录](https://enoughnow.github.io/fde-map/#library/old)　·　[新增原站](https://enoughnow.github.io/fde-map/#library/newdocs)　·　[站内双语](https://enoughnow.github.io/fde-map/#library/both)　·　[视频](https://enoughnow.github.io/fde-map/#library/video)　·　[原版书架](https://enoughnow.github.io/fde-map/#books)
+
+文献中心有 10,595 个不同的文献网址与 242 个视频入口。8.0 的 9,445 个网址和补录的 878 条历史记录中，有 1 条去除追踪参数后同址。本版另为概念讲解选入 273 个原站页面。原文中的章节锚点仍可从引用处直达。原版书架有 334 条记录，其中 180 份在站内提供双语正文或节选。仅提供外链的资料须去原站阅读。版权与使用条件以相应发布者的说明为准。链接核查记录反映检查时的响应，不保证后续可访问，也不等同于阅读全文或观看了视频。
+
+从[全局搜索](https://enoughnow.github.io/fde-map/#search)输入 RAG、MCP、Python 或发布机构。打开资料标题查看关联学习项，从课程里的「本课文献」返回资料集合。支持按来源、类型、路线、领域和阅读方式筛选。外部链接与站内内容分开标记。[下载来源清单](文献中心与原站.csv)。8.0 所有课程、练习及 P7 可运行项目保留原标识和内容。
 
 ## 8.0　把一笔采购差异做成可运行的交付项目
 

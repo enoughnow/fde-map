@@ -1,12 +1,29 @@
 # FDE Learning Map
 
-**[Open the map](https://enoughnow.github.io/fde-map/)** · [Browse by topic](https://enoughnow.github.io/fde-map/#browse) · [Readings](https://enoughnow.github.io/fde-map/#docs) · [简体中文](README.md)
+**[Open the map](https://enoughnow.github.io/fde-map/)** · [Browse by topic](https://enoughnow.github.io/fde-map/#browse) · [Library](https://enoughnow.github.io/fde-map/#docs) · [简体中文](README.md)
 
 A truck leaves at 20:00. Only 8 of 12 cartons have been scanned at 19:40. A dispatcher asks whether the order can leave today. [Define the decision](https://enoughnow.github.io/fde-map/#learn/n.llm-assistant), then [add a policy, an order and a scan record](https://enoughnow.github.io/fde-map/#learn/n.rag-pack) to see which claims the evidence actually supports.
 
 This bilingual study tool is for developers and implementation consultants preparing for forward deployed engineering. Learn how to turn a customer problem into a working system, verify outcomes and hand it over. No sign-in is required. Use the language icon to select English or bilingual mode.
 
 [![In lesson 108 the learner toggles policy, order and scan records while keeping the main sequence visible](media/desktop.png)](https://enoughnow.github.io/fde-map/#learn/n.rag-pack)
+
+## 8.1 · Understand the idea before trying it
+
+[Concept guide](https://enoughnow.github.io/fde-map/#concepts) · [Terms and examples](https://enoughnow.github.io/fde-map/#terms) · [First lesson](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) · [Language models](https://enoughnow.github.io/fde-map/#learn/a2cacc8fac81) · [RAG](https://enoughnow.github.io/fde-map/#learn/a8b02681fe1a) · [Agents](https://enoughnow.github.io/fde-map/#learn/a2f069fd49a6) · [MCP](https://enoughnow.github.io/fde-map/#learn/af9ec49d7bca) · [Skills](https://enoughnow.github.io/fde-map/#learn/n.agent-skills)
+
+All 11,725 learning items start with an explanation. The 680 bilingual chapters cover 190 main lessons, 95 embedded topics and 395 units across 73 supporting paths. Each supporting lesson has a focused introduction. Unit explanations open on first visit and can be revisited at any point. Examples and source material lead into self-checks and P7 field exercises.
+
+Open dotted terms in place, or browse 200 bilingual definitions with examples and links to their lessons in 11 categories.
+
+Explore 680 diagrams with 1430 views. There are 8,823 new primers for existing close readings and 2,617 additional explanations with examples. Another 2,102 topic-specific reading questions link lessons directly to sources previously available only through more general connections.
+
+## Reading and sources
+
+
+[Library](https://enoughnow.github.io/fde-map/#docs) · [Restored links](https://enoughnow.github.io/fde-map/#library/old) · [New sources](https://enoughnow.github.io/fde-map/#library/newdocs) · [Bilingual readings](https://enoughnow.github.io/fde-map/#library/both) · [Video](https://enoughnow.github.io/fde-map/#library/video) · [Classic shelf](https://enoughnow.github.io/fde-map/#books)
+
+Search titles, publishers, lessons and study prompts. Jump from each reference to its lessons or use **Library** in a lesson to see its sources. The 9,445 existing URLs and 878 restored records share one URL after removing a tracking parameter. We added 273 pages selected for the concept lessons, bringing the total to **10,595 distinct reading URLs**. The 242 video listings are separate. The classic shelf retains all 334 entries, including 128 embedded bilingual texts and 52 excerpts. Other articles and videos stay at their publishers. Link checks capture a point in time and do not guarantee access. [Source register](文献中心与原站.csv). All 8.0 lessons, activities and the runnable P7 project remain available.
 
 ## 8.0 · Deliver a purchase review through 12 checkpoints
 

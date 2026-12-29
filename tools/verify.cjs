@@ -1,5 +1,5 @@
 'use strict'
-// A local, read-only integrity check for a 8.0 distribution. No account or network.
+// A local, read-only integrity check for an 8.1 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
@@ -464,3 +464,118 @@ console.log('Verified',slugs.size,'field tasks /',practiceRefs.size,'reading lin
 }
 console.log('FDE',meta.version,'·',meta.release,'OK')
 console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blocks,'blocks /',files.length,'offline files')
+
+{
+ const key=files.find(([k])=>/^static\/library81\.[0-9a-f]{12}\.bin$/.test(k))[0]
+ const collection=JSON.parse(z.inflateSync(get(key)))
+ const {items,m}=collection
+ assert.deepEqual(m,meta.library)
+ assert.equal(meta.version,'8.1.0')
+ assert.equal(Object.keys(meta.retained80).length,3)
+ for(const [file,digest]of Object.entries(meta.retained80)){
+   assert(!files.some(([k])=>k===file))
+   assert.equal(hash(get(file)),digest)
+   assert(!get('index.html').toString('utf8').includes(file))
+ }
+ assert.equal(m.unique,items.length)
+ assert.equal(m.docs,9445+878-1+m.additional)
+ assert.equal(m.unique,m.docs+m.video)
+ const add=items.filter(r=>r.more)
+ assert.equal(m.additional,add.length)
+ assert.equal(add.reduce((n,z)=>n+z.h.length,0),m.additionalGuides)
+ assert(add.every(r=>!r.video&&!r.old&&!r.base&&r.by&&r.t[0]&&r.t[1]&&['ok','redirect'].includes(r.st)&&r.h.every(h=>h[1]==='concept')))
+ assert(items.every(r=>r.more||r.base||r.old||r.video))
+ const guide81=items.flatMap(z=>z.h.filter(h=>h[1]==='concept'))
+ assert.equal(guide81.length,m.contextGuides)
+ assert.equal(guide81.length,new Set(guide81.map(h=>h[0])).size)
+ assert(guide81.every(h=>h[3]&&h[4]))
+ assert.equal(m.edges,31498+guide81.length)
+ if(!process.argv.includes('--stage'))assert.equal(m.contextGuides,2102)
+ assert.equal(new Set(items.map(i=>i.id)).size,items.length)
+ assert.equal(new Set(items.map(i=>i.u)).size,items.length)
+ const seen81=new Map(),book81=new Set()
+ let links81=0
+ for(const rec of items){
+  assert(/^r[a-f0-9]{14}$/.test(rec.id)&&rec.h.length&&rec.t.length===2)
+  for(const u of [rec.u,rec.alt].filter(Boolean)){const l=new URL(u);assert(l.protocol==='https:'&&!l.username&&!l.password&&!l.searchParams.has('_gl'))}
+  for(const d of rec.d||[]){assert(table.books[d[0]]);book81.add(d[0])}
+  for(const h of rec.h){
+   assert(unique.has(h[0])||Object.hasOwn(table.p,h[0]),h[0])
+   if(!seen81.has(h[0]))seen81.set(h[0],new Set())
+   seen81.get(h[0]).add(rec.id);links81++
+   if(h[7])assert(table.books[h[7].split('/')[0]]?.[4])
+  }
+ }
+ assert.deepEqual([items.filter(r=>r.base).length,items.filter(r=>r.old).length,items.filter(r=>r.old&&r.base).length,items.filter(r=>r.video).length],[9445,878,1,242])
+ const direct=new Set(items.flatMap(t=>t.h.filter(h=>!['unit','unitSource','book','related'].includes(h[1])).map(h=>h[0])))
+ if(!process.argv.includes('--stage'))assert.equal(direct.size,11725)
+ assert.equal(book81.size,334);assert.equal(seen81.size,11725)
+ assert.equal([...seen81.values()].reduce((n,v)=>n+v.size,0),m.pairs);assert.equal(links81,m.edges)
+ assert.equal(meta.orderSha256.length,64)
+ assert(hash(get('文献中心与原站.csv'))===meta.libraryCsvSHA256)
+ console.log('8.1 source library',m.docs,'reading URLs,',m.video,'video links,',m.pairs,'lesson pairs,',m.topics,'learning items.')
+}
+
+{
+ const reader81=get(files.find(([k])=>/^static\/reader\.[a-f\d]{12}\.js$/.test(k))[0]).toString('utf8')
+ const course81=decode(reader81.split('const Academy81=(()=>{')[1].split("const packed='")[1].split("'")[0])
+ const {c,u,specific,primer,review,parent,bridge}=course81
+ const ids=Object.keys
+ const stats=meta.concepts
+ assert.deepEqual([stats.core+stats.embedded,stats.units,stats.topicGuides,stats.introductions],[c,u,specific,primer].map(x=>ids(x).length))
+ assert.equal(ids(parent).length,95);assert.equal(ids(bridge).length,407)
+ assert.equal(new Set(review).size,9)
+ assert(review.every(k=>Object.hasOwn(table.p,k)))
+ for(const [k,z] of Object.entries(parent))assert.equal(z,table.p[k][0])
+ const keys81=[...ids(c),...ids(specific),...ids(primer)]
+ assert.equal(new Set(keys81).size,keys81.length)
+ for(const key of keys81)assert(content.has(key)||Object.hasOwn(table.p,key),key)
+ for(const kt of [...ids(specific),...ids(primer)])assert(units.has(kt),kt)
+ for(const g of ids(u))assert.equal(units.get(bridge[g]),g)
+ const unique81=new Set()
+ let pars=0
+ for(const [key,d] of [...Object.entries(c),...Object.entries(u),...Object.entries(specific),...Object.entries(primer)]){
+   assert(pair(d[0])&&d.slice(1).every(p=>pair(p.slice(1))&&['','!','>','='].includes(p[0])),key)
+   if(c[key]||u[key]){
+    const body=d.slice(1).filter(t=>t[0]!=='=')
+    assert(body.length>=4&&body[0][0]==='',key)
+    for(const [,p] of body)unique81.add(p)
+    pars+=body.length
+   }else assert.equal(d.length,primer[key]?2:3)
+ }
+ const charts81=course81.figs,topicsFig81=new Map([...Object.values(c),...Object.values(u)].map(t=>[t[0][0],t]))
+ assert.equal(ids(charts81).length,stats.illustrations)
+ let frames81=0
+ for(const [title,[pos,head,slides]] of Object.entries(charts81)){
+   assert(pos>1&&topicsFig81.get(title)?.[pos]&&pair(head)&&slides.length>=1&&slides.length<=4,title)
+   for(const [mode,name,grid,insight]of slides){
+     assert(['split','grid','bars','flow'].includes(mode)&&pair(name)&&pair(insight),title)
+     assert(grid.length>=2&&grid.length<=8&&grid[0].length>=2&&grid[0].length<=3&&grid.every(row=>row.length===grid[0].length&&row.every(z=>pair(z))),title)
+     if(mode==='bars') assert(grid.every(row=>+row[1][0]>=0&&row[1][0]===row[1][1]))
+     frames81++
+   }
+ }
+ assert.equal(frames81,stats.panels)
+ assert.equal(course81.terms.length,stats.terms)
+ assert.equal(stats.terms,200)
+ assert.equal(course81.termGroups.length,11)
+ assert(course81.termGroups.every(([title,n],j,list)=>pair(title)&&(j?n>list[j-1][1]:n===0)&&n<stats.terms))
+ assert.equal(new Set(course81.terms.map(v=>v[0])).size,stats.termLinks)
+ assert.equal(new Set(course81.terms.map(v=>v[1][0])).size,stats.terms)
+ for(const [k,title,aliases,d,eg] of course81.terms){
+   assert(units.has(k)&&pair(title)&&pair(d)&&pair(eg)&&aliases.length>0&&aliases.every(t=>t.length>1))
+ }
+ assert.equal(pars,stats.paragraphs)
+ assert.equal(unique81.size,pars)
+ if(!process.argv.includes('--stage')){
+  assert.deepEqual([stats.count,stats.core,stats.embedded,stats.units,stats.topicGuides,stats.introductions],[680,190,95,395,2617,8823])
+  assert.equal(keys81.length,11725)
+  assert.equal(stats.illustrations,680)
+  assert.equal(stats.illustrations,topicsFig81.size)
+  assert(ids(charts81).every(t=>charts81[t][2].length>=2))
+  assert.equal(new Set(Object.values(charts81).map(z=>z[1][0])).size,680)
+  for(const k of [...ids(specific),...ids(primer)])assert(u[units.get(k)],k)
+  assert(ids(parent).every(k=>c[k]))
+ }
+ console.log('8.1 bilingual concepts',stats.count,'chapters,',keys81.length,'items with individual explanations.')
+}

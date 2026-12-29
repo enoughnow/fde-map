@@ -1,4 +1,4 @@
-# FDE 学习地图 8.0 的隐私与离线存储
+# FDE 学习地图 8.1 的隐私与离线存储
 
 P7 实训包随网站一同缓存。下载后由你在电脑上手动运行，使用虚构数据和本机进程通信，网页不会自动运行包内程序。
 
@@ -18,3 +18,8 @@ P7 实训包随网站一同缓存。下载后由你在电脑上手动运行，�
 ## Privacy in brief
 
 This static site requires no sign-in. There is no analytics SDK, advertising or account backend. [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) serves the files and logs visitor IP addresses. Course search, notes, answers, preferences, progress and backup processing stay on your device. Supported browsers cache lessons and licensed readings for offline use. The 12 new P7 decision choices persist locally until reset or removal of site data. They are separate from the course backup. The downloadable project writes files to its local exercise directory and uses loopback HTTP. Its separate optional hosted CLI mode can send synthetic questions and bundled passages to OpenAI with explicit opt-in and possible charges. No web action enables it. Earlier field task choices, calculations and the original ten-step P7 drafts stay in page memory only. They are excluded from progress backups. Export a plain text copy before reloading or closing your tab. The outline and last lesson are stored locally. If you choose a PDF, its version is checked locally and PDF.js reads matching pages in the current tab. The app never uploads the file, file name or extracted text. They are excluded from backups and offline caches. Disconnect the handout or close the tab to release it. Browser profiles and devices do not sync. Storage may be evicted. Manage local records in Settings and offline data in your browser. Backups are readable files. Do not enter or share sensitive data. External links, system sharing and public issues are subject to the respective providers’ policies.
+
+
+## 文献中心
+
+文献中心在当前浏览器内检索。检索词不会写入分享链接。文献详情页的收藏仅保存资料标识，保存在当前浏览器的本地存储中，独立于课程进度备份。点击星标可以取消，清除本站记录也会移除这些收藏。正文阅读、站内收藏和进度使用原来的记录方式。打开外部链接后，由相应网站处理访问请求。
