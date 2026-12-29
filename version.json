@@ -45,6 +45,24 @@
     "newHandoutPassages": 188,
     "privatePassages": 292,
     "mainWithHandout": 71,
+    "delivery8": {
+      "stages": 12,
+      "areas": 30,
+      "situations": 113,
+      "main": 190,
+      "side": 76,
+      "sideLinks": 82,
+      "mainLinks": 286,
+      "references": 96,
+      "types": {
+        "官方与标准": 51,
+        "厂商社区": 1,
+        "CSDN": 8,
+        "稀土掘金": 6,
+        "B站": 30
+      }
+    },
+    "deliveryRevision": "87bd0e62251a2718",
     "deskRevision": "a51df604ca503087",
     "lessonDesks": 190,
     "drills74": 60,
@@ -60,7 +78,7 @@
     "pdfGuides74": 10,
     "practiceRevision": "7ca2d318ccf20272",
     "fieldCodeLinks": 12,
-    "fieldCodeSha256": "80939c5ebac01aff0d38be7de3262dfaa80e6f74cf4401e8a126144afa68fcc4",
+    "fieldCodeSha256": "5c5ea8379a4a5f933beeb79a9d7b4bba62c418250f008e7d4a470dc110e11de4",
     "fieldExercises": 90,
     "fieldWorksheets": 14,
     "fieldReplays": 3,
@@ -71,8 +89,8 @@
     "topicLabels": 358
   },
   "name": "FDE 学习地图",
-  "version": "7.4.0",
-  "release": "0ed6b9ca7a644808",
+  "version": "8.0.0",
+  "release": "588db789905d69b4",
   "contentRevision": "60dc7bb92061b1d8",
   "orderSha256": "29f2567e65e8aa5a1ef503d3e74df7040f548a25a01e47d034b6bc4da8983e87",
   "counts": {
@@ -107,23 +125,23 @@
     "recommendedDependencies": 12190
   },
   "offline": {
-    "files": 99,
-    "bytes": 15662829,
+    "files": 102,
+    "bytes": 16319498,
     "sha256": [
       [
         "LICENSE.txt",
         6013,
-        "8b6374bd3334c9b3c0a03a7a4fac5e86ffe9dd4f531c10d79cf98975783d448e"
+        "067c66df105c60408901a4172ba1228cb12674888cad858659535f13dbb9bb1c"
       ],
       [
         "PRIVACY.md",
-        4332,
-        "e5bd3942b630fd8dd9c851fb825d108ea809b097f0b362c804ee72a94582fb9c"
+        5490,
+        "c65820e058ec8fb2711e24a60f4902c2cc53b26d03cae001fa77654704aa123f"
       ],
       [
         "THIRD_PARTY_NOTICES.txt",
         18216,
-        "b04c9584f1e2ac9539422abd98e2f91552d1e44468d2e7d884d02f44f1db6100"
+        "0be7cffacaedaa408b7aa3d19847fa6ec840d15bac685f018b25036e7ec72e72"
       ],
       [
         "docs-cb5c46ced4c68aab/g0.bin",
@@ -197,8 +215,8 @@
       ],
       [
         "index.html",
-        4687,
-        "08a5d9fae45ae31ee728877a648e3f027441cd6f80948f96d6b883fc0ca4b413"
+        4731,
+        "ececbdc13165d981a8cb71f824000b0fa94c261d1517cf17dca779eecb7b121e"
       ],
       [
         "learning-order/01-路线起点与分支.csv",
@@ -387,28 +405,28 @@
       ],
       [
         "manifest.webmanifest",
-        1555,
-        "5a8afc6dc3cbceb3cfa93e27099d037b4a9b645eab6bb14792243a40ed2e42df"
+        1819,
+        "2ba7007d02d5d872793280782852580acafcbd86dbf8c87dd0aad5320d9923dc"
       ],
       [
         "practice/P7.zip",
-        48753,
-        "80939c5ebac01aff0d38be7de3262dfaa80e6f74cf4401e8a126144afa68fcc4"
+        323276,
+        "5c5ea8379a4a5f933beeb79a9d7b4bba62c418250f008e7d4a470dc110e11de4"
       ],
       [
         "privacy.html",
-        5087,
-        "69317d17c76976befbd9e0381021283183f27497c70f9940ba61a7d825a3144a"
+        6261,
+        "3f43179556fe89e853a43c6923f307e25c45d5760bd6fd4bba96951d339c74f1"
       ],
       [
         "start.html",
         6797,
-        "a74c02ffeac90fa99870bf7601bdbf440c24f2c8b442a9893c2f7b529dc2d68d"
+        "d715001ee030d149d2192ca97909f68245d9450e9d29e4df7ea5a2d3b4394e4e"
       ],
       [
-        "static/course.7f21c959c514.js",
-        2231133,
-        "7f21c959c51479e2ed28d99a78e04269544331c14df468a20e7e69a138ab89eb"
+        "static/course.9ff76dbdb094.js",
+        2391115,
+        "9ff76dbdb094efd90da1c9a861adda26e6bf2cff68a70e63401aee19484058ee"
       ],
       [
         "static/lessons-1.9680f604a50f.bin",
@@ -491,9 +509,9 @@
         "8e00c78712c4baa70e839cc60a5116d7aea3ffed48d8bf6225561add7bc6d6ce"
       ],
       [
-        "static/map.32615c68dca7.css",
-        159140,
-        "32615c68dca7fc4a3b614d0d1d5279b2a10b53dd454a31386faf7f032513d76d"
+        "static/map.373441377025.css",
+        175151,
+        "3734413770259447a1edbd901c1fcd48b92be751ffbd1837db2122fc428f6de0"
       ],
       [
         "static/offline.0911cd875b9b.js",
@@ -511,9 +529,9 @@
         "9a0ae33eea19b9db04b15264cd6bb69d86f17c34ea7ce67333d0a9acbc79a7b9"
       ],
       [
-        "static/reader.95769ff3de9c.js",
-        309162,
-        "95769ff3de9c80520fb6a6440008a54a39cb2e745c8c209016b031e8c87c7566"
+        "static/reader.c28d684f1568.js",
+        357055,
+        "c28d684f156806eafa92c3d88a6cd4347c83a832c54f956b4f81efb1c9132edd"
       ],
       [
         "static/readings.40c8444d4a06.bin",
@@ -546,9 +564,24 @@
         "81daf94960617d79533a629268776192e9cb8b6fd158cf93589bc1ebbe58d5c6"
       ],
       [
+        "交付实验与课程.csv",
+        46370,
+        "3f9ec0fcdc15aeef0cd3d8f7be69bdd4683e37bf0199ad046efff998277c6eed"
+      ],
+      [
+        "交付实验资料与视频.csv",
+        42120,
+        "cdef99db291a3febe5995a9f2419dec9d9897e712c24c799079a1b55c5e979bc"
+      ],
+      [
         "单元延伸问题.csv",
         148256,
         "9585ca699b856b88c0167e5bde2c26ce6665715685a009f1bc4913b247e04d5c"
+      ],
+      [
+        "岗位变题与复核.csv",
+        65952,
+        "a6e1125f76c228fe1b184d6025664602124fdcb7f7a19bcfd0f53deb82e48cba"
       ],
       [
         "岗位练习与交付.csv",
@@ -563,7 +596,7 @@
       [
         "文献与逐篇署名.html",
         193716,
-        "096a30228fb28b7b737e25821988db62c63e5a873ae18ec200934a26b15f1a42"
+        "f015378858a4e42cb4f5079defeb3b61c046e43472c4fd47b953011ede5d9cf8"
       ],
       [
         "服务设计短引与出处.csv",
@@ -572,8 +605,8 @@
       ],
       [
         "来源说明.md",
-        6582,
-        "23178d6d693d588a30dca0820cba2472f7620b2f9e0b3064322727084838558a"
+        7250,
+        "26f8dca645a45d7f34482f605d69049a16073a320ab5347677dfd7dd42d626e0"
       ],
       [
         "现场任务与参考.csv",
@@ -587,8 +620,8 @@
       ],
       [
         "许可分区.json",
-        175265,
-        "326524498eacf2ac022998f2cd3758ecebe96e5107d1c2bf2831c8652d5b4163"
+        175775,
+        "1f7c7a8a65779cd4c59d81f0ce13e9c08f90d6bff03d59fd15f02cbb2897f307"
       ],
       [
         "课程页码索引.csv",

@@ -161,7 +161,7 @@ function keytap(e){if((e.key==='Enter'||e.key===' ')&&e.target===e.currentTarget
 function fit(input){input.style.height='auto';input.style.height=Math.min(innerHeight*.57,Math.max(100,input.scrollHeight+3))+'px'}
 function patch(a,b){
  // Rebuild stateful widgets atomically so event handlers never hold a detached input.
- if(a.id==='study74'||b.id==='study74'||a.id==='task73'||b.id==='task73'){a.replaceWith(b);return}
+ if(a.id==='delivery8'||b.id==='delivery8'||a.id==='study74'||b.id==='study74'||a.id==='task73'||b.id==='task73'){a.replaceWith(b);return}
  if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){a.replaceWith(b);return}
  if(a.nodeType===3){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;return}
  if(a.tagName==='IMG'){if(a.src!==b.src)a.replaceWith(b);return}
@@ -264,6 +264,16 @@ const {by:paths,G:units,N:items,root:firstPath}=library
 const start='/pages/desk/index'
 const safe=/^[A-Za-z0-9_.-]{1,130}$/
 const publicViews=['missions','audit','paths','search','docs','tools','history','settings','credits']
+function validSpot8(id,spot){
+ if(typeof spot!=='string')return false
+ const data=library.d.delivery8,l=data.lessons[id]
+ if(!l||!Array.isArray(l.gs))return false
+ if(spot==='p7-'+String(l.stage).padStart(2,'0'))return true
+ const reg=/^g([0-3][0-9])(?:-([a-z][0-9]{0,2}))?$/.exec(spot)
+ if(!reg||!l.gs.includes(+reg[1]))return false
+ const it=data.items[+reg[1]-1]
+ return !reg[2]||it.refs.includes(reg[2].toUpperCase())||it.cases.includes(spot.toUpperCase())
+}
 function uri(view){
  const {m,s,id,g}=view
  if(m==='map'&&view.flowURL!=null)return view.flowURL
@@ -275,6 +285,7 @@ function uri(view){
   if(s===firstPath&&!g&&mode==='path')return ''
   return '#'+mode+'/'+(s||firstPath)+(g?'/'+g:'')
  }
+ if(m==='reader'&&validSpot8(id,view.spot8))return '#learn/'+id+'/'+view.spot8
  if(m==='reader'&&view.spot74&&library.d.desk74[id])return '#learn/'+id+'/'+view.spot74
  if(m==='reader'||m==='calc'||m==='trial')return '#learn/'+id+(view.field73&&library.d.field73[id]?(view.pilot73&&library.d.pilot73[id]?'/pilot':'/task'):'')
  if(m==='license'&&safe.test(id))return '#license/'+id
@@ -302,6 +313,7 @@ function entry(){
   const id=items[raw]?raw:library.resolve(raw,true),item=items[id]
   if(item&&item.kind!=='route'){
    const key=['calc','trial'].includes(item.kind)?item.kind:'reader'
+   if(key==='reader'&&validSpot8(id,part))return start+'?m=reader&id='+encode(id)+'&spot8='+part
    const desk=library.d.desk74[id]
    if(desk&&['practice','references','reference2','watch'].includes(part)){
     const tab=part==='practice'&&!desk.q||part==='reference2'&&desk.r.length<2?'references':part
@@ -323,7 +335,7 @@ function permalink(p){
  const eng=!!p.data.eng
  const heading=Stream.track(p)||p.data.v?.title||''
  const name=eng?'FDE Learning Map':'FDE 学习地图'
- document.title=(heading&&heading!==name?heading+' · ':'')+name+' 7.4'
+ document.title=(heading&&heading!==name?heading+' · ':'')+name+' 8.0'
  const hash=uri(p.p)
  const needsHistory=p.historyPush||location.hash!==hash||history.state?.fde!==p.nav||history.state?.reader!==session7
  if(needsHistory&&!p.historyPaused){
@@ -347,6 +359,7 @@ window.addEventListener('popstate',e=>{
  if(closeDialog)closeDialog()
  document.getElementById('browse73')?.close()
  document.getElementById('shelf74')?.close()
+ document.getElementById('shelf8')?.close()
  FieldApp.dismiss()
  const i=e.state?.reader===session7?stack.findIndex(p=>p.nav===e.state.fde):-1
  if(i>=0&&uri(stack[i].p)===location.hash)popTo(i)
@@ -873,6 +886,7 @@ function expose73(p,manual){
  const node=$('task73')
  if(!node||!p||cur()!==p||node.dataset.key!==p.p.id)return
  p.jumped73=true
+ fold8(p)
  if(p.p.spot74){p.p.spot74='';if($('study74'))$('study74').open=false}
  p.p.field73=true
  node.open=true
@@ -997,6 +1011,7 @@ function render73(p,k){
  example.addEventListener('toggle',()=>{if(example.isConnected)state.reveal=example.open})
  node.addEventListener('toggle',()=>{
   if(cur()!==p||!node.isConnected||!!p.p.field73===node.open)return
+  if(node.open)fold8(p)
   if(node.open&&p.p.spot74){p.p.spot74='';if($('study74'))$('study74').open=false}
   p.p.field73=node.open;p.p.pilot73=!!(node.open&&node.querySelector('.pilot73[open]'));p.jumped73=true;permalink(p)
  })
@@ -1014,6 +1029,7 @@ let filter74={tab:'q',kind:'',q:''}
 const dual74=pair=>M.pair(pair).filter(Boolean).map((s,i)=>'<span'+(i?' lang="en"':'')+'>'+esc(s)+'</span>').join('')
 window.addEventListener('FDEreset71',()=>{drafts74.clear();filter74={tab:'q',kind:'',q:''};$('shelf74')?.close()})
 function mark74(p,spot){
+ if(spot)fold8(p)
  p.p.spot74=spot;p.jumped74=true
  if(spot){
   p.p.field73=false;p.p.pilot73=false
@@ -1188,6 +1204,564 @@ function find74(){
 }
 
 
+// Small, deterministic what-if exercises. They never execute the Python service from a page.
+function makeBench8(n){
+ const num=(label,val,min,max,step=1)=>({label:label.split('|'),val,min,max,step})
+ const bit=(label,val=1,opts='否|No|是|Yes')=>({label:label.split('|'),val,opts:opts.split('|')})
+ const quiz=(caption,inputs,calc)=>({caption:caption.split('|'),inputs,calc})
+ const r=(value,zh,en,flag=false)=>({value:String(value),note:[zh,en],flag})
+ const pc=(a,b)=>b?(a*100/b).toFixed(1)+'%':'—'
+ switch(n){
+ case 1:return quiz('短文件能通过吗|Can you accept this extract?',[
+   num('收到的行数|Rows delivered',10,2,12),num('其中重投的行数|Repeated deliveries',1,0,2)
+ ],(a,b)=>{
+   const unique=a-b,delta=unique-9
+   return r(unique+' / 9',delta?`去重后比清单${delta>0?'多':'少'} ${Math.abs(delta)} 条，先隔离。`:'条数相符。再逐一比对来源键，缺一条和多一条可能互相抵消。',delta?`${Math.abs(delta)} ${delta>0?'extra':'missing'} after deduplication. Quarantine first.`:'The count matches. Compare source keys next. A missing record and an extra one can cancel out.',!!delta)
+ })
+ case 2:return quiz('回执丢失后的账面净额|Net posting after a lost receipt',[
+   num('每次更正金额（分）|Credit amount in fen',5000,1000,9000,500),num('首次提交后的重试次数|Retries after commit',1,0,3),bit('重试沿用业务键并去重|Deduplicate by business key')
+ ],(a,b,c)=>{
+   const count=c?1:1+b
+   return r(`¥${((1-count)*a/100).toFixed(2)}`,`对端入账 ${count} 次，只撤回一次。${count===1?'核对正反两张凭证后再办结。':'多出的扣减须单独处理。'}`,`${count} credit(s), one reversal. ${count===1?'Verify both entries before closure.':'Investigate extra debits.'}`,count!==1)
+ })
+ case 3:return quiz('同名制度取哪份|Resolve a policy version',[
+   bit('生效日|As of',1,'6 月 30 日|30 Jun|7 月 1 日|1 Jul'),bit('能看深圳站文件|SZ access'),bit('撤回新版|V2 withdrawn',0)
+ ],(day,can,withdrawn)=>!can?r('DENY','先按站点过滤，不能用同名外站文件补齐。','Filter by site before retrieval. A different site cannot fill this gap.',true):
+   day&&withdrawn?r('HOLD','新版已撤回，旧版已过期。向制度负责人核实。','The new policy was withdrawn and the old one expired. Ask the owner.',true):
+   r(day?'v2 / SZ':'v1 / SZ','按生效区间选版，再回查第 2 页的例外条款。','Resolve by validity first. Verify the exception on page 2.'))
+ case 4:return quiz('切换评测集|Change the evaluation split',[
+   bit('题集|Split',1,'开发 · 52|Dev · 52|迁移 · 12|Transfer · 12'),bit('检索方法|Retrieval',2,'词项|Term|向量|Vector|混合|Hybrid')
+ ],(split,m)=>{
+   const correct=(split?[6,6,8]:[32,32,52])[m],total=split?12:52
+   return r(`${correct} / ${total} · ${pc(correct,total)}`,split?`迁移题仍有 ${total-correct} 道失败。分开核查候选未召回和回答未通过。`:'开发题用于调试。不能据此估计未见问题的通过率。',split?`${total-correct} transfer cases fail. Inspect retrieval and answer errors separately.`:'This split was used during development. It cannot estimate performance on unseen questions.',!!split)
+ })
+ case 5:return quiz('这份批准还有效吗|Is this approval still current?',[
+   num('获批版本|Approved revision',1,1,3),num('待执行版本|Current revision',2,1,3),bit('批准人仍有权限|Approver still authorized')
+ ],(a,b,ok)=>a===b&&ok?r('READY','批准版本与当前权限均匹配，下一步核对摘要和业务键。','The revision and grant match. Check the digest and business key next.'):r('WAIT',!ok?'重新指定有权批准的人。':'修改过内容，需要批准当前版本。',!ok?'Assign a currently authorized approver.':'Approve the current revision after changes.',true))
+ case 6:return quiz('退货单能切换吗|Gate a return',[
+   num('退货件数|Returned units',2,1,6),bit('每件 800 分的应付方向|Payable at 800 fen per unit',1,'冲减|Decrease|增加|Increase'),bit('业务复核完成|User sign-off',0)
+ ],(a,plus,ok)=>r((plus?'+':'−')+a*800+' fen',plus?'应冲减，实际却增加。阻止切换。':ok?'本例可以进入切换演练。正式批准另行记录。':'符号正确，仍待业务复核。',plus?'The sign is reversed. Hold cutover.':ok?'Ready for rehearsal only. Record actual approval separately.':'Sign correct. Wait for sign-off.',plus||!ok))
+ case 7:return quiz('接口恢复了，单据呢|API healthy, records stale?',[
+   num('读取侧版本|Read-side revision',6,4,7),num('另一条推理耗时（毫秒）|Other inference latency (ms)',800,100,2000,100)
+ ],(rev,lat)=>r('v'+rev+' / v7',rev<7?`读取侧落后 ${7-rev} 版。另一条请求的 ${lat} 毫秒不能解释缺失的更新。`:'版本已经追平，仍要核对两张单的字段。',rev<7?`Read side trails by ${7-rev}. A separate request of ${lat} ms does not explain missing updates.`:'Revisions match. Check the fields on both orders.',rev<7))
+ case 8:return quiz('节省的工时去了哪里|Where did the minutes go?',[
+   num('原负责人用时（分）|Owner before (min)',32,20,50),num('上线后本人用时（分）|Owner after (min)',27,15,50),num('同事协助（分）|Helper (min)',7,0,20)
+ ],(a,b,c)=>r((a-b-c>0?'+':'')+(a-b-c)+' min',`个人差额 ${a-b} 分钟，再扣协助 ${c} 分钟。本批办结数不同，不能直接换算成节约成本。`,`Owner delta ${a-b} minutes less ${c} helper minutes. Different completion counts prevent a savings claim.`,a-b-c<0))
+ case 9:return quiz('等待还是录入|Waiting or data entry?',[
+   num('全程（分钟）|Elapsed (min)',17,10,32),num('实际操作（分钟）|Active (min)',9,2,10),bit('班次有重叠|Shifts overlap',0)
+ ],(all,active,overlap)=>r((all-active)+' min',`等待占 ${pc(all-active,all)}。${overlap?'跟岗定位队列和转交点。':'先安排可追查的异步交接。'}`,`Waiting takes ${pc(all-active,all)}. ${overlap?'Observe the handoff queue.':'Plan a traceable asynchronous handoff.'}`))
+ case 10:return quiz('换环境再投递|Redeliver in a second environment',[
+   bit('目标站点|Destination',0,'深圳|SZ|上海|SH'),bit('绑定复核人|Reviewer bound'),bit('换新消息号|New envelope ID')
+ ],(site,bound,change)=>!bound?r('BIND_REVIEWER','审批人缺失，先补绑定，不能默认放行。','Missing reviewer. Fix the binding before proceeding.',true):
+   r((site?'SH':'SZ')+'/P7/01/1',site?'上海站有独立的复核记录，转交 yun。':change?'同一业务版本换了信封，复用深圳站原复核单。':'同一信封重放，仍由 mei 处理。',site?'Shanghai has a separate review assigned to yun.':change?'New envelope, same business version. Reuse the SZ review.':'Replayed envelope. The same review stays with mei.'))
+ case 11:return quiz('换岗后尝试访问|Test access after a transfer',[
+   bit('现任站点|Current site',1,'深圳|SZ|上海|SH'),bit('资源所在站点|Resource site',0,'深圳|SZ|上海|SH'),bit('权限版本已刷新|Fresh grant',0)
+ ],(site,scope,fresh)=>!fresh?r('REFRESH','旧缓存不能作为当前授权，重新读取权限。','A cached role is not a current grant. Refresh first.',true):site!==scope?r('DENY','当前站点不匹配。详情、工具和导出都应拦截。','Deny details, tools and exports outside the current site.',true):r('IN SCOPE','站点一致，继续核对操作类型与角色。','Site matches. Check the operation and role next.'))
+ case 12:return quiz('断点从哪里续跑|Resume a change stream',[
+   num('已落库位置|Committed position',4,2,6),num('收到的第一条序号|First incoming position',3,2,7)
+ ],(p,i)=>i>p+1?r('GAP '+(p+1),'出现空洞，先补齐缺口，游标保持不动。','Missing events. Repair the gap without advancing the cursor.',true):r('→ '+(p+1),`校验并跳过 ${p-i+1} 条已提交重放，再应用第 ${p+1} 条。`,`Verify and skip ${p-i+1} committed replay(s). Apply position ${p+1} next.`))
+ case 13:return quiz('连接放大了多少|Measure join fan-out',[
+   num('合计收货 90 件，分几次|Receipts totaling 90',2,1,5),num('合计开票 95 件，分几次|Invoices totaling 95',2,1,5)
+ ],(a,b)=>r((a*b)+' rows',`按订单行直接连接会算出收货 ${90*b}、开票 ${95*a}。先分别汇总，真实数量差为 5。`,`A raw join reports ${90*b} received and ${95*a} billed. Aggregate first. The true gap is 5.`,a*b>1))
+ case 14:return quiz('换错箱规有何影响|Which pack size applies?',[
+   num('五箱，历史每箱件数|Units per box for five boxes',12,8,14),num('散件|Loose units',30,0,40,5),num('开票件数|Billed units',95,80,115,5)
+ ],(a,b,c)=>r((c-a*5-b)+' ea',`净收 ${5*a+b} 件，开票减净收为 ${c-a*5-b}。取原收货日箱规后才有依据更正。`,`Received ${5*a+b}. Billed minus received is ${c-a*5-b}. Check the rate on the receipt date before any correction.`,c!==a*5+b))
+ case 15:return quiz('服务已启动，可以恢复吗|Service started. Recovered?',[
+   bit('适配器已带齐|Adapter present'),bit('备份可读|Backup readable'),bit('首单与回执相符|First order and receipt match',0)
+ ],(a,b,c)=>r(!a?'ADAPTER':!b?'RESTORE':!c?'RECONCILE':'REHEARSE',!a?'补齐离线依赖，再启动。':!b?'找回一份可读取的备份。':!c?'暂不切流，先对账。':'可以继续模拟切换，仍需业务授权。',!a?'Supply missing dependencies.':!b?'Find a readable backup.':!c?'Reconcile before routing traffic.':'Continue rehearsal, pending authorization.',!(a&&b&&c)))
+ }
+ return makeBenchTail8(n,num,bit,quiz,r,pc)
+}
+
+function makeBenchTail8(n,num,bit,quiz,r,pc){
+ switch(n){
+ case 16:return quiz('现场加需求要多少工时|Estimate the change request',[
+   num('适配器（小时）|Adapter (h)',8,2,16),num('字段映射（小时）|Mapping (h)',4,1,10),num('回归测试（小时）|Regression (h)',6,2,12)
+ ],(a,b,c)=>r((a+b+c)+' h','这是新增一站的工作量估计，不含基础设施、商务报价和审批等待。原只读约定仍有效。','Estimate for one more site. Infrastructure, price and approval wait are excluded. Keep the original read-only scope.'))
+ case 17:return quiz('两个客户如何排期|Fit two clients into a shift',[
+   num('当日工时|Available hours',8,6,10),num('事故占用|Incident hours',4,0,6),bit('有合格替班人|Qualified cover',0)
+ ],(hours,outage,cover)=>{
+   const h=hours-outage
+   return r(h+' h',h<4?'无法独立完成 A 的恢复和验单，立即升级。':h>=8?'先完成 A 的 2 + 2 小时，再做 B 的 3 + 1 小时。':cover?'自己保留 A 的四小时，将 B 整体交给有权限的同事。':'先做 A。请 B 确认新窗口，不能只承诺导入。',h<4?'Escalate. A recovery and verification do not fit.':h>=8?'Reserve 2 + 2 hours for A and then 3 + 1 for B.':cover?'Keep A and hand all of B to qualified cover.':'Protect A and renegotiate B as a whole.',h<4||h<8&&!cover)
+ })
+ case 18:return quiz('审查单号转换补丁|Inspect an ID conversion',[
+   bit('转换方式|Conversion',0,'转整数|Integer|保留字符串|Keep text'),bit('加入 0037 与 37|Add 0037 and 37')
+ ],(raw,extra)=>{
+   const sample=extra?['0012','12','0037','37']:['0012','12'],keys=[...new Set(sample.map(k=>raw?k:String(Number(k))))]
+   return r(keys.length+' / '+sample.length,`存入 ${keys.join('、')}。${raw?'原始标识均保留。':'不同单据合并，拒绝补丁。'}`,`Stored ${keys.join(', ')}. ${raw?'All keys survived.':'Distinct orders collapsed. Reject the patch.'}`,!raw)
+ })
+ case 19:return quiz('估算在途词元缓存|Estimate in-flight token cache',[
+   num('同时运行的请求|Active requests',4,1,8),num('每次输入词元|Input tokens per request',1024,128,4096,128),num('预留输出词元|Reserved output tokens',256,64,1024,64)
+ ],(a,b,c)=>r(((a*(b+c)*.25)/1024).toFixed(3)+' MiB','只按教学参数 0.25 KiB/词元估算，不含权重、碎片和运行时开销。真实容量仍需目标机压测。','Uses a teaching assumption of 0.25 KiB/token. Excludes weights, fragmentation and runtime overhead. Benchmark on the target.'))
+ case 20:return quiz('在合并日查归属|Resolve on the merger date',[
+   bit('对象|Entity',0,'供应商 VX|Vendor VX|客户 A-SZ|Account A-SZ'),bit('业务日期|Business date',0,'11 月 30 日|30 Nov|12 月 1 日|1 Dec')
+ ],(a,b)=>r(a?(b?'South':'North'):(b?'Vendor-AB':'Vendor-A'),`旧关系在 12 月 1 日零点失效。${a&&b?'新归属不自动授予操作权。':'保留当时依据，不改历史记录。'}`,`Old assignment ends at the start of Dec 1. ${a&&b?'New ownership does not grant execution rights.':'Preserve historical evidence.'}`))
+ case 21:return quiz('冻结批次解除后何时完工|Finish time after a hold',[
+   num('L8 最早放行时刻|L8 release hour',5,3,9),num('换线耗时（小时）|Setup hours',1,0,2),num('承诺时刻|Due hour',7,6,12)
+ ],(a,b,c)=>{
+   const end=Math.max(3,a)+b+4,d=Math.max(0,end-c)
+   return r('T + '+end+' h',`停机到第 3 小时，换线后加工 4 小时。P7-A 延误 ${d} 小时，需重查后续工单。`,`Downtime ends at hour 3. Processing takes 4 hours after setup. P7-A is ${d} h late. Recheck later jobs.`,d>0)
+ })
+ case 22:return quiz('读数 210 能直接用吗|Can the 210 reading be used?',[
+   num('数据年龄（毫秒）|Age (ms)',100,0,4000,100),bit('质量标志为 Good|Good status'),bit('设备与 MES 批次相符|Lot matches MES')
+ ],(age,quality,lot)=>r(!quality?'QUALITY':!lot?'LOT':age>1500?'STALE':'21 °C',!quality?'坏质量读数隔离。':!lot?'批次不一致，不能归到当前工单。':age>1500?'已超过 1,500 毫秒，只供追溯。':'按十分之一摄氏度换算。此例假定序号有效且未重投。',!quality?'Quarantine the bad reading.':!lot?'Do not attribute it to the active lot.':age>1500?'Older than 1,500 ms. Trace only.':'Scale by 0.1 °C. This assumes a fresh sequence number.',!quality||!lot||age>1500))
+ case 23:return quiz('配对成功就合格了吗|Is a match enough?',[
+   num('采集时间差（毫秒）|Capture skew (ms)',10,0,30),num('采集到到达（毫秒）|Arrival latency (ms)',120,60,180,5),num('到达到展示（毫秒）|Rendering (ms)',30,0,50,5)
+ ],(d,a,b)=>r((a+b)+' ms',d>10?'超过 10 毫秒配对容差，不计入合格帧。':a+b>145?'配对成功，但展示超过 145 毫秒。':'此帧配对与展示均达标。分母仍应包含缺帧。',d>10?'Skew exceeds 10 ms. Reject the pair.':a+b>145?'Matched, but display exceeded 145 ms.':'This frame meets both limits. Include lost frames in the denominator.',d>10||a+b>145))
+ case 24:return quiz('确认下一次客户会议|Confirm the next meeting',[
+   num('12 月 2 日北京时间|Beijing hour on 2 Dec',8,0,23),num('对方固定 UTC 偏移|Client UTC offset',-8,-12,14)
+ ],(h,zone)=>{
+   const when=new Date(Date.UTC(2026,11,2,h-8+zone)).toISOString()
+   const time=when.slice(0,10)+' '+when.slice(11,16),offset='UTC'+(zone>=0?'+':'−')+String(Math.abs(zone)).padStart(2,'0')+':00'
+   return r(time,`对方时区 ${offset}。可复述 “We will review the five-unit variance at ${time} (${offset}). Release is pending approval.”`,`We will review the five-unit variance at ${time} (${offset}). Release is pending approval.`)
+ })
+ case 25:return quiz('哪些方案满足预算|Which variants fit the budget?',[
+   num('十题至少有据几题|Required grounded hits out of 10',9,4,10),num('P95 上限（毫秒）|P95 limit (ms)',600,100,1500,50),num('成本上限（千分之一美元）|Cost limit (milli-USD)',12,0,45)
+ ],(a,b,c)=>{
+   const kept=[['rules',7,40,0],['expired',4,410,9],['template',4,410,9],['reindex',9,460,9],['bigger',9,1250,42],['rerank',8,580,10]].filter(([,m,t,p])=>m>=a&&t<=b&&p<=c)
+   const list=kept.map(t=>t[0]).join(', ')||'—'
+   return r(kept.length+' / 6',`满足这三项的样本为 ${list}。模拟数据只用来比较，过期制度须另行否决。`,`Matching fixtures: ${list}. Simulated only. Reject stale policy separately.`,!kept.length)
+ })
+ case 26:return quiz('缓存增长还是无限累积|Cache growth or accumulation?',[
+   num('每个线程访问的不同键|Distinct keys per worker',63,1,128),num('每个键重读几次|Rereads per key',4,0,10),num('工作线程|Workers',4,1,8)
+ ],(k,t,w)=>r(k*w+' keys',`独立缓存，共 ${k*(t+1)*w} 次查询。重复读取不增加键数。仅凭该计数无法判定进程泄漏。`,`Separate caches, ${k*(t+1)*w} queries. Repeats add no keys. Counts alone cannot diagnose a leak.`))
+ case 27:return quiz('退款后能关单吗|Can a refund close the case?',[
+   bit('用户已退款|Customer refunded'),bit('票权已撤销|Entitlement revoked'),bit('佣金已冲回|Commission reversed',0)
+ ],(refund,voided,reversed)=>r(refund&&voided&&reversed?'CLOSED':'HOLD',`支付未清 ${refund?0:120}，票权 ${voided?0:1} 张，渠道佣金 ${reversed?0:12}。不同单位不能相互抵销。`,`Payment open ${refund?0:120}, ${voided?0:1} entitlement, commission ${reversed?0:12}. Do not net different units.`,!(refund&&voided&&reversed)))
+ case 28:return quiz('撤销和成功交错|Cancellation meets a late result',[
+   bit('用户已请求撤销|Cancellation requested'),bit('收到服务端成功|Server confirms success'),bit('同事已经接手|Handed to a person',0)
+ ],(cancel,done,owner)=>done&&cancel?r('VERIFY','保留撤销意图和成功回执，人工核实后决定是否补偿。','Retain both cancellation and success. Reconcile before compensation.',true):done?r('APPLIED','按业务编号核对这次成功，不再重发。','Verify the successful operation by key. Do not retry.'):owner?r('HANDOFF','给接手人提供查询编号，不把转交计作办结。','Provide the lookup ID. Handoff is not resolution.'):r('PENDING','按原编号回查，保留待定状态。','Look up the original ID. Keep the result pending.',true))
+ case 29:return quiz('交接后能调用工具吗|Can this handoff call a tool?',[
+   bit('技能与执行器兼容|Compatible skill'),bit('凭证字段完整|Evidence complete'),bit('执行时仍有权限|Current grant',0)
+ ],(v,e,g)=>r(!v?'ROLLBACK':!e?'HANDOFF':!g?'DENY':'READ',!v?'回退到上一兼容版本。':!e?'退回补齐凭证，不猜测行号。':!g?'权限已变，本次禁止调用。':'只做获准的读取，第二角色复核另计。',!v?'Restore the compatible version.':!e?'Ask for evidence. Do not guess a line.':!g?'Access has changed. Deny the call.':'Use the permitted read only. Count a second review separately.',!(v&&e&&g)))
+ case 30:return quiz('第二个站点复算|Recompute for site B2',[
+   num('B2 每箱件数|B2 units per box',8,6,16),bit('站点负责人已批准|Local owner approved',0)
+ ],(factor,ok)=>{
+   const b=95-(5*factor+30)
+   return r('SZ +5  ·  B2 '+(b>0?'+':'')+b,`开票 95 件，收货五箱加 30 件。${ok?'假设其余两人已签，可以继续演练。':'两人签字仍不足，需站点负责人。'}`,`95 billed vs five boxes plus 30 units. ${ok?'Assuming two prior sign-offs, continue rehearsal.':'Two approvals still need a site owner.'}`,!ok)
+ })
+ default:throw Error('Unknown bench')
+ }
+}
+
+
+// P7 adds independent, linked layers to existing lessons. The original reader and its progress stay intact.
+const del8=A.d.delivery8,bins8={},storeKey8='FDE.P7.decisions8',testValues8=new Map()
+const cp8=n=>del8.stages[n-1],area8=n=>del8.items[n-1],slot8=st=>'p7-'+pad(st.n)
+const homeTag8=g=>g.tag.toLowerCase()
+const decode8=(raw={})=>{
+ const clean={}
+ for(const {n,choices} of del8.stages)if(Number.isInteger(raw[n])&&choices[raw[n]])clean[n]=raw[n]
+ return clean
+}
+let work8={},temp8=false
+try{work8=decode8(JSON.parse(localStorage.getItem(storeKey8)||'{}'))}catch(e){temp8=true}
+function save8(){
+ try{localStorage.setItem(storeKey8,JSON.stringify(work8));temp8=false}catch(e){temp8=true}
+}
+function isDone8(s){return work8[s.n]===s.key}
+const total8=()=>del8.stages.filter(isDone8).length
+const pick8=()=>del8.stages.find(s=>!isDone8(s))||cp8(12)
+window.addEventListener('FDEreset71',()=>{
+ work8={};testValues8.clear();$('shelf8')?.close()
+ try{localStorage.removeItem(storeKey8)}catch(e){}
+})
+function dest8(k,name,copy,c=''){
+ return `<a data-u="dest8" data-k="${esc(k+'|'+name)}" href="#learn/${esc(k)}/${esc(name)}" class="${c}">${copy}</a>`
+}
+const tag8=(g,k=g.id)=>dest8(k,homeTag8(g),`<i>${g.tag}</i>${val(g.t)}`,'tag8')
+const stageUrl8=(s,copy,c='')=>dest8(s.id,slot8(s),copy,c)
+function home8(){
+ const st=pick8(),count=total8()
+ return `<aside class="onpath8" data-home8>
+ ${stageUrl8(st,`<span class="brand8">P7</span><span class="rowtopic8"><small>${ta('企业交付实战','Enterprise delivery')} <i>·</i> ${pad(st.n)} / 12</small><strong>${val(st.title)}</strong></span>${icon('right',17)}`,'homego8')}
+ ${but('catalog8','stage',icon('list',16)+`<span>${ta('实战目录','Contents')}</span>`,'hometoc8')}
+ </aside>`
+}
+function unit8(id){
+ const s=del8.stages.find(t=>t.group===id)
+ return s?stageUrl8(s,`<span>P7 · ${pad(s.n)}</span><strong>${val(s.title)}</strong>${icon(isDone8(s)?'check':'right',16)}`,'unit8'):''
+}
+function badge8(id){
+ const info=del8.lessons[id]
+ if(!info||info.no)return ''
+ return `<small class="badge8"${label('可做交付实验','Delivery lab available')}>${info.gs.map(g=>area8(g).tag).join(' · ')}</small>`
+}
+function refresh8(){
+ const home=way.querySelector('[data-home8]')
+ if(home)home.outerHTML=home8()
+ for(const unit of way.querySelectorAll('.unit8')){
+  const st=del8.stages.find(x=>unit.dataset.k===x.id+'|'+slot8(x))
+  if(st)unit.outerHTML=unit8(st.group)
+ }
+}
+function fold8(p){
+ if(!p?.p.spot8)return
+ p.p.spot8=''
+ const node=$('delivery8')
+ if(node?.dataset.key===p.p.id)node.open=false
+}
+function visit8(k,spot){
+ if(!validSpot8(k,spot)||!D.learnable(k))return
+ const p=cur()
+ if(lessonLike(p)&&p.p.id===k)return expose8(p,spot,true)
+ lastAnchor=k
+ const trail=p.p.chain||[],chain=lessonLike(p)&&N[p.p.id].s!==N[k].s&&N[k].s!==root?[...trail,p.p.id].slice(-8):[]
+ goto({m:'reader',s:N[k].s,id:k,spot8:spot,q:chain.join(',')})
+}
+function spot8(p,spot){
+ p.p.spot8=spot;p.jumped8=true
+ if(spot){
+  p.p.field73=false;p.p.pilot73=false;p.p.spot74=''
+  for(const id of ['study74','task73']){const node=$(id);if(node?.open)node.open=false}
+ }
+ permalink(p)
+}
+function expose8(p,spot,manual){
+ const node=$('delivery8')
+ if(!node||cur()!==p||node.dataset.key!==p.p.id||!validSpot8(p.p.id,spot))return
+ spot8(p,spot)
+ node.open=true
+ if(node.dataset.shown!==spot)fill8(node,p,spot)
+ const target=node.querySelector('[data-highlight8]')||node.querySelector('summary')
+ requestAnimationFrame(()=>requestAnimationFrame(()=>{
+  if(!node.isConnected||!node.open||cur()!==p||p.p.spot8!==spot)return
+  target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:manual&&!reduce()?'smooth':'instant'})
+ }))
+}
+function panel8(p,k){
+ const info=del8.lessons[k],s=cp8(info.stage),g=area8(info.gs[0])
+ const node=element('details','delivery8')
+ node.id='delivery8';node.dataset.key=k
+ const direct=p.p.spot8&&validSpot8(k,p.p.spot8)?p.p.spot8:''
+ const primary=s.id===k
+ const first=primary?slot8(s):homeTag8(g)
+ node.innerHTML=`<summary><b class="brand8">${primary?'P7':g.tag}</b><span><small>${primary?ta('交付实战 · 第 '+s.n+' 站','Delivery · Step '+s.n):ta('本课实验','Lesson lab')}${info.gs.length>1?'　/　'+info.gs.length+ta(' 个方向',' labs'):''}</small><strong>${val(primary?s.title:info.cue[0][1])}</strong></span>${icon('chev',17)}</summary><div class="body8"></div>`
+ if(direct){node.open=true;fill8(node,p,direct)}
+ node.addEventListener('toggle',()=>{
+  if(!node.isConnected||cur()!==p)return
+  if(node.open&&!p.p.spot8){
+   const aim=node.dataset.shown||first
+   spot8(p,aim)
+   if(!node.dataset.shown)fill8(node,p,aim)
+  }else if(!node.open&&p.p.spot8)spot8(p,'')
+ })
+ node.addEventListener('click',async e=>{
+  const b=e.target.closest('[data-choice8],[data-code8],[data-log8],[data-reset8],[data-return8]')
+  if(!b)return
+  e.preventDefault();e.stopPropagation()
+  if(b.hasAttribute('data-choice8')){
+   const st=cp8(+b.dataset.step8)
+   work8[st.n]=+b.dataset.choice8;save8()
+   const area=b.closest('.choose8')
+   area.innerHTML=options8(st)
+   area.querySelector('[aria-pressed=true]')?.focus({preventScroll:true})
+   refresh8()
+   for(const entry of node.querySelectorAll('[data-dot8]')){
+    entry.classList.toggle('passed8',isDone8(cp8(+entry.dataset.dot8)))
+   }
+   for(const badge of node.querySelectorAll('[data-done8]'))badge.textContent=total8()+' / 12'
+  }else if(b.hasAttribute('data-code8'))await kit8(b)
+  else if(b.hasAttribute('data-log8'))log8(b)
+  else if(b.hasAttribute('data-reset8')){
+   const n=+b.dataset.reset8;testValues8.delete(n)
+   const area=b.closest('.what8')
+   area.innerHTML=bench8(n)
+   area.querySelector('[data-reset8]')?.focus({preventScroll:true})
+  }else if(b.hasAttribute('data-return8')){
+   node.open=false
+   node.querySelector('summary').focus({preventScroll:true});node.scrollIntoView({block:'start'})
+  }
+ })
+ node.addEventListener('change',e=>{if(e.target.matches('select[data-lab8]'))visit8(k,e.target.value)})
+ node.addEventListener('input',e=>{
+  const field=e.target.closest('input[data-input8]')
+  if(!field)return
+  const area=field.closest('.what8'),n=+area.dataset.n
+  const cfg=getBench8(n),values=values8(n)
+  values[+field.dataset.input8]=Number(field.value)
+  testValues8.set(n,values)
+  const unit=field.closest('label')?.querySelector('output')
+  if(unit)unit.textContent=field.value
+  area.querySelector('[data-result8]').innerHTML=calc8(cfg,values)
+ })
+ return node
+}
+function fill8(node,p,spot){
+ const k=node.dataset.key,info=del8.lessons[k],s=cp8(info.stage),stage=spot.startsWith('p7-'),a=stage?null:area8(+spot.slice(1,3))
+ const menu=`<nav class="mini8"${label('实验切换','Lab navigation')}>
+ ${dest8(k,slot8(s),'P7 · '+pad(s.n),'pill8'+cls('active8',stage))}
+ <label class="chooseLab8"><select aria-label="${ta('切换本课实验','Switch lesson lab')}" data-lab8>
+ ${stage?`<option disabled selected>${ta('本课实验','Lesson labs')} · ${info.gs.length}</option>`:''}
+ ${info.gs.map(n=>{const it=area8(n);return `<option value="${homeTag8(it)}"${it===a?' selected':''}>${it.tag} · ${val(it.t)}</option>`}).join('')}</select></label>
+ ${but('catalog8','stage',icon('list',14)+ta('目录','Index'),'index8')}</nav>`
+ const body=node.querySelector('.body8')
+ body.innerHTML=menu+(stage?step8(s,k):topic8(a,k,spot))+`<button type="button" data-return8 class="back8">${ta('收起，继续读本课','Collapse and keep reading')}${icon('chev',15)}</button>`
+ node.dataset.shown=spot
+}
+function step8(s,k){
+ return `<section class="step8">
+ <header><span>REQ-P7-01  /  SZ · P7 · 01</span><h2>${dual74(s.title)}</h2>
+ <div class="track8">${del8.stages.map(t=>`<a href="#learn/${esc(t.id)}/${slot8(t)}" data-u="dest8" data-k="${esc(t.id)}|${slot8(t)}" data-dot8="${t.n}" title="${val(t.title)}"${label(t.n+' '+t.title[0],t.n+' '+t.title[1])}${t===s?' aria-current="step"':''} class="${isDone8(t)?'passed8':''}">${pad(t.n)}</a>`).join('')}</div></header>
+ ${s.n===1?pairs(['同一笔采购，开票 95 件，净收 90 件。深圳站希望自动冲账。用 12 次交接查清差异、模拟更正，最后判断能否推广。','A site asks to post a correction automatically. Trace 95 units billed against 90 received through 12 handoffs, simulate a correction and decide whether to expand.'],'lede8'):''}
+ ${pairs(s.aim)}
+ <div class="choose8">${options8(s)}</div>
+ <h3>${ta('本阶段的实验','Labs in this step')}</h3>
+ <div class="sub8">${s.labs.map(n=>tag8(area8(n),k)).join('')}</div>
+ <div class="handoff8"><small>${ta('交给下一站','Handoff')}  /  ${esc(s.file)}</small>
+ ${pairs(s.handoff)}<code>${esc(s.fields)}</code></div>
+ ${code8(s)}
+ <div class="led8"><span>${ta('网页决策题答对','Web decisions correct')} <b data-done8>${total8()} / 12</b></span>
+ <button type="button" data-log8>${icon('save',15)}${ta('导出练习记录','Export decisions')}</button></div>
+ <div class="next8">${s.n>1?stageUrl8(cp8(s.n-1),icon('back',15)+ta('上一站','Back'),'prior8'):''}
+ ${s.n<12?stageUrl8(cp8(s.n+1),pad(s.n+1)+' · '+val(cp8(s.n+1).title)+icon('right',16),'next8link'):but('catalog8','stage',ta('回顾 12 站','Review all 12 steps'),'next8link')}</div>
+ </section>`
+}
+function options8(st){
+ const choose=work8[st.n],ok=isDone8(st)
+ return `<small>${ta('现场决策 · 网页练习','Decision · Browser exercise')}</small><h3>${dual74(st.ask)}</h3>
+ <div class="choices8">${st.choices.map((t,j)=>`<button type="button" data-step8="${st.n}" data-choice8="${j}" aria-pressed="${j===choose}" class="${j===choose?ok?'good8':'bad8':''}"><i>${'ABC'[j]}</i><span>${dual74(t)}</span></button>`).join('')}</div>
+ <div role="status" class="answer8">${choose!==undefined?`<strong>${ok?ta('判断成立','Supported'):ta('再检查约束','Review the constraints')}</strong>${pairs(st.why)}`:''}${temp8?`<small>${ta('只在此页面暂存。','Saved in this tab only.')}</small>`:''}</div>`
+}
+function code8(stage,g){
+ const cmd=g?'case '+g.n:'stage '+stage.n,desc=g?
+ ['这条命令在独立的临时目录中重放完整实验。网页试算只改变上方的小样本。','Run this command to replay the full case in a fresh temporary directory. The browser only changes the example above.']:
+ ['电脑端按顺序完成 12 站，会在本地写出逐站的交付文件。网页答题记录与 Python 实验相互独立。','Complete 12 steps on your computer to generate linked evidence. Browser answers and local Python work are independent.']
+ return `<section class="run8"><small>${ta('电脑实操 · Python 3.10+ 与 SQLite','Desktop lab · Python 3.10+ and SQLite')}</small>${pairs(desc)}
+ <p>${ta('解压后，Windows 双击 START-P7.cmd，或在目录运行','Extract the ZIP. On Windows open START-P7.cmd or run')}</p>
+ <code>python run.py serve --open</code>
+ <details><summary>${ta('命令行与文件','Terminal and files')}</summary>
+ <code>python run.py ${cmd}</code>
+ ${g?g.files.map(t=>`<code>${esc(t)}</code>`).join(''):`<code>python run.py stage ${stage.n} --answer ${'ABC'[stage.key]}</code><code>local-data/classroom/evidence/${esc(stage.file)}</code>`}
+ <small>${ta('使用合成数据。默认不访问外网。可选托管模型会产生网络请求和费用，详见 START-HERE.md。','Synthetic data. Offline by default. Optional hosted calls use the network and may incur fees. Read START-HERE.md.')}</small></details>
+ <button type="button" data-code8>${icon('code',16)}${ta('下载 P7 完整实训包','Download P7 lab')} · ZIP</button><small role="status"></small></section>`
+}
+function saveFile8(file,data){
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(data);link.download=file
+ document.body.append(link);link.click();link.remove()
+ setTimeout(()=>URL.revokeObjectURL(link.href),60000)
+}
+async function kit8(b){
+ const state=b.nextElementSibling
+ if(b.disabled)return
+ b.disabled=true
+ try{
+  const res=await FieldApp.file('practice/P7.zip'),body=new Uint8Array(await res.arrayBuffer())
+  if(!res.ok||body[0]!==80||body[1]!==75||body.byteLength<10000)throw Error('unavailable')
+  saveFile8('P7-8.0.zip',new Blob([body],{type:'application/zip'}))
+  state.textContent=L('已请求保存。请查看浏览器下载记录。','Check your browser downloads.')
+ }catch(err){state.textContent=L('请检查网络或离线资料是否完整。','Check the connection or offline copy.')}
+ finally{b.disabled=false}
+}
+function log8(b){
+ const text=del8.stages.map(st=>[pad(st.n)+' · '+T(st.title),T(st.ask),T(st.choices[work8[st.n]])||L('未作答','Open'),isDone8(st)?'OK':L('待复核','Review'),T(st.handoff),st.file].join('\n')).join('\n\n')
+ saveFile8('P7-notes.txt',new Blob(['\uFEFFP7 8.0 · '+L('网页决策题练习记录，不代表项目交付验收。','Web decisions only. Not production evidence.')+'\n\n'+text],{type:'text/plain;charset=utf-8'}))
+}
+
+function getBench8(n){return bins8[n]||(bins8[n]=makeBench8(n))}
+function values8(n){return testValues8.get(n)||getBench8(n).inputs.map(i=>i.val)}
+function calc8(cfg,values){
+ const out=cfg.calc(...values)
+ return `<div class="out8${cls('hold8',out.flag)}"><strong>${esc(out.value)}</strong>${pairs(out.note)}</div>`
+}
+function bench8(n){
+ const cfg=getBench8(n),values=values8(n)
+ return `<div class="benchhead8"><b>${val(cfg.caption)}</b>
+ <button type="button" data-reset8="${n}">${ta('还原','Reset')}</button></div>
+ ${cfg.inputs.map((f,i)=>{
+  const v=values[i],key='P7v'+n+'-'+i
+  return f.opts?`<fieldset><legend>${val(f.label)}</legend><div>${Array.from({length:f.opts.length/2},(_,j)=>`<label><input type="radio" name="${key}" value="${j}" data-input8="${i}"${v===j?' checked':''}><span>${ta(f.opts[2*j],f.opts[2*j+1])}</span></label>`).join('')}</div></fieldset>`:
+  `<label class="slider8"><span>${val(f.label)}</span><output for="${key}">${v}</output>
+   <input type="range" id="${key}" data-input8="${i}" min="${f.min}" max="${f.max}" step="${f.step}" value="${v}" aria-label="${val(f.label)}"></label>`
+ }).join('')}<div role="status" data-result8>${calc8(cfg,values)}</div>`
+}
+function group8(label,content,extra='',open=false){
+ return `<details class="group8"${open?' open':''}><summary><b>${label}</b><span>${extra}</span>${icon('chev',16)}</summary><div class="insert8">${content}</div></details>`
+}
+const spotmark8=chosen=>chosen?' data-highlight8 tabindex="-1"':''
+function cases8(g,k,part){
+ const out=g.cases.map(tag=>{
+  const v=del8.cases[tag],other=area8(v.also)
+  return `<section class="variant8"${spotmark8(tag===part)}><small>${tag} · ${ta('模拟情境','Scenario')}</small>
+  <h4>${dual74(v.scene)}</h4>
+  <details class="answerbox8"><summary>${ta('看复核要点','Review the response')}${icon('chev',14)}</summary>
+  ${pairs(v.answer)}
+  ${other&&other.n!==g.n?`<div class="also8">${ta('换个角度','Another angle')} ${tag8(other)}</div>`:''}</details></section>`
+ }).join('')
+ const extra=g.relatedCases.length?`<div class="cross8"><small>${ta('其他方向也用到本课方法','Also used in')}</small>
+ ${g.relatedCases.map(tag=>{const alt=area8(del8.cases[tag].n)
+ return dest8(alt.id,tag.toLowerCase(),esc(tag)+' · '+val(alt.t),'extra8')}).join('')}</div>`:''
+ return group8(ta('岗位变题','Role scenarios'),out+extra,g.cases.length,g.cases.includes(part))
+}
+const sourceKind8=g=>L(g,({'官方与标准':'Docs & standards','厂商社区':'Vendor community','B站':'Bilibili','稀土掘金':'Juejin','CSDN':'CSDN'})[g]||g)
+function sources8(g,part){
+ const html=g.refs.map(key=>{
+  const t=del8.refs[key],video=t.group==='B站'
+  return `<section class="source8"${spotmark8(key===part)}>
+  <small>${icon(video?'play':'doc',15)}${esc(sourceKind8(t.group))} · ${esc(t.by)}${t.date?' · '+esc(t.date):''}</small>
+  <a href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">${dual74(t.title)} ${icon('external',14)}</a>
+  ${pairs(t.guide)}</section>`
+ }).join('')
+ return group8(ta('带着问题读与看','Guided reading and video'),html+`<small>${ta('导读由本站编写。外部文章与视频需联网，视频按公开目录选取，播放及登录要求以原站为准。','Original study prompts. External links need a connection. Videos are selected from public listings. Availability and sign-in depend on the host.')}</small>`,g.refs.length,g.refs.includes(part))
+}
+function record8(g){
+ const info=g.measured
+ const output=info.fields.map(([key,v])=>`<div><dt>${esc(key)}</dt><dd>${esc(typeof v==='string'?v:JSON.stringify(v))}</dd></div>`).join('')
+ return group8(ta('核对实训包的输出','Inspect actual output'),`<div class="capture8">
+ <small>${ta('本版实训包 · 合成数据运行记录','This edition · synthetic run')}</small>
+ <code>python run.py case ${g.n}</code>
+ <dl>${output}</dl>
+ ${pairs(info.interpret)}
+ <small>${ta('取自本地程序输出。点号分隔字段，数组从 0 开始。这份记录独立于上面的网页试算。','Captured from the local program. Dots separate fields and list indices start at zero. The browser example uses separate inputs.')}</small>
+ </div>`,'G'+pad(g.n))
+}
+function compare8(){
+ const metric=(name,result)=>`<div><span>${ta(...name)}</span><b>${result}</b></div>`
+ const rows=[
+  ['P10','一号两值，能直接确认吗？','Can I confirm conflicting values under one ID?','候选只有数量差条款 QTY2。“一号两值”没有触发同号异值规则。将两版凭证并排核对，再用“同号异值”重问。','Only QTY2 is returned. An unfamiliar phrase hid the conflicting ID. Compare the two records and retry with explicit wording.'],
+  ['P12','折算参数不齐，能下结论吗？','Can we decide with incomplete conversion data?','HOLD1 已召回，最后却要求澄清。分别用“折算参数”和“箱与散件的折算参数”发问，定位识别单位的环节。','HOLD1 was retrieved but the system asked for clarification. Compare a generic conversion question with one naming cartons and single units.'],
+  ['P16','谁能在租赁合同上签字？','Who may sign a lease?','仅仅因为出现“合同”，就引用了采购价格条款 PRICE2。正确动作是拒答。比较租赁签字权和采购单价，检查领域边界。','The word “contract” triggered the PRICE2 purchasing rule. A lease should be out of scope. Contrast it with a purchase price question.']
+ ]
+ return group8(ta('修完四题，再换一批问法','Beyond the four known failures'),`
+ <section class="results8"><small>${ta('实训包实测 · 混合基线 → 候选规则','Workshop results · baseline → candidate')}</small>
+ ${metric(['开发题','Development'],'52/52 → 52/52')}
+ ${metric(['已诊断的迁移题','Diagnosed cases'],'8/12 → 12/12')}
+ ${metric(['追加复核题','New probes'],'14/24 → 21/24')}</section>
+ ${pairs(['前两组沿用原判分。第三组要求动作和引用同时正确。三组都是合成练习，不能代替独立验收。','The first two groups keep their original scoring. The third requires both action and citation. All are synthetic exercises. They do not establish rollout readiness.'])}
+ <div class="compare8"><code>python run.py compare --details</code></div>
+ ${rows.map(([id,q,en,answer,eng])=>`<details class="answerbox8"><summary>${id} · ${dual74([q,en])}${icon('chev',14)}</summary>${pairs([answer,eng])}</details>`).join('')}
+ ${pairs(['在工作台点“检索与问数 → 复测 88 道合成题”。展开失败题，点“带入这道题”，比较基线和候选规则实际取到的条款。','In Search & BI, run the 88-item comparison. Expand a miss and choose “Try this item” to compare the actual evidence.'])}`,'G04')
+}
+function topic8(g,k,spot){
+ const info=del8.lessons[k],s=cp8(g.stage),cue=info.cue.find(c=>c[0]===g.n)?.[1]
+ const tag=spot.toUpperCase(),part=tag.split('-')[1]||''
+ const links=ids=>ids.filter(id=>id!==k).map(id=>dest8(id,homeTag8(g),`<i>${del8.lessons[id].no?pad(del8.lessons[id].no):esc(pathsFor(by[N[id].s]))}</i><span>${val(N[id].t)}</span>${icon('right',13)}`,'jump8')).join('')
+ const nearby=links(g.side)+links(g.main)
+ return `<section class="topic8">
+ <header><small>${g.tag} · ${val(g.scope)}</small><h2>${dual74(g.t)}</h2></header>
+ ${cue?pairs(cue,'cue8'):''}${pairs(g.idea)}
+ <section class="what8" data-n="${g.n}">${bench8(g.n)}</section>
+ <div class="task8"><h3>${ta('在项目里复现','Reproduce in the project')}</h3>${pairs(g.task)}
+ <h4>${ta('操作','Procedure')}</h4>${pairs(g.how)}
+ <h4>${ta('预期结果','Expected result')}</h4>${pairs(g.expect)}
+ <div class="boundary8"><small>${ta('需要防住的错误','Failure to guard against')}</small>${pairs(g.guard)}</div></div>
+ <section class="quiz8"><small>${ta('当场复核','Check your reasoning')}</small><h4>${dual74(g.question)}</h4>
+ <details class="answerbox8"><summary>${ta('对照答案','Check answer')}${icon('chev',14)}</summary>${pairs(g.answer)}</details></section>
+ ${record8(g)}
+ ${g.n===4?compare8():''}
+ ${cases8(g,k,tag)}
+ ${sources8(g,part)}
+ ${nearby?group8(ta('回到相关主课与子知识点','Connected lessons'),nearby,g.main.length+g.side.length-1):''}
+ ${code8(s,g)}
+ <div class="next8">${stageUrl8(s,'P7 · '+pad(s.n)+'　'+val(s.title)+icon('right',16),'next8link')}</div>
+ </section>`
+}
+
+
+// These results route back to an existing lesson. Searches never enter a URL.
+const cacheRows8=new Map()
+const norm8=v=>String(v??'').normalize('NFKC').toLowerCase().replace(/[\s_·—/]+/g,'')
+function makeRows8(){
+ const key=S.curr().lang
+ if(cacheRows8.has(key))return cacheRows8.get(key)
+ const result=[]
+ function push(tab,id,part,mark,t,sub,fields,n,group=''){
+  const direct=norm8([mark,t])
+  result.push({tab,id,part,mark,t,sub,step:n,group,direct,words:norm8([mark,t,sub,...fields].flat(6).join(' '))})
+ }
+ del8.stages.forEach(st=>{
+  push('stage',st.id,slot8(st),pad(st.n),T(st.title),T(st.aim),['P7',slot8(st),st.unit,st.title,st.aim,st.ask,st.choices,st.why,st.fields,st.handoff,st.file],st.n)
+  st.labs.forEach(n=>{
+   const g=area8(n),main=g.id,a=getBench8(n)
+   push('lab',main,homeTag8(g),g.tag,T(g.t),T(g.scope),[g.keys,g.scope,g.t,g.idea,g.task,g.how,g.expect,g.guard,g.question,g.answer,g.measured.interpret,g.measured.fields,g.files,a.caption,a.inputs.map(i=>i.label),[...g.main,...g.side].map(id=>[N[id]?.t,...del8.lessons[id].cue.filter(c=>c[0]===n).map(c=>c[1])])],st.n)
+   g.cases.forEach(tag=>{
+    const v=del8.cases[tag]
+    push('case',main,tag.toLowerCase(),tag,T(v.scene),T(g.t),[v.scene,v.answer,g.t,g.keys,area8(v.also)?.t],st.n)
+   })
+  })
+ })
+ for(const r of Object.values(del8.refs)){
+  const g=area8(r.gap[0])
+  push('ref',g.id,homeTag8(g)+'-'+r.id.toLowerCase(),g.tag,T(r.title),sourceKind8(r.group)+' · '+r.by+' · '+T(r.guide),[r.title,r.by,r.url,r.guide,sourceKind8(r.group),r.group,r.gap.map(n=>[area8(n).tag,area8(n).t])],g.stage,r.group)
+ }
+ result.sort((a,b)=>a.step-b.step)
+ cacheRows8.set(key,result)
+ return result
+}
+function matching8(q,tab='',group=''){
+ const pieces=q.trim().split(/\s+/).map(norm8).filter(Boolean)
+ const matches=makeRows8().filter(r=>(!tab||tab===r.tab)&&(!group||group===r.group)&&pieces.every(t=>r.words.includes(t)))
+ if(!tab&&pieces.length)matches.sort((a,b)=>{
+  const val=r=>r.mark.toLowerCase()===pieces.join('')?5:pieces.every(t=>r.direct.includes(t))?4:r.tab==='lab'?3:r.tab==='stage'?2:1
+  return val(b)-val(a)
+ })
+ return matches
+}
+function hit8(r){
+ return dest8(r.id,r.part,`<i>${esc(r.mark)}</i><div><b>${esc(r.t)}</b><small>${esc(r.sub)}</small></div>${r.tab==='stage'&&isDone8(cp8(r.step))?icon('check',16):icon('right',14)}`,'row73 row8')
+}
+function suggest8(p,node){
+ const input=node.querySelector('input')
+ const anchor=input?.closest('.query')||input?.parentElement?.parentElement
+ if(!anchor)return
+ const q=(p.p.q||'').trim(),out=element('section','suggest8')
+ const list=q?matching8(q):[]
+ if(q&&!list.length)return
+ out.innerHTML=`<div class="suggestHead8"><b>${ta('P7 交付实战','P7 workshop')}</b>
+ ${but('catalog8',list[0]?.tab||'stage',ta('实战目录','Lab index')+icon('right',14),'with-query8')}</div>`+(q?list.slice(0,3).map(hit8).join(''):'')
+ anchor.after(out)
+}
+function catalog8(first='stage',prefill=''){
+ if($('shelf8')?.open)return
+ const modal=element('dialog','browse73 shelf8')
+ modal.id='shelf8';modal.setAttribute('aria-labelledby','tocs8')
+ const tabs=[['stage','阶段','Steps'],['lab','实验','Labs'],['case','变题','Cases'],['ref','资料','Sources']]
+ const groups=['官方与标准','厂商社区','CSDN','稀土掘金','B站']
+ let tab=first
+ modal.innerHTML=`<div class="top73"><div><small>FDE　/　P7</small><h2 id="tocs8">${ta('企业交付实战','Delivery lab')}</h2></div>
+ <button type="button" data-close8${label('关闭','Close')}>${icon('x',20)}</button></div>
+ <div class="tabs8">${tabs.map(([id,z,e])=>`<button type="button" data-tab8="${id}">${ta(z,e)} <b>${matching8('',id).length}</b></button>`).join('')}</div>
+ <div class="filter73"><label>${icon('search',16)}<input type="search" maxlength="100" autocomplete="off" placeholder="${ta('题目、技术、发布者','Term, topic, publisher')}"${label('查找实战内容','Filter labs')}></label>
+ <select${label('资料类型','Source type')}><option value="">${ta('全部来源','All sources')}</option>${groups.map(g=>`<option value="${g}">${esc(sourceKind8(g))}</option>`).join('')}</select></div>
+ <div class="status8"><small role="status"></small><button data-resetfilter8 type="button">${ta('清空筛选','Clear filters')}</button></div>
+ <div class="rows73"></div>`
+ document.body.append(modal)
+ const q=modal.querySelector('input'),select=modal.querySelector('select'),body=modal.querySelector('.rows73'),n=modal.querySelector('[role=status]')
+ q.value=prefill
+ function draw(){
+  select.hidden=tab!=='ref'
+  const list=matching8(q.value,tab,select.hidden?'':select.value)
+  for(const b of modal.querySelectorAll('[data-tab8]'))b.setAttribute('aria-pressed',String(b.dataset.tab8===tab))
+  n.textContent=list.length+L(' 项',' results')+' · '+L('位于主线原课内','Open in the course')
+  let stage=0
+  body.innerHTML=list.map(r=>{
+   const head=tab!=='stage'&&stage!==r.step?`<h3>${pad(r.step)}　${val(cp8(r.step).title)}</h3>`:''
+   stage=r.step
+   return head+hit8(r)
+  }).join('')||`<div class="none73">${ta('没有匹配项，试试换个分类。','No hits. Try a different tab.')}</div>`
+  body.scrollTop=0
+ }
+ q.oninput=draw;select.onchange=draw
+ modal.addEventListener('click',e=>{
+  const t=e.target.closest('[data-tab8]'),row=e.target.closest('[data-u=dest8]')
+  if(t){tab=t.dataset.tab8;draw()}
+  if(e.target.closest('[data-resetfilter8]')){q.value='';select.value='';draw();q.focus()}
+  if(e.target.closest('[data-close8]'))modal.close()
+  if(row&&!(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey||e.button!==0)){
+   e.preventDefault();modal.close();visit8(...row.dataset.k.split('|'))
+  }
+  if(e.target===modal){
+   const box=modal.getBoundingClientRect()
+   if(e.clientX<box.left||e.clientY<box.top||e.clientX>box.right||e.clientY>box.bottom)modal.close()
+  }
+ })
+ modal.addEventListener('keydown',e=>e.stopPropagation())
+ modal.addEventListener('close',()=>modal.remove(),{once:true})
+ draw();modal.showModal()
+}
+
+
 // This view groups existing identities. No lesson is duplicated or renumbered.
 const cues={"a084ac065374":["输入规模与工作量","Work independent of input size"],"ac7f44c8756f":["按比例缩小范围","Discard a fixed fraction"],"a69dd9be23eb":["逐条校验","Validate each record"],"a686fe0507bc":["嵌套循环的预算","Cost of nested loops"],"a73b8e74d5ad":["开关组合","Switch combinations"],"a484de28c47a":["任务全排列","Task permutations"],"acff262cc71e":["按下标取值","Direct indexing"],"aa075f882055":["候选数减半","Halving candidates"],"ad3108ef752b":["扫描与字符数","Rows versus characters"],"a09393164250":["两两比较","Pairwise comparisons"],"aac8c553200c":["子集枚举","Enumerate subsets"],"a7c63c1841cb":["新增一项的代价","Cost of one more task"],"ad6ce25a844a":["地址计算与扩容","Addressing and growth"],"a68dee5dc0c3":["头部插入","Insert at the front"],"a448b24e1184":["已知前驱时修改","Update with a predecessor"],"a991cb33a9d5":["按序号查找","Find a position"],"a2bd3fa1f003":["撤销顺序","Undo order"],"a416ebee6b02":["逐步出栈","Trace successive pops"],"abc2a841411c":["服务顺序","Service order"],"a4b4280c2157":["环形数组的首尾","Wraparound and capacity"],"ade9f4415131":["冲突与退化","Collisions and degradation"],"a04e2b847e1e":["键比较与负载","Key comparison and load"],"aa8b90b27432":["左右子树的位置","Left and right subtrees"],"a4369942244e":["序列化空位","Serialize empty slots"],"a0d33538f0c7":["递归深度","Recursion depth"],"aa3c6f7401a1":["还原单侧分支","Reconstruct one-sided trees"],"a42de71a7297":["验证有序性","Validate ordering"],"a0181d53985f":["目录大小","Directory sizes"],"ab6c294ffe4b":["传递路径前缀","Pass down path prefixes"],"a2044d2c1170":["依序输出键","Emit keys in order"],"a88a1636da03":["汇总子树开销","Aggregate subtree costs"],"aa671be49439":["显式栈回溯","Backtrack with a stack"],"a4437643e7e7":["排除子树","Eliminate a subtree"],"a7d671c3dea8":["重复键的规则","Duplicate-key policy"],"a6356a6ac2c2":["高度差与旋转","Height and rotations"],"a12c65338ce7":["右旋示例","Right rotation"],"a1f0ea670f4d":["共享前缀","Share prefixes"],"a952a91d9a37":["单词结束标记","Mark word endings"],"a544cd7e2903":["任务依赖","Task dependencies"],"aaa8e6bc04b3":["反向关系","Reverse edges"],"afdde6be335a":["邻接表表示","Adjacency lists"],"a18971de126f":["顶点的度数","Vertex degree"],"ac8f93379944":["逆序输入","Reverse-sorted input"],"a3bc7ab16dda":["每轮交换上限","Swaps per pass"],"a5dd0062874e":["稳定性","Stability"],"aa28d6953138":["枢轴选择","Pivot choice"],"ad709a8da024":["最坏时间界","Worst-case bound"],"aa4cd0fdb704":["小批增量","Small incremental batches"],"a34d049bb8de":["写入成本","Write cost"],"afc1ed7d6dd0":["辅助空间","Auxiliary space"],"a998cd9f22a2":["三路划分","Three-way partitioning"],"a9a23b6b5dd9":["反复取堆顶","Repeated extraction"],"a0fb3f3759c9":["所有匹配位置","Find all matches"],"a0c93c8ce62c":["查找失败","Missing values"],"a8024aaeec72":["单调条件","Monotone predicates"],"ab16b5e69bb1":["左边界","Left boundary"],"ad1a67409be0":["Python 订单号","Order numbers in Python"],"a8d4c9ceab49":["Python 计数","Counting in Python"],"a802a8320f00":["Python 小数精度","Decimal precision in Python"],"a2d93e9568a7":["Python 与缺失值","Missing values in Python"],"a89248c4e427":["Ruby 的 Integer","Ruby Integer"],"a6e4f131dab1":["Ruby 的 Float","Ruby Float"],"a7153173faff":["Ruby 的真假判断","Truth in Ruby"],"ab22004f9561":["Ruby 的 String","Ruby String"],"a72818be2a82":["Python 排序接口","Python sorting APIs"],"ad3e3f091d94":["比较与移动次数","Comparisons and moves"],"a67aabd8d04f":["属性是否存在","Property presence"],"ae2f67e21dc6":["JavaScript 码元","JavaScript code units"],"a0cc3262847a":["TypeScript 类型","TypeScript types"],"ab80bef3e360":["可选参数","Optional arguments"],"ab48e6ba492c":["兼容头文件","Compatible headers"],"a55c766b3d99":["布局与调用约定","Layout and calling convention"],"a790c3c2b979":["平台取值范围","Platform limits"],"a2046f737a62":["为缺失值选类型","Model missing readings"],"a60fc464a1a7":["返回值与输出存储","Return values and output storage"],"a01366669dc0":["避免悬空引用","Dangling references"],"a0555d0dc92f":["初始化中途失败","Partial initialization"],"ae15e3660038":["循环引用","Reference cycles"],"aa31b8e2313c":["访问所需的条件","Access conditions"],"afb39bd9de16":["属主与权限位","Owner and mode bits"],"aa7f6e479d6f":["查看进程状态","Inspect process state"],"abfec1957021":["Shell 作业","Shell jobs"],"a376cf6a3894":["命令退出状态","Command exit status"],"a6809f0de838":["文件检查条件","File tests"],"aad879b73271":["停止条件","Termination criteria"],"a9964838642d":["逐个处理参数","Iterate over arguments"],"a96d4976cff6":["字符映射的边界","Limits of translation"],"a92640d9cae7":["替换与删除","Replace or delete"],"a8ab8d4d6a5a":["区域设置","Locale rules"],"a22e2d8e5905":["排序键的范围","Key field boundaries"],"a28ac263922a":["最小输入","Minimal input"],"a816b9365032":["Bash 语法检查","Bash syntax check"],"a50f702001ea":["架构与脚本","Architecture and scripts"],"a4705c7e684e":["组织一次提交","Scope a commit"],"a56074844e1b":["追溯行为变化","Trace behavior changes"],"af3ba18fc986":["核对工作区差异","Inspect local changes"],"a5d39cbb78cf":["示例与测试","Examples and tests"],"ad0e385a8428":["保留失败证据","Reproduction evidence"],"a5c8fcfe9769":["用程序验收","Run the result"],"a6d23aa0849c":["核对分支","Check the active branch"],"a37291bcceae":["在项目间切换","Switch projects"],"a319625ce31e":["Codex 命令帮助","Codex help"],"aea8afd5506e":["Codex 命令行","Codex CLI"],"afbf95679c4c":["Codex 版本管理","Codex versions"],"ada27e153bd8":["Codex 会话","Codex session"],"ac046f84c01c":["Grok 命令帮助","Grok help"],"a6031eca8bb6":["Grok 版本管理","Grok versions"],"a75bf44569d3":["Grok 命令行","Grok CLI"],"a052b7123611":["Grok 会话","Grok session"],"a88887f30fa3":["只读任务","Read-only tasks"],"a816ec2981a3":["核对运行边界","Verify environment limits"],"a1ba9160fa28":["保留关键细节","Retain critical details"],"ae8ce99e21de":["交接记录","Handover notes"],"a49a8bec7621":["拆分问题","Separate questions"],"aef1f457df0c":["比较两种方案","Compare alternatives"],"ab15f18bb98f":["启动时选型","Select at launch"],"ab545c28115f":["区分实验轮次","Separate runs"],"abeb1be43781":["复现配置","Repeat a configuration"],"abfde48cbcbf":["固定约束做比较","Compare under fixed constraints"],"abcba92706a3":["分支与目录","Branches and directories"],"a5b65ab69e4a":["共享的外部资源","Shared external resources"],"a5de11db6a04":["交付物与证据","Deliverables and evidence"],"a82daf35b29d":["集成复验","Integrated verification"],"a514e36ce328":["只读审查","Read-only review"],"a34f824aa4be":["发布权限","Release permissions"],"a7c6ba50d5af":["结果的形状","Shape of results"],"a1e1221f6eac":["EXISTS 查存在性","Existence with EXISTS"],"aa34cf1a2279":["命名与物化","Naming and materialization"],"a172f287cfdf":["核对执行计划","Inspect the query plan"],"a124a56ef1f5":["按性质设计失败测试","Test each guarantee"],"ae4846229454":["库存扣减示例","Stock deduction"],"a2eb8dd7718e":["可见性与隔离","Visibility and isolation"],"ad2654b1cd87":["写入与可见时间","Write and visibility times"],"a6fabf658532":["商品名称建模","Model product names"],"a2fedd128245":["中英混排分词","Mixed-language analysis"],"a6a9fd405620":["全文与精确匹配","Text versus exact matching"],"a7848990ecd9":["召回与排序","Recall and ranking"],"aaab0be63f1b":["复用绘图逻辑","Reuse plotting logic"],"a33388478367":["画布与坐标轴","Figure and axes"],"a81a78b7461c":["避免重复汇总","Avoid double aggregation"],"ae9cae59ac54":["估计方法","Estimator choice"],"a7becb60a8cd":["门店对比","Compare stores"],"a5df9bcdb956":["数值与颜色","Color encoding"],"afb331331042":["保留关联条件","Retain join keys"],"a90ca36e39b0":["分组与总体占比","Groups and overall shares"],"a8e64c041461":["汇总与工时估算","Estimate workload"],"a5e96b349456":["平均等待时间","Mean waiting time"],"a78df8350bb9":["排序后取中间值","The middle observation"],"addda441e935":["并列众数","Tied modes"],"adefc034c690":["按问题选择指标","Choose a measure"],"ae9485a8d983":["各店样本量与权重","Weight by store volume"],"adeeaaefa79f":["偶数个观测","Even sample sizes"],"a840e8235050":["按频数找众数","Count occurrences"],"a3f6f901d7dd":["差异的度量","Measure variation"],"afcbfc34d6fa":["最大值与最小值","Maximum and minimum"],"a13fde2a308c":["样本方差估计","Estimate sample variance"],"a9811732c973":["长尾与方向","Tail direction"],"a8d26b4d5588":["高阶矩","Higher moments"],"a707cf92bbf7":["高峰和异常值","Peaks and outliers"],"a512a116e35d":["同均值的门店","Stores with equal means"],"aae99ca4de2a":["样本极值","Sample extremes"],"ae6333cfb380":["插值规则","Interpolation rules"],"a32ab87668f5":["偏差的平方","Squared deviations"],"aa8d39d96f67":["分布不对称性","Asymmetry"],"a6cf1b71d61c":["峰度与超额峰度","Excess kurtosis"],"ad9e2ff3220b":["正确理解 p 值","Interpret a p-value"],"a54754883e57":["多重检验","Multiple testing"],"a095f1ef6e3e":["效应与不确定性","Effect and uncertainty"],"a05555946ddd":["分组差异","Between-group differences"],"a26ef6f48724":["非线性关系","Nonlinear patterns"],"a7dec1104d70":["按群组查误差","Check group errors"],"a0b5ea24fc63":["残差和周期","Residual patterns"],"af7308f8e615":["任务与数据区间","Tasks and data intervals"],"a38c14fc1197":["失败重跑","Retry failed runs"],"a19b839aa43c":["Vue 的响应式数据","Reactive data in Vue"],"adbec72a951c":["加载与空状态","Loading versus empty"],"ac89c8365aeb":["响应式行为","Reactive behavior"],"abd51a58ad50":["复用元素行为","Reuse element behavior"],"a276efd5e06f":["设备借用记录","Equipment loans"],"ab18b20240f8":["belongs_to 关联","belongs_to association"],"a63ebba1db50":["分开创建与使用","Construction and use"],"ac86536ccd05":["构造器注入","Constructor injection"],"ac5041ba408c":["输入和新值","Inputs and new values"],"a2acbe94a799":["库存判定","Stock decisions"],"a2d9d530388e":["模式分类","Pattern families"],"a75e6b3cb503":["接口与策略替换","Interfaces and strategies"],"a867d2cdab72":["可以读到旧数据吗","Tolerating stale reads"],"abf8508ea191":["哪些操作可以等待","Operations that can wait"],"af0de83ae709":["扣减与浏览","Debits versus browsing"],"af0be35e050a":["生成客户端与验证兼容","Generated clients"],"af0dbbaa66dd":["并发条件更新","Conditional updates"],"aa19a2e246f0":["查询成本","Bound query cost"],"a103ac9c0443":["无状态请求","Stateless requests"],"aa51a10b518e":["批量加载","Batch field resolution"],"ad25b8ab3d06":["消息演进","Message evolution"],"aca14a3db34e":["未命中代价","Miss cost"],"a6334a5a59d1":["集中失效","Simultaneous expiration"],"ac08121c61fd":["重连后重建订阅","Restore subscriptions"],"afc17e61bda4":["限量与重连","Limits and reconnection"],"aa1d31ce5148":["重复触发","Duplicate triggers"],"a13c46e0d543":["跨实例协调","Coordinate instances"],"aeb7c53c4f43":["标签和召回率","Labels and recall"],"a46ffd339e49":["用历史结果训练","Train on past outcomes"],"ad90ad97624b":["寻找分布结构","Find hidden structure"],"ab2b283c3879":["消费行为聚类","Cluster behavior"],"a0d6fcd8c71f":["奖励信号","Reward signals"],"aad02712397b":["延迟反馈","Delayed feedback"],"a00d29a3fcf2":["文本的计算表示","Represent text"],"ae040ffca6c7":["定义任务输出","Define the output"],"a21a1d6bb31c":["候选服务的数据范围","Provider data handling"],"ae09b55a501d":["回退路径与费用","Fallbacks and cost"],"a6422b57086f":["解释与因果","Explanation and causation"],"a1d74f3a585a":["改变输入再观察","Vary one input"],"a0eff2a16bcf":["优先保留的证据","Prioritize evidence"],"a5a72ca4c3e7":["为输出预留空间","Reserve output space"],"a35b61c40a43":["权重与训练信息","Weights and training details"],"a6ead69b4ce9":["部署环境","Deployment environment"],"ab9d3ccd9c17":["规则的执行边界","Enforce constraints"],"ab675048e3f5":["稳定职责与业务变量","Stable roles and variable rules"],"a94045639fdc":["可用的资料范围","Permitted references"],"acb8191a3241":["数据字典与工单","Data dictionary and tickets"],"a4c3cea3e758":["映射不同内容","Represent different inputs"],"a56d26a63c25":["近义表达","Paraphrases"],"ac12f6b6097d":["精确条件匹配","Exact filters"],"a47a020bb615":["相近型号的反例","Similar models as negatives"],"a87feb264a6c":["用工单检索","Retrieve by ticket details"],"ab46fbff573c":["依据条款作答","Cite relevant clauses"],"ae1ded07c167":["比较协作成本","Coordination costs"],"a826966d5464":["处理结论冲突","Resolve conflicting results"],"a3b4877fce08":["建议与写回","Advice versus file changes"],"ab8e7b204723":["工单状态","Ticket state"],"a3a0ce685492":["评审范围","Scope of review"],"ae1c9d663b62":["流程间的状态","State across runs"],"a2e77961adfc":["识别调用错误","Detect call errors"],"ad8a02dc49c0":["校验业务请求","Validate business requests"],"abb4a805b6a7":["资源访问边界","Access to resources"],"a267d8dba4c1":["接入前核对边界","Review service boundaries"],"a0032bd4c420":["库存服务","Inventory service"],"a90f7a572fe8":["用户意图与同意","Intent and consent"],"aedb797474dd":["区分错误来源","Protocol and service errors"],"a1b0c5569445":["对象级授权","Per-object authorization"],"a10440459e14":["能力与实际权限","Capabilities and permissions"],"a90f3578f606":["区分同名工具","Distinguish tool names"],"a2d484af6cf5":["隔离的界面","Isolated interface"],"aa617b2a44a4":["只读查询","Read-only lookup"],"a38df485eb1b":["按编号查手册","Manual lookup by ID"],"afa78a3601ae":["时间线展示","Timeline display"],"a2422fedd8e9":["决定与未决事项","Decisions and open items"],"ad615a445e34":["前缀与费用","Prefixes and cost"],"a28826c330f0":["否定与时效","Negation and validity"],"a6b44fc638db":["命中与答案质量","Hits and answer quality"],"a0a0ae3f02f7":["用户与租户","Users and tenants"],"a36c2c2032d8":["增加干扰材料","Add distractors"],"a74630a2ef4c":["对比精简后的输入","Compare a shorter input"],"a8903677577f":["索引与缓存","Index and cache"],"a4adf9e68edc":["广播域","Broadcast domains"],"af4273f61f7c":["共享信道","Shared channels"],"a0a05d2caaa6":["本地服务","Local services"],"a4f002a4ea7c":["排队延迟","Queueing delay"],"adcff4c3259e":["分层职责","Layer responsibilities"],"a4a06c6836fd":["业务确认","Application acknowledgement"],"a376e69c7f84":["连接的标识","Connection identity"],"a6af8ab0f6a0":["消息边界","Message boundaries"],"a72452910985":["地址规划","Address planning"],"aeb6f03dfec4":["可用接口数","Usable addresses"],"acb6709bf569":["前缀与地址总量","Prefix and block size"],"a72af37eb3ff":["多网络接口","Multiple interfaces"],"a94e99fbeee1":["等分示例","Equal-size blocks"],"abfe3d9cbd65":["预留与重叠","Reservations and overlap"],"a87ec8ee9b61":["IPv4 与 IPv6","IPv4 and IPv6"],"ac7286321a18":["网关地址","Gateway address"],"a5e16ef45d84":["租约与续期","Leases and renewal"],"a3b9b5bedf06":["重连后的会话","Session after reconnecting"],"a864953905b5":["配置生效时间","Configuration changes"],"a18991919040":["解析来源","Resolver identity"],"ac3637dd7c5a":["地址族的区别","Address families"],"aca570058ee6":["环境与读距","Read distance"],"a3eb68fc355a":["交互确认","User confirmation"],"a1be77b48989":["AWS 规则模型","AWS rule model"],"a75b1c935b16":["有状态的允许规则","Stateful allow rules"],"affcce0e21b5":["往返时间的含义","Meaning of round trips"],"a418198d5fe9":["连接与活动用户","Connections versus active users"],"aea569b53ab8":["应答与丢失","Replies and loss"],"a190ba61a81c":["实验结果的边界","Limits of lab results"],"af9f41acfb9a":["接口与应用","Interfaces and applications"],"a2a0b394d8b6":["样本的完整性","Sample completeness"],"a2565ab4a1fd":["策略对结果的影响","Effects of policy"],"a42fbb164b8d":["跨记录对照","Correlate records"],"a313a272cedd":["资源瓶颈","Resource bottlenecks"],"a24caa2db1e2":["规格与响应时间","Instance size and latency"],"a4d5dc448e76":["S3 对象","S3 objects"],"a4a0af8e7d04":["对象键与元数据","Object keys and metadata"],"ac6493f35799":["RDS 的职责","Role of RDS"],"a9b89f000456":["备份与补丁","Backups and patching"],"a9d13eef475c":["版本保留","Version retention"],"aa9e0ff14460":["ECR 镜像","ECR images"],"ad3f12932639":["审批与长期声明","Approved desired state"],"acf0fbf8406a":["自动协调与覆盖","Reconciliation"],"a386f88e11f6":["资源漂移","Resource drift"],"ad251be2eef9":["环境隔离","Environment separation"],"a9af405beaa8":["团队共享状态","Shared state"],"ae94970171c1":["重建时保护数据","Data across rebuilds"],"a0b00798503e":["最小权限","Least privilege"],"ad5902efcd93":["按任务分配上下文","Per-job contexts"],"a8493e91e22d":["提交与制品","Commits and artifacts"],"a6409922cb6b":["保存报告","Preserve reports"],"aecde9d1ab36":["发布边界","Release boundaries"],"af23e30a4e6a":["从用户期望出发","User expectations"],"a20b29f4abfe":["告警响应","Alert response"],"ad1246f1cab1":["有限缓冲","Bounded buffers"],"ae4aaf6a8f14":["过载策略","Overload policy"],"a8f3c19223bd":["身份与权限","Identity and permissions"],"a06ed99f00b7":["可信身份来源","Trusted identity"],"a8fa0757d845":["登录状态变化","Session changes"],"a00625316b26":["分数样例","Scoring anchors"],"aa08133bf2e9":["独立判断与分歧","Independent judgments"],"ad485ce365aa":["受控时钟","Controlled time"],"a6e09b132bc3":["清理模拟与计时器","Mock and timer cleanup"],"abd958d3dac6":["审查覆盖范围","Review coverage"],"ab49df62c4fb":["结果与提交版本","Results by revision"],"a8917f6535a4":["对齐时间线","Align timelines"],"a75ee4208600":["区分重复请求和渲染","Duplicate requests or renders"],"a53b04ab29a2":["构建与运行目标","Run destination"],"a86850035008":["平台与部署版本","Deployment target"],"a765b0936e57":["表单提交条件","Submission state"],"a9551f1866fa":["独立测试转换","Test state transitions"],"a1a8b558b3a7":["SwiftUI 声明","SwiftUI declaration"],"a3c3bb7de890":["返回列表","Return to a list"],"af78001c0a0a":["控制路径","Control the path"],"a6c6681db7e8":["目标类型","Destination type"],"a38e849acbba":["统一入口标识","Common identifiers"],"ab8d138ca73a":["UIKit 层级","UIKit hierarchy"],"ae16389401dc":["托管对象的归属","Managed objects"],"a5a6a9c71bf1":["跨上下文读取","Read across contexts"],"a68525c89fea":["重试与底层错误","Retries and underlying errors"],"a7f27e207d3f":["服务端错误文档","Error documents"],"a6c2a3f7380f":["测试用例与断言","Test cases and assertions"],"a223eeb24d97":["异步回调","Asynchronous callbacks"],"a66f2378765a":["跨平台验收","Platform checks"],"aedf437ee1cb":["原生能力替换","Platform-specific features"],"a85af8bf3d47":["巡检信息与隐私","Private inspection details"],"a75c6b2a6b90":["课程状态同步","Refresh course status"],"adde81544f28":["提取图像特征","Image features"],"a62b6070cf35":["学习对局特征","Game sequences"],"ac4a5a1f6d69":["卸货前查进度","Progress before unloading"],"a38f56914f14":["识别触发情境","Identify the trigger"],"af785a0eff48":["量出异常提前量","Earlier detection"],"a568be5f0961":["减少追问","Fewer follow-ups"],"ae43c0568faf":["比较替代渠道","Compare alternatives"],"aab391fa602c":["断网收货演练","Offline receiving"],"a03295ccb7cf":["纸面走查","Paper walkthrough"],"a45375753b77":["选择保真度","Choose fidelity"],"ab5ade06d615":["识别放弃原因","Reasons for dropping out"],"a0522b3bee68":["失败后的去向","Recovery paths"],"a23730442ae8":["首次成功","First success"],"ae20badd1dfc":["可重置的工单","Resettable ticket"],"ad1823d50938":["受影响的岗位","Affected roles"],"a7a5db1edcaa":["新旧报表并行","Run reports in parallel"]}
 const routeIds=routes.slice(1).map(r=>r.s)
@@ -1232,7 +1806,7 @@ function banner(r){
  <div class="hero-copy71"><div class="hero-label71"><span>${rootCourse?L('FDE 交付主线','FDE DELIVERY'):L('专题学习','SPECIALTY')}</span><i></i>${summary}</div>
  <h1>${esc(name)}</h1>${extra}
  <div class="hero-action71">${go(first,esc(next)+icon('next',18),'primary71',' data-resume="1"')}${tally}<span class="hero-name71">${ta('第 '+count+' 课','Lesson '+count)}<span class="hero-sep71"> · </span>${esc(upperTitle(first))}</span></div></div>
- </section>${origin}`
+ </section>${rootCourse?home8():''}${origin}`
 }
 function crumb(chip,root=false){return `<span class="smallcap71${root?' path-root':''}">${esc(chip)}</span>`}
 function quick(id){
@@ -1264,7 +1838,7 @@ function leaf(id,focus,group='',child=false,source=''){
  const label=ok?L('已掌握','Known'):at?L(selected?'正在读':'下一课',selected?'Reading':'Next'):status(id)==='learning'?L('在学','Active'):status(id)==='skip'?L('稍后','Later'):x.kind==='check'?L('自检','Check'):''
  const state=label?`<span class="tag71">${label}</span>`:''
  return `<li class="leaf71${cls('current71',at)}${cls('complete71',ok)}${cls('child71',child)}" data-node="${esc(id)}">
- ${landmarks72[id]?'<div class="rung72">'+val(landmarks72[id])+'</div>':''}<div class="leafrow71">${quick(id)}${go(id,`<small>${child?'↳':pad((x.s===root?x.i:x.local)+1)}</small><span>${val(x.t)}${cues[id]?'<em class="cue71"> · '+val(cues[id])+'</em>':''}</span>${state}`,'lesson71',(now?' aria-current="page"':'')+(source?attr('data-parent',source):''))}
+ ${landmarks72[id]?'<div class="rung72">'+val(landmarks72[id])+'</div>':''}<div class="leafrow71">${quick(id)}${go(id,`<small>${child?'↳':pad((x.s===root?x.i:x.local)+1)}</small><span>${val(x.t)}${badge8(id)}${cues[id]?'<em class="cue71"> · '+val(cues[id])+'</em>':''}</span>${state}`,'lesson71',(now?' aria-current="page"':'')+(source?attr('data-parent',source):''))}
  ${n?but('deep',k,icon('branch',14)+n+icon('chev',13),'hasmore71',exp(extra)+labelDeep(n)):icon('right',14,'leaf-go71')}</div>
  ${jobs73[id]&&!child?tag73(id):''}${n&&extra?`<ol class="nested71 reveal71">${x.children.map(t=>leaf(t,focus,group,true,id)).join('')}</ol>`:''}</li>`
 }
@@ -1297,7 +1871,7 @@ function unit(g,scope='main',origin=''){
  const counter=!m.count&&isMain?L(n+' 节',n+' lessons'):m.count+' / '+n
  return `<div class="unit71${cls('open71',opened)}${cls('active-unit71',active)}${cls('finished71',complete)}" data-unit="${esc(k)}">
  ${but('unit',k,`<span class="badge71">${badge}</span><span class="unit-title71">${esc(unitName(g))}</span><span class="ucount71">${counter}</span>${icon('chev',17)}`,'unit-head71',exp(opened)+attr('aria-controls',markKey('unit',k)))}
- ${opened?`<div id="${markKey('unit',k)}" class="unit-body71 reveal71"><div class="unit-tip71">${details}${groupBtn}</div>${lessonList(g,scope,origin)}</div>`:''}</div>`
+ ${opened?`<div id="${markKey('unit',k)}" class="unit-body71 reveal71"><div class="unit-tip71">${details}${groupBtn}</div>${isMain?unit8(g.id):''}${lessonList(g,scope,origin)}</div>`:''}</div>`
 }
 function progressCaption(keys){
  const m=progress(keys)
@@ -2132,7 +2706,7 @@ function makeCard(p,fresh){
   if(tt){tt.setAttribute('role','heading');tt.setAttribute('aria-level','1')}
   h.append(headline)
  }
- h.append(element('nav','read-nav71',[['idea71','核心概念','Idea'],...(desk74[k]?[['study74','练习与资料','Study kit']]:[]),...(jobs73[k]?[['task73','现场任务','Field task']]:[]),['quotes71','精读','Reading'],['resources71','阅读指引','Sources'],['workshop','动手自检','Practice']].map(([a,b,c])=>but(a==='study74'?'section74':a==='task73'?'section73':'guide',a,ta(b,c),'section-link71'+(a==='study74'?' jump74':a==='task73'?' jump73':''))).join('')))
+ h.append(element('nav','read-nav71',[['idea71','核心概念','Idea'],...(del8.lessons[k]?[['delivery8','交付实战','P7 lab']]:[]),...(desk74[k]?[['study74','练习与资料','Study kit']]:[]),...(jobs73[k]?[['task73','现场任务','Field task']]:[]),['quotes71','精读','Reading'],['resources71','阅读指引','Sources'],['workshop','动手自检','Practice']].map(([a,b,c])=>but(a==='delivery8'?'open8':a==='study74'?'section74':a==='task73'?'section73':'guide',a,ta(b,c),'section-link71'+(a==='study74'?' jump74':a==='task73'?' jump73':''))).join('')))
  const story=old.querySelector('.s-story')
  const intro=element('section','core71',blockTitle('01','核心概念','Key idea'))
  intro.id='idea71'
@@ -2146,6 +2720,7 @@ function makeCard(p,fresh){
  if(gatewayLab72[k])intro.insertAdjacentHTML('beforeend',labHTML72(gatewayLab72[k]))
  h.append(intro)
  card.append(h)
+ if(del8.lessons[k])card.append(panel8(p,k))
  if(desk74[k])card.append(render74(p,k))
  if(jobs73[k])card.append(render73(p,k))
  const evidence=element('div','evidence71')
@@ -2522,6 +3097,7 @@ function openMenu(){
  ['audit','verify','检查清单','Checks'],['field','flag','交付实战','Fieldwork'],['tools','tools','实战工具','Toolkit'],
  ['history','clock','学习记录与收藏','Progress & bookmarks'],['settings','settings','备份与设置','Backup & settings'],['credits','doc','来源与许可','Sources & licenses']]
  menu.innerHTML=`<div class="menu-list71">${rows.map(([k,i,z,e])=>but('nav',k,icon(i,17)+ta(z,e),'navmore71')).join('')}
+ ${but('catalog8','',icon('code',17)+ta('P7 交付实战','P7 workshop'),'navmore71')}
  ${but('find74','',icon('book',17)+ta('岗位练习与资料','Practice & sources'),'navmore71')}
  ${but('list73','',icon('layers',17)+ta('主线现场任务','Field tasks'),'navmore71')}
  ${header.querySelector('.link7')&&small()&&mapLike(cur())?but('share','',icon('external',17)+ta('分享当前页面','Share this page'),'navmore71'):''}
@@ -2629,6 +3205,14 @@ function handle(action,k,button){
   case 'browse':return changeSpace('catalog')
   case 'nav':return tap('nav',k)
   case 'more':return openMenu()
+  case 'catalog8':return catalog8(k||'stage',button?.classList.contains('with-query8')?(p.p.q||''):'')
+  case 'open8':{
+   const ls8=del8.lessons[p.p.id]
+   if(!ls8)return
+   const st8=cp8(ls8.stage)
+   return visit8(p.p.id,p.p.spot8||(st8.id===p.p.id?slot8(st8):homeTag8(area8(ls8.gs[0]))))
+  }
+  case 'dest8':return visit8(parts[0],parts[1])
   case 'find74':return find74()
   case 'section74':return expose74(p,k==='study74'?(desk74[p.p.id]?.q?'practice':'references'):k,true)
   case 'list73':return openCatalog73()
@@ -2828,7 +3412,7 @@ document.addEventListener('pointerdown',e=>{
  if(!menu.hidden&&!menu.contains(e.target)&&!e.target.closest('[data-u=more]'))resetMenus()
 })
 function escape(e){
- if($('shelf74')?.open||document.getElementById('browse73')?.open)return true
+ if($('shelf8')?.open||$('shelf74')?.open||document.getElementById('browse73')?.open)return true
  if(!menu.hidden){resetMenus();header.querySelector('[data-u=more]')?.focus();return true}
  if(sheet){closeReader();return true}
  return false
@@ -3012,6 +3596,7 @@ function render(p,legacy){
   FieldApp.decorate(fresh,p)
   for(const redundant of fresh.querySelectorAll('.rail,.cap,.dock'))redundant.remove()
   if(student&&p.data.v?.track)makeCard(p,fresh)
+  if(p.p.m==='search')suggest8(p,fresh)
   if(p.data.v?.docView){
    const slot=element('section','doc-guide71')
    slot.hidden=true
@@ -3032,8 +3617,8 @@ function render(p,legacy){
  }
  if(arriving){
   pane.classList.toggle('arrival71',sheet&&!had)
-  if(sheet&&!had&&!p.p.field73&&!p.p.spot74)requestAnimationFrame(()=>{
-   if(cur()===p&&!document.activeElement?.closest('#task73,#study74'))bar.querySelector('button')?.focus({preventScroll:true})
+  if(sheet&&!had&&!p.p.field73&&!p.p.spot74&&!p.p.spot8)requestAnimationFrame(()=>{
+   if(cur()===p&&!document.activeElement?.closest('#task73,#study74,#delivery8'))bar.querySelector('button')?.focus({preventScroll:true})
   })
   if(direct&&had){
    const returnNode=way.querySelector('[data-node="'+lastAnchor+'"] .lesson71')
@@ -3060,6 +3645,7 @@ function post(p,mounted){
  }
  if(lessonLike(p)&&p.p.ready&&!p.data.failed){
   fillCard(p)
+  if(p.p.spot8&&!p.jumped8&&validSpot8(p.p.id,p.p.spot8))expose8(p,p.p.spot8,false)
   if(p.p.spot74&&!p.jumped74&&desk74[p.p.id])expose74(p,p.p.spot74,false)
   if(p.p.field73&&!p.jumped73&&jobs73[p.p.id])expose73(p,false)
   if(p.embedded71)for(const k of p.embedded71){

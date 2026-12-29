@@ -1,5 +1,5 @@
 'use strict'
-// A local, read-only integrity check for a 7.4 distribution. No account or network.
+// A local, read-only integrity check for a 8.0 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
@@ -381,6 +381,86 @@ console.log('Verified',slugs.size,'field tasks /',practiceRefs.size,'reading lin
  assert.deepEqual(org,info.origins74)
  assert.deepEqual([org.openai,org.google,org.miit,org.microsoft],[55,63,24,28])
  console.log('Verified 190 lesson kits / 60 calculations / 252 primary links / 190 Bilibili entries / 442 bilingual guides')
+}
+// Check that all 7.4 knowledge is still present, including the original 10 P7 steps.
+{
+ const {delivery8:d,deliveryRev:rev,...base}=table
+ const fp=obj=>hash(Buffer.from(JSON.stringify(obj)))
+ assert.equal(fp(base),'f6c0e42577ce94eb7df0d1acdd2abddba076bb81f3c3c0fa26d37a5d35122b47')
+ assert.equal(fp(decode(moduleBody('main'))),'d50b60706f598da2590a2d226119b92f9d87bfd9ea5e7bba8e4a4fc25ebc2140')
+ assert.equal(fp(decode(moduleBody('sequence'))),'7e1935242f39c9cc9e4f102adfef3936f64fc1b233062f3ab8999ed65eac79e2')
+ assert.equal(rev,meta.guide.deliveryRevision)
+ assert.deepEqual(d.stats,meta.guide.delivery8)
+ assert.deepEqual(d.stats,{stages:12,areas:30,situations:113,main:190,side:76,sideLinks:82,mainLinks:286,references:96,
+   types:{'官方与标准':51,'厂商社区':1,CSDN:8,'稀土掘金':6,'B站':30}})
+ const stageSet=new Set(),sceneSet=new Set(),refs8=new Set(),sides=new Set(),keys=new Set()
+ const public8=['交付实验与课程.csv','岗位变题与复核.csv','交付实验资料与视频.csv'].map(n=>{
+   assert(files.some(r=>r[0]===n));return get(n).toString('utf8')
+ })
+ const validate=(v)=>assert(pair(v)&&v.length===2&&v.every(t=>t.trim().length&&!t.includes('\ufffd')))
+ for(const [j,s] of d.stages.entries()){
+   assert.equal(s.n,j+1);assert.equal(main[s.lesson-1],s.id)
+   assert.equal(table.r[0].g[j][0],s.group)
+   assert.equal(d.lessons[s.id].stage,s.n)
+   assert(s.choices[s.key]&&s.choices.length===3)
+   for(const v of [s.aim,s.title,s.ask,s.why,s.handoff,...s.choices])validate(v)
+   for(const n of s.labs){
+    assert(!stageSet.has(n));stageSet.add(n)
+    const it=d.items[n-1]
+    assert.equal(it.stage,s.n);assert.equal(it.id,s.id)
+    assert.equal(it.n,n);assert.equal(it.tag,'G'+String(n).padStart(2,'0'))
+    for(const k of ['t','scope','idea','task','how','expect','guard','question','answer'])validate(it[k])
+    validate(it.measured.interpret)
+    assert(it.measured.fields.length>=3&&it.measured.fields.length<=5)
+    for(const [path,datum] of it.measured.fields){
+     assert(path.length&&public8[0].includes(path))
+     assert(JSON.stringify(datum).length<170)
+    }
+    assert(it.main.includes(s.id)&&it.side.length>0&&it.cases.length)
+    assert(public8[0].includes('#learn/'+s.id+'/'+it.tag.toLowerCase()))
+    for(const id of [...it.main,...it.side]){
+     assert(unique.has(id)&&d.lessons[id].gs.includes(n),id)
+     if(!main.includes(id))sides.add(id)
+    }
+    for(const tag of it.cases){
+     const v=d.cases[tag]
+     validate(v.answer);validate(v.scene);assert(!sceneSet.has(tag));sceneSet.add(tag)
+     assert.equal(v.n,n);assert.equal(v.code,tag);assert(d.items[v.also-1])
+     assert(public8[1].includes('#learn/'+s.id+'/'+tag.toLowerCase()))
+    }
+    for(const key of it.refs){
+     refs8.add(key)
+     const r=d.refs[key],url=new URL(r.url)
+     assert(url.protocol==='https:'&&!url.username&&!url.password)
+     assert(r.by&&r.gap.includes(n)&&public8[2].includes(r.url))
+     validate(r.title);validate(r.guide)
+    }
+    assert.equal(it.refs.filter(key=>d.refs[key].group==='B站').length,1)
+    assert(it.refs.some(key=>d.refs[key].group==='官方与标准'))
+   }
+ }
+ assert.deepEqual([stageSet.size,sides.size,sceneSet.size,refs8.size],[30,76,113,96])
+ assert.equal(Object.keys(d.lessons).length,266)
+ const prompts=new Set()
+ for(const [id,ls] of Object.entries(d.lessons)){
+  assert.equal(ls.no,main.indexOf(id)+1)
+  assert(unique.has(id)&&ls.gs.length>0)
+  for(const [n,note] of ls.cue){
+   assert(ls.gs.includes(n));validate(note)
+   assert(!prompts.has(note[0]),id);prompts.add(note[0])
+  }
+  for(const n of ls.gs)assert(d.items[n-1][ls.no?'main':'side'].includes(id))
+ }
+ assert.equal(prompts.size,272)
+ const refs=Object.values(d.refs)
+ assert.equal(new Set(refs.map(x=>x.url)).size,96)
+ const before=new Set(Object.values(table.desk74).map(x=>x.v.vid))
+ for(const v of refs.filter(r=>r.group==='B站')){
+  const m=/^https:\/\/www\.bilibili\.com\/video\/(BV[a-z0-9]{10})\/?(?:\?p=[1-9]\d*)?$/i.exec(v.url)
+  assert(m&&!before.has(m[1]),v.url)
+ }
+ assert(!/zhipin\.com|job_detail|securityId=|geekId=|[a-z]:\\Users\\/i.test(JSON.stringify(d)+public8.join('')))
+ console.log('Verified unchanged 7.4 index, main and order / 12 linked P7 steps / 30 labs / 113 scenarios / 190 + 76 lessons / 96 external guides')
 }
 console.log('FDE',meta.version,'·',meta.release,'OK')
 console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blocks,'blocks /',files.length,'offline files')

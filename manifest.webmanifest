@@ -36,6 +36,18 @@
   ],
   "shortcuts": [
     {
+      "name": "P7 企业交付实战",
+      "url": "./#learn/n.mandate.a/p7-01",
+      "icons": [
+        {
+          "src": "./icons/192.png",
+          "type": "image/png",
+          "sizes": "192x192",
+          "purpose": "any"
+        }
+      ]
+    },
+    {
       "name": "按分类查",
       "url": "./#browse",
       "icons": [

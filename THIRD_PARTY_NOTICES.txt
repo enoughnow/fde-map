@@ -1,5 +1,5 @@
 第三方通知与来源说明
-Third-party notices and sources · FDE 7.4 · enoughnow
+Third-party notices and sources · FDE 8.0 · enoughnow
 
 本项目是面向成年开发者和实施顾问的独立学习工具。早期版本曾参考以下站点。6.0 以岗位任务、交付风险和可复现实验组织专业课程。未取得其整体转载许可，未随包分发原路线图的图片、节点正文或其译文，也未携带腾讯云课程讲义、视频或课件。教学表达、交付案例、任务分组和关联方向由本项目组织。标题中的通用术语和产品名供辨认主题使用。文献资料另按每篇所列许可收录。
 This independent study tool for adult developers and implementation consultants consulted the following sites in earlier editions. This edition organizes studies around fieldwork, risk and reproducible tests. No site-wide permission is claimed. The original diagrams, roadmap lesson text and its translations, and Tencent Cloud course handouts, videos and slides are excluded. The project supplies its own case-based teaching, task groups and subject connections. Common terms and product names identify topics. Readings have their own terms.

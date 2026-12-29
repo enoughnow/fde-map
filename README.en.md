@@ -8,6 +8,22 @@ This bilingual study tool is for developers and implementation consultants prepa
 
 [![In lesson 108 the learner toggles policy, order and scan records while keeping the main sequence visible](media/desktop.png)](https://enoughnow.github.io/fde-map/#learn/n.rag-pack)
 
+## 8.0 · Deliver a purchase review through 12 checkpoints
+
+[Start at step one](https://enoughnow.github.io/fde-map/#learn/n.mandate.a/p7-01) · [Download the local workshop](practice/P7.zip) · [Lesson index](交付实验与课程.csv) · [113 variations](岗位变题与复核.csv) · [Study guides](交付实验资料与视频.csv)
+
+Finance sees 95 billed and 90 received. Can an assistant reverse the difference? Agree on scope, rebuild the baseline, inspect the effective policy and recover a lost receipt from a sandbox. The same request passes through all 12 core units. All 7.4 lessons, their sequence, the original ten-step workbook and earlier exercises remain available.
+
+- **In the browser** use the P7 link inside the current lesson. Vary a [pack size](https://enoughnow.github.io/fde-map/#learn/a1d7d1de01ed/g14), [retrieval split](https://enoughnow.github.io/fde-map/#learn/n.rag-hybrid/g04) or [labor assumption](https://enoughnow.github.io/fde-map/#learn/n.outcomes.b/g08). Export decisions as a text file. The browser does not call your local service.
+- **On a computer** extract the ZIP and read `START-HERE.md`. With Python 3.10+ and SQLite, start `START-P7.cmd` on Windows or run `python run.py serve --open`. Switch between receiving, review and finance. Keep all data synthetic.
+- **Verify** with `python run.py demo` and then `python run.py check`. Inspect the twelve files in `local-data/reference/evidence/`. Run `python run.py test` for regression coverage. HTTP and SQLite execute locally. The ERP peer, equipment, identities and approvals are simulated. The final HOLD lists evidence still needed for rollout. Only an explicit optional CLI command sends a synthetic case to a paid API.
+
+Use `python run.py compare --details` to compare the retrieval baseline with an optional adapter. It recovers four diagnosed items (8/12 to 12/12). A stricter check of both citation and action improves from 14/24 to 21/24. Replay the three misses in the local console. All of these are synthetic exercises.
+
+Thirty applied labs connect to 190 core lessons and 76 existing specialist topics. The 113 role variations are original fictional exercises. Open **Inspect actual output** to compare a local run against selected field values captured from this release. New prompts cover 51 official or standards references, one vendor community entry, eight CSDN articles, six Juejin posts and 30 Bilibili listings. No video or recruitment records are distributed.
+
+[![P7 workshop with the original 12 units and a local decision exercise](media/workshop.png)](https://enoughnow.github.io/fde-map/#learn/n.mandate.a/p7-01)
+
 ## 7.4 · Practice in the lesson
 
 Open **Study kit** on the map to filter drills by stage, find a publisher or look up a video. Selecting a result keeps the course outline in view. The numerical check and reading prompts work offline. External sources require internet access.
@@ -37,7 +53,7 @@ A warehouse receives 90 units. Finance sees 95 billed. Should the assistant reve
 - Try the [warehouse scenario](https://enoughnow.github.io/fde-map/#learn/scene.stock) or consider [what happens when an approval becomes outdated](https://enoughnow.github.io/fde-map/#learn/scene.permit).
 - [Search the library](https://enoughnow.github.io/fde-map/#search) with Ctrl K or ⌘ K. The share link contains the current destination only.
 
-Version 7.4 retains all 7.2 card IDs and lesson order. Field tasks appear inside their parent lessons. The 11,725 learning cards cover 11,267 topics, 363 checks and 95 embedded AI and ADP topics. The 407 units, 473 workshops, 48 cases and 8 scenarios are all included. The [ordered inventory](learning-order/03-全部学习项顺序.csv) and [release record](version.json) document coverage.
+Version 8.0 retains all 7.4 card IDs and lesson order. Field tasks appear inside their parent lessons. The 11,725 learning cards cover 11,267 topics, 363 checks and 95 embedded AI and ADP topics. The 407 units, 473 workshops, 48 cases and 8 scenarios are all included. The [ordered inventory](learning-order/03-全部学习项顺序.csv) and [release record](version.json) document coverage.
 
 ## Read in context
 

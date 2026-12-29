@@ -6,7 +6,7 @@
   "scope": [
     {
       "component": "Project-owned program, diagrams, course expression, layout and documentation",
-      "terms": "LicenseRef-FDE-Unmodified-7.4",
+      "terms": "LicenseRef-FDE-Unmodified-8.0",
       "notice": "LICENSE.txt",
       "excludes": [
         "listed software",
@@ -51,8 +51,18 @@
     },
     {
       "component": "P7 practice code, fictional records and learner worksheets",
-      "terms": "LicenseRef-FDE-Unmodified-7.4, see LICENSE.txt. The MCP SDK is used only for an independent compatibility check and is not bundled.",
+      "terms": "LicenseRef-FDE-Unmodified-8.0, see LICENSE.txt. The MCP SDK is used only for an independent compatibility check and is not bundled.",
       "register": "practice/P7.zip"
+    },
+    {
+      "component": "P7 delivery workshop 8.0",
+      "count": 12,
+      "terms": "Original synthetic workflow and sample PDFs, simulations, bilingual prompts and independent scenario variations. No recruitment records included. Read START-HERE.md inside the P7 package."
+    },
+    {
+      "component": "Additional reference prompts",
+      "count": 96,
+      "terms": "Metadata and hyperlinks with original prompts. External rights remain with their owners. See 交付实验资料与视频.csv."
     },
     {
       "component": "Scenario calculations and deliverables",
@@ -132,8 +142,8 @@
         "licenses/pako.txt",
         "licenses/pako-Zlib.txt"
       ],
-      "artifact": "static/course.7f21c959c514.js",
-      "artifactSHA256": "7f21c959c51479e2ed28d99a78e04269544331c14df468a20e7e69a138ab89eb",
+      "artifact": "static/course.9ff76dbdb094.js",
+      "artifactSHA256": "9ff76dbdb094efd90da1c9a861adda26e6bf2cff68a70e63401aee19484058ee",
       "component": "lib/inflate"
     },
     {
@@ -150,8 +160,8 @@
       "notices": [
         "licenses/compiler-MIT.txt"
       ],
-      "artifact": "static/course.7f21c959c514.js",
-      "artifactSHA256": "7f21c959c51479e2ed28d99a78e04269544331c14df468a20e7e69a138ab89eb",
+      "artifact": "static/course.9ff76dbdb094.js",
+      "artifactSHA256": "9ff76dbdb094efd90da1c9a861adda26e6bf2cff68a70e63401aee19484058ee",
       "component": "FDE.render"
     },
     {
@@ -178,8 +188,8 @@
     }
   ],
   "licenses": {
-    "LICENSE.txt": "8b6374bd3334c9b3c0a03a7a4fac5e86ffe9dd4f531c10d79cf98975783d448e",
-    "THIRD_PARTY_NOTICES.txt": "b04c9584f1e2ac9539422abd98e2f91552d1e44468d2e7d884d02f44f1db6100",
+    "LICENSE.txt": "067c66df105c60408901a4172ba1228cb12674888cad858659535f13dbb9bb1c",
+    "THIRD_PARTY_NOTICES.txt": "0be7cffacaedaa408b7aa3d19847fa6ec840d15bac685f018b25036e7ec72e72",
     "Atlas专项说明.txt": "a8318a4b808e314d4925affb8c9eee1c21c384c3250f6bff04acb0ba984deff7",
     "Atlas逐项来源.csv": "4d92ab7eaa90b5a9d110b7207488e0e65ce5bc2cae107c69bef0420878abca2c",
     "文献收录与许可.csv": "12cfb411530f2c00e2681a9ba5e66d3c587413018f86eaec324c0465653081e7",
@@ -3908,7 +3918,7 @@
       "partial": false
     }
   ],
-  "readerEdition": "7.4",
+  "readerEdition": "8.0",
   "libraryRevision": "ef3747926cb904d1",
   "guides": {
     "practice": "岗位练习与交付.csv",
