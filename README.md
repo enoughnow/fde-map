@@ -8,11 +8,29 @@ FDE 学习地图面向想做前沿部署工程师（Forward Deployed Engineer）
 
 [![FDE 学习地图 8.0 的主线地图与课程阅读](media/cover.png)](https://enoughnow.github.io/fde-map/)
 
+## 9.0　跟着一个具体问题学会判断
+
+[从第一课开始](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) · [大模型怎样读留言](https://enoughnow.github.io/fde-map/#learn/n.llm-basics) · [计算机怎样执行指令](https://enoughnow.github.io/fde-map/#learn/adc1c1095b2b) · [全局搜索](https://enoughnow.github.io/fde-map/#search) · [逐课出处](逐课详解与出处.csv)
+
+怎样判断一次重复上报有没有造成重复出库？一张写着“已完成”的单子，到底完成了哪一步？沿着课程里的数据和时间线，看看证据怎样改变结论，再决定要做哪一项练习。
+
+每节课都从本节的概念、原理和例子开始。全站为 11,440 个专题知识点、190 节主线课和 95 个嵌入主题各写了一篇中英文详解，共 11,725 篇。每篇都能单独阅读，配有一道自测题和解答。8.1 的 680 篇图解讲义、术语例解、精读、案例、原站出处和 P7 交付实战都保留。
+
+| 从哪里读 | 带着什么问题读 |
+| --- | --- |
+| [主线 · 检索增强生成](https://enoughnow.github.io/fde-map/#learn/a8b02681fe1a) | 退货条款已经找全，回答为什么还漏了拆封限制？跟着第 5 条从检索走到回答。 |
+| [专题 · SQL 窗口函数](https://enoughnow.github.io/fde-map/#learn/a53f69dd6f00) | 同一批库存，为什么能算出 68 和 188 两种总数？查看每一行旁边的仓库合计。 |
+| [嵌入主题 · 对账技能](https://enoughnow.github.io/fde-map/#learn/p4865f45c638) | 一条发货记录上报两次，要扣掉一次还是暂停对账？试着更改第二条记录的数量，核对 Python 输出。 |
+
+133 个新增案例可调整条件并追踪中间结果。读到「想一想」，先试着给出判断，再展开答案对照理由。可以在同一题切换中英文，阅读其他课后返回，本次打开的答案仍然保留。专题里的单元原理可以按需展开。点击「本节参考」可查看文献详情和关联课程。文献中心共收录 11,771 个文献网址和 242 个视频入口。数字和人物用于教学演示。案例中的结论不代表真实客户的实测效果。
+
+切换中文、英文或中英对照，仍在同一个知识点。全局搜索同时检索新增讲解。离线阅读须先在线完成整包缓存，站外文献和视频需要访问原站。旧章节链接和学习记录沿用原有标识。
+
 ## 8.1　先读懂概念，再看它怎样改变一次判断
 
 [讲义目录](https://enoughnow.github.io/fde-map/#concepts)　·　[术语与例解](https://enoughnow.github.io/fde-map/#terms)　·　[第一课](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6)　·　[大语言模型](https://enoughnow.github.io/fde-map/#learn/a2cacc8fac81)　·　[检索增强生成](https://enoughnow.github.io/fde-map/#learn/a8b02681fe1a)　·　[智能体](https://enoughnow.github.io/fde-map/#learn/a2f069fd49a6)　·　[MCP](https://enoughnow.github.io/fde-map/#learn/af9ec49d7bca)　·　[技能](https://enoughnow.github.io/fde-map/#learn/n.agent-skills)
 
-11,725 个学习项都可以从概念开始。190 节主线课和 95 个嵌入主题各有自己的讲解。73 条子路线按 395 个单元讲原理，每个知识点还配有针对这一项的解释。首次读到单元时，原理随课展开。接着看具体例子和相关资料，再决定是否做自检和 P7 实训。
+11,725 个学习项都可以从概念开始。190 节主线课和 95 个嵌入主题各有自己的讲解。73 条子路线按 395 个单元讲原理，每个知识点还配有针对这一项的解释。在 8.1 中，首次读到单元时会随课展开原理。接着看具体例子和相关资料，再决定是否做自检和 P7 实训。
 
 正文中带点状下划线的词可以原地展开。术语表按 11 个方向整理了 200 个中英文概念，每个都有例子和关联课程。
 

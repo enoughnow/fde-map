@@ -8,11 +8,29 @@ This bilingual study tool is for developers and implementation consultants prepa
 
 [![In lesson 108 the learner toggles policy, order and scan records while keeping the main sequence visible](media/desktop.png)](https://enoughnow.github.io/fde-map/#learn/n.rag-pack)
 
+## 9.0 · Learn to reason through a case
+
+[Start reading](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) · [How an LLM reads a note](https://enoughnow.github.io/fde-map/#learn/n.llm-basics) · [How instructions run](https://enoughnow.github.io/fde-map/#learn/adc1c1095b2b) · [Search](https://enoughnow.github.io/fde-map/#search) · [Source register](逐课详解与出处.csv)
+
+How can you tell a duplicate notification from a duplicate shipment? What did a status of Complete actually confirm? Follow the data through a worked case and see why the decision changes before moving on to practice.
+
+Each of the 11,440 specialist topics, 190 main lessons and 95 embedded topics has a new self-contained explanation in Chinese and English. All 11,725 include a question and a worked answer. The 680 illustrated guides, vocabulary notes, close readings, examples, references and the P7 delivery project remain available.
+
+| Start here | A question to take into the lesson |
+| --- | --- |
+| [Main path · Retrieval-augmented generation](https://enoughnow.github.io/fde-map/#learn/a8b02681fe1a) | Why did the answer miss the rule on opened packages when retrieval found all three clauses? Trace clause 5 from retrieval through generation. |
+| [Specialist topic · SQL window functions](https://enoughnow.github.io/fde-map/#learn/a53f69dd6f00) | How can the same stock records give totals of 68 and 188? Check the warehouse total next to each row. |
+| [Embedded topic · Reconciliation skill](https://enoughnow.github.io/fde-map/#learn/p4865f45c638) | A shipment event is reported twice. Should you skip a duplicate or stop reconciliation? Change the quantity in the second record and check the Python output. |
+
+The 133 new interactive cases let you change assumptions and follow intermediate results. Make a prediction at “Check your understanding,” then reveal the reasoning. You can switch languages and return from a different lesson without closing an answer during the same session. Expand a unit when you need the wider context. Open a reference to see its details and associated lessons. The searchable library contains 11,771 reference URLs and 242 linked videos. The examples use teaching scenarios and illustrative figures.
+
+Switch between Chinese, English and parallel reading without leaving the lesson. Full-text search includes the new material. Cache a full copy before going offline. Linked publisher sites and videos still require a connection. Existing lesson IDs and progress stay in place.
+
 ## 8.1 · Understand the idea before trying it
 
 [Concept guide](https://enoughnow.github.io/fde-map/#concepts) · [Terms and examples](https://enoughnow.github.io/fde-map/#terms) · [First lesson](https://enoughnow.github.io/fde-map/#learn/ad9bcd4311d6) · [Language models](https://enoughnow.github.io/fde-map/#learn/a2cacc8fac81) · [RAG](https://enoughnow.github.io/fde-map/#learn/a8b02681fe1a) · [Agents](https://enoughnow.github.io/fde-map/#learn/a2f069fd49a6) · [MCP](https://enoughnow.github.io/fde-map/#learn/af9ec49d7bca) · [Skills](https://enoughnow.github.io/fde-map/#learn/n.agent-skills)
 
-All 11,725 learning items start with an explanation. The 680 bilingual chapters cover 190 main lessons, 95 embedded topics and 395 units across 73 supporting paths. Each supporting lesson has a focused introduction. Unit explanations open on first visit and can be revisited at any point. Examples and source material lead into self-checks and P7 field exercises.
+All 11,725 learning items start with an explanation. The 680 bilingual chapters cover 190 main lessons, 95 embedded topics and 395 units across 73 supporting paths. Each supporting lesson has a focused introduction. In 8.1 unit explanations opened on first visit and can be revisited at any point. Examples and source material lead into self-checks and P7 field exercises.
 
 Open dotted terms in place, or browse 200 bilingual definitions with examples and links to their lessons in 11 categories.
 

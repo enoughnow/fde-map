@@ -1,5 +1,5 @@
 'use strict'
-// A local, read-only integrity check for an 8.1 distribution. No account or network.
+// A local, read-only integrity check for a 9.0 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
@@ -469,8 +469,8 @@ console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blo
  const key=files.find(([k])=>/^static\/library81\.[0-9a-f]{12}\.bin$/.test(k))[0]
  const collection=JSON.parse(z.inflateSync(get(key)))
  const {items,m}=collection
- assert.deepEqual(m,meta.library)
- assert.equal(meta.version,'8.1.0')
+ assert.deepEqual(m,meta.library81)
+ assert.equal(meta.version,'9.0.0')
  assert.equal(Object.keys(meta.retained80).length,3)
  for(const [file,digest]of Object.entries(meta.retained80)){
    assert(!files.some(([k])=>k===file))
@@ -578,4 +578,102 @@ console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blo
   assert(ids(parent).every(k=>c[k]))
  }
  console.log('8.1 bilingual concepts',stats.count,'chapters,',keys81.length,'items with individual explanations.')
+}
+
+{
+ const map=JSON.parse(js.split('const chapterFiles9=')[1].split('\n')[0])
+ const assets=new Set(files.map(v=>v[0]))
+ const records=new Map(),sources=new Map(),ids=new Set()
+ const catalog=JSON.parse(z.inflateSync(get([...assets].find(k=>k.startsWith('static/library81.')))))
+ const script=get(files.find(([k])=>k.startsWith('static/reader.'))[0]).toString('utf8')
+ const extra=JSON.parse(script.split('const extraReadings9=')[1].split('\n')[0])
+ const tags9=JSON.parse(js.split('const cueTable9=')[1].split('\n')[0])
+ assert.equal(Object.keys(tags9).length,meta.disambiguated)
+ assert.deepEqual(extra.meta,meta.library)
+ const urls=new Set(catalog.items.map(z=>z.u))
+ for(const x of catalog.items)if(extra.old[x.id])x.h.push(...extra.old[x.id])
+ for(const x of extra.add){
+  assert(!urls.has(x.u));urls.add(x.u)
+  assert(x.id==='r'+hash(Buffer.from(x.u)).slice(0,14))
+  const l=new URL(x.u);assert(l.protocol==='https:'&&!l.username&&!l.password&&!l.searchParams.has('_gl'))
+  catalog.items.push(x)
+ }
+ assert.equal(extra.add.length,meta.study.addedUrls)
+ assert.equal(catalog.items.length,meta.study.publicUrls+catalog.m.video)
+ for(const x of catalog.items)sources.set(x.id,new Set(x.h.map(y=>y[0])))
+ for(const [id,[zh,en,to,zhLabel,enLabel]]of Object.entries(extra.notice)){
+  assert(zh&&en&&zhLabel&&enLabel)
+  assert(sources.has(id)&&sources.has(to))
+  assert([...sources.get(id)].some(k=>sources.get(to).has(k)),id)
+ }
+ assert.equal(meta.library.docs,meta.study.publicUrls)
+ assert.equal(meta.library.unique,catalog.items.length)
+ assert.equal(meta.library.edges,catalog.items.reduce((n,z)=>n+z.h.length,0))
+ assert.equal(meta.library.pairs,[...sources.values()].reduce((n,x)=>n+x.size,0))
+ assert.equal(sources.size,catalog.items.length)
+ assert.equal(Object.keys(map).length,table.r.length)
+ assert.equal(hash(get('逐课详解与出处.csv')),meta.studyCsvSHA256)
+ for(const [key,digest]of Object.entries(meta.retained81)){
+  assert.equal(hash(get(key)),digest)
+  assert(!assets.has(key))
+ }
+ let pointers=0,origin9=new Set(),uses=0,checks9=0,par=0,count=0,core=0,special=0,attached=0
+ const allKeys=new Set()
+ for(const s of sources.values())for(const k of s)allKeys.add(k)
+ assert.equal(allKeys.size,11725)
+ for(const route of table.r){
+  const f=map[route.s];assert(assets.has(f),route.s)
+  if(!records.has(f))records.set(f,JSON.parse(z.inflateSync(get(f))))
+  const group=records.get(f)[route.s]
+  for(const [id,[links,body,self]]of Object.entries(group)){
+    assert(allKeys.has(id)&&!ids.has(id),id)
+    assert(body.length>=2&&body.length<=8,id)
+    if(meta.stage==='release')assert(links.length&&self,id)
+    if(self){
+      assert.equal(self.length,2)
+      for(const q of self)assert(q.length===2&&q.every(t=>typeof t==='string'&&t.trim()!==''),id)
+      checks9++
+    }
+    for(const [ref,zh,en,,tipZh,tipEn]of links){
+     assert(sources.get(ref)?.has(id)&&zh&&en,id+' '+ref)
+     if(tipZh||tipEn){assert(tipZh&&tipEn);pointers++}
+     origin9.add(ref)
+     uses++
+    }
+    for(const [cn,en]of body){
+      assert(cn.length&&en.length,id)
+      if(meta.stage==='release')assert.equal(cn.startsWith('>'),en.startsWith('>'),id)
+      par++
+    }
+    ids.add(id)
+    if(route.s==='delivery'){if(!Object.hasOwn(table.p,id))core++
+     else attached++
+    }else special++
+    count++
+  }
+ }
+ const figs=[...script.matchAll(/^[ \t]*demo\("([^"]+)",/gm)].map(r=>r[1])
+ assert.equal(figs.length,meta.study.diagrams)
+ assert.equal(new Set(figs).size,figs.length)
+ for(const key of figs)assert(ids.has(key))
+ assert.equal(par,meta.study.paragraphsZh)
+ assert.equal(par,meta.study.paragraphsEn)
+ assert.equal(count,meta.study.count)
+ assert.equal(checks9,meta.study.checks||0)
+ assert.equal(uses,meta.study.uses)
+ assert.equal(pointers,meta.study.readingPointers)
+ assert.equal(origin9.size,meta.study.bySource)
+ for(const z of extra.add)origin9.delete(z.id)
+ assert.equal(origin9.size,meta.study.originalSources)
+ assert.equal(special,meta.study.topics)
+ assert.equal(attached,meta.study.embedded)
+ assert.equal(core,meta.study.main)
+ if(meta.stage==='release'){
+  assert.equal(count,11725)
+  assert.equal(checks9,count)
+  assert.equal(meta.study.reviewed,count)
+  assert.deepEqual([special,core,attached],[11440,190,95])
+  assert.deepEqual(ids,allKeys)
+ }
+ console.log('9.0',meta.stage,count,'independent lessons,',par,'paragraph pairs,',checks9,'understanding checks,',uses,'references.')
 }
