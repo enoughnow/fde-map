@@ -1,6 +1,9 @@
-FDE前沿部署工程师 9.0
+FDE前沿部署工程师 10.0
 原创部分的原样复用许可
 Copyright © 2026 enoughnow
+
+本项目原创的《前沿部署工程师 · 原理篇》网页正文、图表和随附电子书适用以下原样复用许可。第三方网站链接不包含转载授权。
+The unchanged-copy permission below covers the project’s original Foundations text, illustrations and supplied editions. It grants no rights to linked works.
 
 一、适用范围
 本声明仅涉及 enoughnow 有权许可的原创程序、界面、图标、教学表达和本项目的编排。允许个人和组织运行、学习、复制并原样再分发这些内容，包括商业用途。每份副本请保留署名、本许可、来源、随附通知和相关材料的许可入口。完整发行物中的其他作品分别适用其自身条款。

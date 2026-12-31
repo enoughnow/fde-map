@@ -1,4 +1,10 @@
-# FDE 学习地图 9.0 的隐私与离线存储
+# FDE 学习地图 10.0 的隐私与离线存储
+
+原理篇把章节位置、段内相对位置、字号、字体、配色和显示语言保存在当前浏览器。可以在页眉的 Aa 菜单清除阅读位置。浏览器历史记录可以保留你打开过的章节链接。书内搜索只在页面中运行，不会把搜索词写入地址，也不向站点提交。下载 PDF 或 EPUB 会在你选择的设备上保存副本。阅读附注中的站外页面需要联网。
+
+The book stores the reading position, text size, typeface, theme and language in the current browser. Use Aa to forget the position. Chapter links can remain in browser history. Search runs locally without adding the query to your address. Files you download stay on your device. Following a note opens the corresponding external site.
+
+## 配套资料库
 
 P7 实训包随网站一同缓存。下载后由你在电脑上手动运行，使用虚构数据和本机进程通信，网页不会自动运行包内程序。
 

@@ -4,3 +4,5 @@ static/** linguist-generated=true
 *.png binary
 *.csv linguist-generated=true
 *.json linguist-generated=true
+*.pdf binary
+*.epub binary

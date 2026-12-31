@@ -1,5 +1,5 @@
 'use strict'
-// A local, read-only integrity check for a 9.0 distribution. No account or network.
+// A local, read-only integrity check for a 10.0 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
@@ -470,12 +470,12 @@ console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blo
  const collection=JSON.parse(z.inflateSync(get(key)))
  const {items,m}=collection
  assert.deepEqual(m,meta.library81)
- assert.equal(meta.version,'9.0.0')
+ assert.equal(meta.companion.version,'9.0.0')
  assert.equal(Object.keys(meta.retained80).length,3)
  for(const [file,digest]of Object.entries(meta.retained80)){
    assert(!files.some(([k])=>k===file))
    assert.equal(hash(get(file)),digest)
-   assert(!get('index.html').toString('utf8').includes(file))
+   assert(!get('materials.html').toString('utf8').includes(file))
  }
  assert.equal(m.unique,items.length)
  assert.equal(m.docs,9445+878-1+m.additional)
@@ -676,4 +676,41 @@ console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blo
   assert.deepEqual(ids,allKeys)
  }
  console.log('9.0',meta.stage,count,'independent lessons,',par,'paragraph pairs,',checks9,'understanding checks,',uses,'references.')
+}
+
+// Verify the book independently of the companion lesson corpus.
+{
+ const title=get('index.html').toString('utf8')
+ const bk=meta.book
+ assert.equal(meta.version,'10.0.0')
+ assert.equal(meta.companion.entry,'materials.html')
+ assert.equal(bk.chapters,30)
+ assert.equal(bk.sections,168)
+ assert.equal(bk.illustrations,65)
+ const rows=title.split(/<article id="c\d+" class="chapter">/).slice(1)
+ assert.equal(rows.length,bk.chapters)
+ assert.equal((title.match(/<section id="s\d+-\d+">/g)||[]).length,bk.sections)
+ assert.equal((title.match(/<figure id="/g)||[]).length,bk.illustrations)
+ assert.equal((title.match(/<svg class="vz"/g)||[]).length,bk.illustrations)
+ assert.equal((title.match(/<svg class="ve"/g)||[]).length,bk.illustrations)
+ assert.equal((title.match(/<table id="/g)||[]).length,bk.tables)
+ assert.equal((title.match(/<p id="p\d+-/g)||[]).length,bk.paragraphs)
+ for(let i=0;i<rows.length;i++){
+  const p=rows[i].split('</article>')[0].split('<footer class="endnotes"')
+  assert.equal(p.length,2)
+  assert(!/<a\s/.test(p[0]))
+  const sources=(p[1].match(/<a href="https?:\/\//g)||[]).length
+  assert(sources>=1&&sources<=3)
+  assert(title.includes('href="#c'+(i+1)+'"'))
+ }
+ for(const lang of ['zh','en'])for(const ext of ['pdf','epub']){
+  const file='book/principles-'+lang+'.'+ext
+  assert(title.includes('href="./'+file+'"'))
+  const bytes=get(file)
+  assert(bytes.length>200000)
+  assert(bytes.subarray(0,2).equals(Buffer.from(ext==='pdf'?'%P':'PK')))
+ }
+ assert.equal(get('book/references.csv').toString('utf8').trim().split(/\r?\n/).length,bk.notes+1)
+ assert(get('materials.html').includes(Buffer.from('class="mast71"'))||get('materials.html').includes(Buffer.from('id="head71"')))
+ console.log('Foundations edition verified ·',bk.chapters,'chapters ·',bk.sections,'sections ·',bk.illustrations,'diagrams ·',bk.notes,'source notes · 2 PDF + 2 EPUB')
 }

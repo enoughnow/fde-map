@@ -1,0 +1,91 @@
+﻿chapter,章节,chapter_title,note,url
+1,什么是前沿部署工程,What is forward deployed engineering?,1,https://openai.com/index/forward-deployed-engineering-means/
+1,什么是前沿部署工程,What is forward deployed engineering?,2,https://www.gov.uk/service-manual/service-standard/point-2-solve-a-whole-problem
+1,什么是前沿部署工程,What is forward deployed engineering?,3,https://sre.google/sre-book/service-level-objectives/
+2,计算机怎样记住一个数,How a computer remembers a number,1,https://www.unicode.org/standard/WhatIsUnicode.html
+2,计算机怎样记住一个数,How a computer remembers a number,2,https://docs.riscv.org/reference/isa/v20260120/unpriv/rv32.html
+2,计算机怎样记住一个数,How a computer remembers a number,3,https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-intro.pdf
+3,数据结构与算法,Data structures and algorithms,1,https://opendatastructures.org/ods-python/
+3,数据结构与算法,Data structures and algorithms,2,https://opendatastructures.org/ods-python/5_Hash_Tables.html
+3,数据结构与算法,Data structures and algorithms,3,https://opendatastructures.org/ods-python/12_Graphs.html
+4,关系数据库与 SQL,Relational databases and SQL,1,https://www.postgresql.org/docs/current/tutorial-join.html
+4,关系数据库与 SQL,Relational databases and SQL,2,https://www.postgresql.org/docs/current/tutorial-agg.html
+4,关系数据库与 SQL,Relational databases and SQL,3,https://www.postgresql.org/docs/current/tutorial-window.html
+5,一页文字怎样穿过网络,How a page travels across a network,1,https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Web_standards/How_the_web_works
+5,一页文字怎样穿过网络,How a page travels across a network,2,https://www.rfc-editor.org/rfc/rfc9110
+5,一页文字怎样穿过网络,How a page travels across a network,3,https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/How_browsers_work
+6,程序之间怎样理解彼此,How programs understand each other,1,https://www.rfc-editor.org/rfc/rfc8259
+6,程序之间怎样理解彼此,How programs understand each other,2,https://spec.openapis.org/oas/v3.1.1.html
+6,程序之间怎样理解彼此,How programs understand each other,3,https://www.rabbitmq.com/docs/reliability
+7,事务与一致性,Transactions and consistency,1,https://www.postgresql.org/docs/current/tutorial-transactions.html
+7,事务与一致性,Transactions and consistency,2,https://www.postgresql.org/docs/current/transaction-iso.html
+7,事务与一致性,Transactions and consistency,3,https://www.postgresql.org/docs/current/warm-standby.html
+8,一台机器怎样从过去学习,How a machine learns from the past,1,https://developers.google.com/machine-learning/crash-course/linear-regression/gradient-descent
+8,一台机器怎样从过去学习,How a machine learns from the past,2,https://developers.google.com/machine-learning/crash-course/overfitting/generalization
+8,一台机器怎样从过去学习,How a machine learns from the past,3,https://developers.google.com/machine-learning/crash-course/neural-networks/nodes-hidden-layers
+9,大语言模型为什么能接着写下去,How a large language model continues a thought,1,https://developers.google.com/machine-learning/crash-course/llm/transformers
+9,大语言模型为什么能接着写下去,How a large language model continues a thought,2,https://huggingface.co/learn/llm-course/en/chapter1/6
+9,大语言模型为什么能接着写下去,How a large language model continues a thought,3,https://huggingface.co/docs/transformers/generation_strategies
+10,Transformer 怎样把相隔很远的词联系起来,How a Transformer connects distant words,1,https://arxiv.org/abs/1706.03762
+10,Transformer 怎样把相隔很远的词联系起来,How a Transformer connects distant words,2,https://nlp.seas.harvard.edu/annotated-transformer/
+10,Transformer 怎样把相隔很远的词联系起来,How a Transformer connects distant words,3,https://developers.google.com/machine-learning/crash-course/llm/transformers
+11,上下文与提示词,Context and prompts,1,https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
+11,上下文与提示词,Context and prompts,2,https://arxiv.org/abs/2307.03172
+11,上下文与提示词,Context and prompts,3,https://ai.google.dev/gemini-api/docs/prompting-strategies
+12,检索增强生成（RAG）,Retrieval-augmented generation,1,https://arxiv.org/abs/2005.11401
+12,检索增强生成（RAG）,Retrieval-augmented generation,2,https://www.sbert.net/examples/sentence_transformer/applications/retrieve_rerank/README.html
+12,检索增强生成（RAG）,Retrieval-augmented generation,3,https://www.bilibili.com/video/BV1C69iBgEMk/
+13,从搜到一段话，到有理由相信它,From a search result to a justified answer,1,https://lucene.apache.org/core/9_12_1/core/org/apache/lucene/search/similarities/BM25Similarity.html
+13,从搜到一段话，到有理由相信它,From a search result to a justified answer,2,https://www.elastic.co/docs/reference/elasticsearch/rest-apis/reciprocal-rank-fusion
+13,从搜到一段话，到有理由相信它,From a search result to a justified answer,3,https://www.elastic.co/docs/api/doc/elasticsearch/operation/operation-rank-eval
+14,智能体为什么需要一个循环,Why an agent needs a loop,1,https://www.anthropic.com/engineering/building-effective-agents
+14,智能体为什么需要一个循环,Why an agent needs a loop,2,https://arxiv.org/abs/2210.03629
+14,智能体为什么需要一个循环,Why an agent needs a loop,3,https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/
+15,工具调用怎样接触外部世界,How tool calls reach the outside world,1,https://ai.google.dev/gemini-api/docs/function-calling
+15,工具调用怎样接触外部世界,How tool calls reach the outside world,2,https://json-schema.org/understanding-json-schema/reference/object
+15,工具调用怎样接触外部世界,How tool calls reach the outside world,3,https://datatracker.ietf.org/doc/html/rfc9110#section-9.2.2
+16,模型上下文协议 MCP,The Model Context Protocol,1,https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
+16,模型上下文协议 MCP,The Model Context Protocol,2,https://modelcontextprotocol.io/specification/2025-11-25/basic/lifecycle
+16,模型上下文协议 MCP,The Model Context Protocol,3,https://modelcontextprotocol.io/specification/2026-07-28/server/tools
+17,智能体技能（Skills）,Agent skills,1,https://agentskills.io/what-are-skills
+17,智能体技能（Skills）,Agent skills,2,https://agentskills.io/specification
+17,智能体技能（Skills）,Agent skills,3,https://www.anthropic.com/engineering/equipping-agents-for-the-real-world-with-agent-skills
+18,记忆与多个智能体的合作,Memory and cooperation among agents,1,https://docs.langchain.com/oss/python/concepts/memory
+18,记忆与多个智能体的合作,Memory and cooperation among agents,2,https://www.anthropic.com/engineering/multi-agent-research-system
+18,记忆与多个智能体的合作,Memory and cooperation among agents,3,https://arxiv.org/abs/2304.03442
+19,Vibe Coding 与程序的含义,Vibe coding and what a program means,1,https://www.ibm.com/think/topics/vibe-coding
+19,Vibe Coding 与程序的含义,Vibe coding and what a program means,2,https://docs.github.com/en/copilot/responsible-use/copilot-coding-agent
+19,Vibe Coding 与程序的含义,Vibe coding and what a program means,3,https://arxiv.org/abs/2107.03374
+20,软件的边界为什么画在这里,Where software boundaries come from,1,https://martinfowler.com/articles/microservices.html
+20,软件的边界为什么画在这里,Where software boundaries come from,2,https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside
+20,软件的边界为什么画在这里,Where software boundaries come from,3,https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices
+21,一个统计数字是怎样来的,Where a statistic comes from,1,https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data
+21,一个统计数字是怎样来的,Where a statistic comes from,2,https://openlineage.io/docs/spec/object-model/
+21,一个统计数字是怎样来的,Where a statistic comes from,3,https://plato.stanford.edu/entries/paradox-simpson/
+22,云、虚拟机与容器,"Clouds, virtual machines and containers",1,https://csrc.nist.gov/pubs/sp/800/145/final
+22,云、虚拟机与容器,"Clouds, virtual machines and containers",2,https://docs.docker.com/get-started/docker-concepts/the-basics/what-is-a-container/
+22,云、虚拟机与容器,"Clouds, virtual machines and containers",3,https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+23,大模型推理的时间与空间,Time and space in model inference,1,https://huggingface.co/docs/transformers/llm_tutorial_optimization
+23,大模型推理的时间与空间,Time and space in model inference,2,https://arxiv.org/abs/2309.06180
+23,大模型推理的时间与空间,Time and space in model inference,3,https://docs.nvidia.com/nim/benchmarking/llm/latest/metrics.html
+24,身份与权限，谁能读这一页,"Identity, access and the right to read",1,https://csrc.nist.gov/pubs/sp/800/207/final
+24,身份与权限，谁能读这一页,"Identity, access and the right to read",2,https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html
+24,身份与权限，谁能读这一页,"Identity, access and the right to read",3,https://www.nist.gov/privacy-framework
+25,可靠性与可观测性,Reliability and observability,1,https://opentelemetry.io/docs/concepts/observability-primer/
+25,可靠性与可观测性,Reliability and observability,2,https://sre.google/sre-book/service-level-objectives/
+25,可靠性与可观测性,Reliability and observability,3,https://sre.google/sre-book/addressing-cascading-failures/
+26,模型评估，什么算答对,Evaluating a model’s answers,1,https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall
+26,模型评估，什么算答对,Evaluating a model’s answers,2,https://platform.openai.com/docs/guides/evaluation-best-practices
+26,模型评估，什么算答对,Evaluating a model’s answers,3,https://arxiv.org/abs/2306.05685
+27,版本、分支与发布,"Versions, branches and releases",1,https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F
+27,版本、分支与发布,"Versions, branches and releases",2,https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell
+27,版本、分支与发布,"Versions, branches and releases",3,https://sre.google/workbook/canarying-releases/
+28,界面怎样影响理解,How an interface shapes understanding,1,https://www.w3.org/WAI/WCAG22/Understanding/status-messages.html
+28,界面怎样影响理解,How an interface shapes understanding,2,https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html
+28,界面怎样影响理解,How an interface shapes understanding,3,https://www.nngroup.com/articles/recognition-and-recall/
+29,一句需求里藏着几个问题,How many needs fit in one sentence?,1,https://www.gov.uk/service-manual/user-research/start-by-learning-user-needs
+29,一句需求里藏着几个问题,How many needs fit in one sentence?,2,https://www.gov.uk/service-manual/user-research/contextual-research-and-observation
+29,一句需求里藏着几个问题,How many needs fit in one sentence?,3,https://www.gov.uk/service-manual/measuring-success/measuring-user-satisfaction
+30,什么才算真正的改变,What really changed?,1,https://www.gov.uk/government/publications/the-magenta-book
+30,什么才算真正的改变,What really changed?,2,https://www.povertyactionlab.org/resource/introduction-randomized-evaluations
+30,什么才算真正的改变,What really changed?,3,https://www.gov.uk/government/publications/the-green-book--2
