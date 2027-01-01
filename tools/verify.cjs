@@ -1,11 +1,12 @@
 'use strict'
-// A local, read-only integrity check for a 10.0 distribution. No account or network.
+// A local, read-only integrity check for an 11.0 distribution. No account or network.
 const assert=require('node:assert/strict')
 const crypto=require('node:crypto'),fs=require('node:fs'),path=require('node:path'),z=require('node:zlib')
 const root=path.resolve(__dirname,'..')
 const get=file=>fs.readFileSync(path.join(root,file))
 const read=file=>JSON.parse(get(file))
 const hash=b=>crypto.createHash('sha256').update(b).digest('hex')
+const v9Roster=new Map()
 const meta=read('version.json'),rights=read('许可分区.json'),library=read('tools/library.json')
 const papers=read('本地正文许可索引.json').readings
 const files=meta.offline.sha256
@@ -627,6 +628,7 @@ console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blo
   const group=records.get(f)[route.s]
   for(const [id,[links,body,self]]of Object.entries(group)){
     assert(allKeys.has(id)&&!ids.has(id),id)
+    v9Roster.set(id,route.s)
     assert(body.length>=2&&body.length<=8,id)
     if(meta.stage==='release')assert(links.length&&self,id)
     if(self){
@@ -678,39 +680,162 @@ console.log(table.r.length,'paths /',lessons,'items /',articles,'readings /',blo
  console.log('9.0',meta.stage,count,'independent lessons,',par,'paragraph pairs,',checks9,'understanding checks,',uses,'references.')
 }
 
-// Verify the book independently of the companion lesson corpus.
+
+// Reader integrity, including every entry from the companion's lesson roster.
 {
- const title=get('index.html').toString('utf8')
- const bk=meta.book
- assert.equal(meta.version,'10.0.0')
+ const html=get('index.html').toString('utf8')
+ const book=meta.book, annex=book.essays
+ assert.equal(meta.version,'11.0.0')
  assert.equal(meta.companion.entry,'materials.html')
- assert.equal(bk.chapters,30)
- assert.equal(bk.sections,168)
- assert.equal(bk.illustrations,65)
- const rows=title.split(/<article id="c\d+" class="chapter">/).slice(1)
- assert.equal(rows.length,bk.chapters)
- assert.equal((title.match(/<section id="s\d+-\d+">/g)||[]).length,bk.sections)
- assert.equal((title.match(/<figure id="/g)||[]).length,bk.illustrations)
- assert.equal((title.match(/<svg class="vz"/g)||[]).length,bk.illustrations)
- assert.equal((title.match(/<svg class="ve"/g)||[]).length,bk.illustrations)
- assert.equal((title.match(/<table id="/g)||[]).length,bk.tables)
- assert.equal((title.match(/<p id="p\d+-/g)||[]).length,bk.paragraphs)
- for(let i=0;i<rows.length;i++){
-  const p=rows[i].split('</article>')[0].split('<footer class="endnotes"')
+ assert.equal(book.chapters,30)
+ assert.equal(book.sections,168)
+ assert.equal(book.illustrations,65)
+ const chapters=html.split(/<article id="c\d+" class="chapter">/).slice(1)
+ assert.equal(chapters.length,book.chapters)
+ assert.equal((html.match(/<section id="s\d+-\d+">/g)||[]).length,book.sections)
+ assert.equal((html.match(/<figure id="/g)||[]).length,book.illustrations)
+ for(const code of ['vz','ve'])assert.equal(html.split('<svg class="'+code+'"').length-1,book.illustrations)
+ assert.equal((html.match(/<table id="/g)||[]).length,book.tables)
+ assert.equal((html.match(/<p id="p\d+-/g)||[]).length,book.paragraphs)
+ const slots=[]
+ for(let i=0;i<chapters.length;i++){
+  const p=chapters[i].split('</article>')[0].split('<footer class="endnotes"')
   assert.equal(p.length,2)
-  assert(!/<a\s/.test(p[0]))
+  assert(!/<a (?!class="unlock noprint")/.test(p[0]))
   const sources=(p[1].match(/<a href="https?:\/\//g)||[]).length
   assert(sources>=1&&sources<=3)
-  assert(title.includes('href="#c'+(i+1)+'"'))
+  assert(html.includes('href="#c'+(i+1)+'"'))
+  const chunks=p[0].split('<section id="s').slice(1)
+  for(let j=0;j<chunks.length;j++){
+   const a=chunks[j],x=(i+1)+'-'+(j+1)
+   assert(a.startsWith(x+'"')&&a.includes('id="d-'+x+'"')&&a.includes('id="list-d-'+x+'"'))
+   slots.push(x.replace('-','.'))
+  }
  }
- for(const lang of ['zh','en'])for(const ext of ['pdf','epub']){
-  const file='book/principles-'+lang+'.'+ext
-  assert(title.includes('href="./'+file+'"'))
+ for(const lang of ['zh','en'])for(const form of ['principles-'+lang+'.pdf','principles-'+lang+'.epub','complete-'+lang+'.epub']){
+  const file='book/'+form
+  assert(html.includes('href="./'+file+'"'))
   const bytes=get(file)
   assert(bytes.length>200000)
-  assert(bytes.subarray(0,2).equals(Buffer.from(ext==='pdf'?'%P':'PK')))
+  assert(bytes.subarray(0,2).equals(Buffer.from(form.endsWith('pdf')?'%P':'PK')))
+  assert(files.some(row=>row[0]===file))
  }
- assert.equal(get('book/references.csv').toString('utf8').trim().split(/\r?\n/).length,bk.notes+1)
+ const credit=rights.software.find(x=>x.name==='pako'&&x.artifact==='index.html')
+ assert(credit)
+ const blob=html.split('<script id="inflate">')[1].split('</script>')[0]
+ const where=blob.indexOf('/*! pako '+credit.version)
+ assert(where>0&&hash(Buffer.from(blob.slice(where)))===credit.upstreamSHA256)
+ for(const notice of credit.notices)assert(blob.includes(get(notice).toString('utf8').trim().replaceAll('\r\n','\n')))
+ assert.equal(get('book/references.csv').toString('utf8').trim().split(/\r?\n/).length,book.notes+1)
  assert(get('materials.html').includes(Buffer.from('class="mast71"'))||get('materials.html').includes(Buffer.from('id="head71"')))
- console.log('Foundations edition verified ·',bk.chapters,'chapters ·',bk.sections,'sections ·',bk.illustrations,'diagrams ·',bk.notes,'source notes · 2 PDF + 2 EPUB')
+ const index=html.match(/id="shelves">([A-Za-z0-9+/=]+)<\/script>/)
+ assert(index)
+ const {index:list,subjects,hosts,areas,chunks,paths}=decode(index[1])
+ assert.equal(list.length,11725)
+ assert.deepEqual(Object.keys(hosts),slots)
+ assert.deepEqual(Object.keys(paths),slots)
+ const mapping=new Map(list.map(r=>[r[0],r[3]]))
+ const begin=new Set()
+ for(const [sec,[leads,question]]of Object.entries(paths)){
+  assert(leads.length>0&&leads.length<=6&&question.length===2&&question.every(t=>t.trim()))
+  for(const key of leads){
+   assert(mapping.get(key)===sec&&!begin.has(key))
+   begin.add(key)
+  }
+ }
+ assert.equal(begin.size,annex.leads)
+ for(let l=0;l<2;l++)assert.equal(new Set(Object.values(paths).map(r=>r[1][l])).size,slots.length)
+ assert.deepEqual([areas.length,Object.keys(chunks).length],[16,74])
+ assert.deepEqual(areas.flatMap(x=>x[2]).sort(),Object.keys(chunks).sort())
+ assert.deepEqual(Object.keys(chunks),Object.keys(subjects))
+ for(const lang of [0,1]){
+  const guides=Object.values(subjects).map(q=>q.opening[lang])
+  assert(guides.every(x=>typeof x==='string'&&x.trim().length))
+  assert.equal(new Set(guides).size,74)
+ }
+ const ids=new Map(), links=new Set(),linked=new Set(),fileset=new Set(files.map(a=>a[0]))
+ const byUnit=new Set(),zh=new Set(),en=new Set()
+ let special=0,core=0,embedded=0,para=0,sourceCount=0,nbytes=0
+ for(const [k,s,g,sec,cn,name,alias]of list){
+  assert(/^[a-z0-9.-]+$/.test(k)&&!ids.has(k)&&v9Roster.get(k)===s,k)
+  ids.set(k,s)
+  assert(subjects[s].units[g]&&hosts[sec]&&cn.trim()&&name.trim()&&Array.isArray(alias))
+  linked.add(sec);byUnit.add(g)
+  if(s!=='delivery')special++
+  else if(Object.hasOwn(table.p,k))embedded++
+  else core++
+ }
+ assert.deepEqual([special,core,embedded],[11440,190,95])
+ assert.equal(ids.size,v9Roster.size)
+ assert.equal(linked.size,168)
+ assert.equal(byUnit.size,annex.units)
+ const primers=[new Set(),new Set()]
+ for(const subject of Object.values(subjects)){
+  assert.deepEqual(Object.keys(subject.units),Object.keys(subject.entry))
+  for(const [g,paragraph]of Object.entries(subject.entry)){
+   assert(byUnit.has(g))
+   for(let l=0;l<2;l++){
+    assert(paragraph[l].trim()&&!primers[l].has(paragraph[l]))
+    primers[l].add(paragraph[l])
+   }
+  }
+ }
+ for(const set of primers)assert.equal(set.size,byUnit.size)
+ const finished=new Set()
+ let figures=0,rowsets=0,illustrated=0
+ for(const [s,[file,size,sig]]of Object.entries(chunks)){
+  assert.equal(file,'book/notes/'+s+'.'+sig.slice(0,12)+'.bin')
+  assert(fileset.has(file))
+  const raw=get(file)
+  assert.equal(raw.length,size)
+  assert.equal(hash(raw),sig)
+  nbytes+=size
+  for(const [k,[pars,urls,art=[]]]of Object.entries(JSON.parse(z.inflateSync(raw)))){
+   assert(ids.get(k)===s&&!finished.has(k),k)
+   finished.add(k)
+   assert(pars.length>=4&&urls.length>0&&urls.length<=3&&new Set(urls).size===urls.length)
+   if(art.length)illustrated++
+   let before=0
+   for(const [after,kind,caption,bits] of art){
+    assert(after>before&&after<=pars.length&&caption.length===2&&caption.every(Boolean))
+    before=after
+    if(kind==='fig'){
+     figures++
+     assert(bits.length===2)
+     for(const [width,height,shapes]of bits){
+      assert(width>0&&height>0&&shapes.length>0)
+      for(const [name,opt]of shapes){
+       assert(['rect','path','circle','text'].includes(name))
+       assert(Object.keys(opt).every(key=>!/^on|href|^style|^id|^class/i.test(key)))
+      }
+     }
+    }else{
+     assert.equal(kind,'tab');rowsets++
+     assert(bits.length>=2&&bits[0].length>=2&&bits.every(row=>row.length===bits[0].length&&row.every(cell=>cell.length===2&&cell.every(Boolean))))
+    }
+   }
+   for(const [cn,eng]of pars){
+    assert(cn.trim().length&&eng.trim().length&&!/[\u4e00-\u9fff]/.test(eng),k)
+    assert(!/[\r\n]/.test(cn+eng))
+    para++
+   }
+   const t=pars.map(p=>p[0]).join(''),u=pars.map(p=>p[1]).join('')
+   assert(!zh.has(t)&&!en.has(u),k)
+   zh.add(t);en.add(u)
+   for(const url of urls){
+    const item=new URL(url)
+    assert(item.protocol==='https:'&&!item.username&&!item.password)
+    links.add(url);sourceCount++
+   }
+  }
+ }
+ assert.equal(finished.size,ids.size)
+ assert.deepEqual([figures,rowsets,illustrated],[annex.diagrams,annex.tables,annex.illustrated])
+ assert.deepEqual([ids.size,para,links.size,sourceCount,nbytes],[annex.articles,annex.paragraphPairs,annex.urls,annex.references,annex.bytes])
+ const csv=get('book/index.csv')
+ assert.equal(hash(csv),book.indexSHA256)
+ const rows=csv.toString('utf8').trimEnd().split(/\r?\n/).slice(1)
+ assert.equal(rows.length,list.length)
+ for(const [i,r]of rows.entries())assert(r.startsWith(list[i][0]+',')&&r.includes('/#k-'+list[i][0]+','))
+ console.log('11.0 Foundations ·',book.chapters,'chapters ·',book.sections,'sections ·',book.illustrations,'diagrams ·',ids.size,'linked essays ·',para,'bilingual paragraph pairs ·',sourceCount,'source notes · 2 PDF + 4 EPUB')
 }

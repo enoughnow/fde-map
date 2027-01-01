@@ -1,6 +1,6 @@
 # Forward Deployed Engineering · Foundations
 
-**[Read online](https://enoughnow.github.io/fde-map/)** · [English PDF](https://enoughnow.github.io/fde-map/book/principles-en.pdf) · [English EPUB](https://enoughnow.github.io/fde-map/book/principles-en.epub) · [中文](README.md)
+**[Read online](https://enoughnow.github.io/fde-map/)** · [Complete English EPUB](https://enoughnow.github.io/fde-map/book/complete-en.epub) · [中文全书 EPUB](https://enoughnow.github.io/fde-map/book/complete-zh.epub) · [中文](README.md)
 
 A library has a hundred chairs. The counter at the door says there are ninety-four people inside. How many seats can a new arrival take?
 
@@ -23,6 +23,14 @@ The book follows a piece of information from the world into a computer, through 
 
 For a self-contained introduction to retrieval, open [Chapter 12](https://enoughnow.github.io/fde-map/#c12) and select **EN**. The chapter follows a question about library hours through segmentation, indexing, embeddings, cosine similarity, retrieval, reranking and generation. Each chapter ends with a few links for further reading. There is also a [source index](book/references.csv).
 
+## Beyond each section
+
+Foundations 11.0 connects 11,440 specialist topics, 190 main lessons and 95 embedded topics to the chapters. **Explore this section** opens a short reading sequence at the end of each section, followed by the remaining essays. Each of the 11,725 essays includes an explanation in English and Chinese and one to three links for further reading. You can also read the thirty chapters straight through.
+
+Three starting points are [How large language models predict the next token](https://enoughnow.github.io/fde-map/#k-a2cacc8fac81), [Document boundaries and exceptions in RAG](https://enoughnow.github.io/fde-map/#k-n.rag-chunks) and [What a citation in a RAG answer supports](https://enoughnow.github.io/fde-map/#k-n.rag-citations). The **Subject index** organizes the essays into 16 fields, 74 subjects and 1,012 units. Each subject and unit opens with a short introduction. The [full index](book/index.csv) preserves identifiers, headings, section locations and source links.
+
+The complete EPUB includes the main text and the essays. The [English PDF](https://enoughnow.github.io/fde-map/book/principles-en.pdf) and [shorter English EPUB](https://enoughnow.github.io/fde-map/book/principles-en.epub) contain the main text alone.
+
 ## Reading
 
 The English and Chinese editions share 30 chapters, 168 sections, 65 illustrations and 23 tables. Use the upper-left menu for the contents on a phone. Select **EN** for English or **Aa** for parallel text, type size and page color. Search covers both languages. Select an illustration to enlarge it.
@@ -35,7 +43,7 @@ The [9.0 companion library](https://enoughnow.github.io/fde-map/materials.html) 
 
 ## Local use
 
-The file `index.html` contains both editions and all illustrations. Open it directly to read the book. For the full library and offline cache, serve the complete directory over HTTPS or run a local server. No front-end dependencies are required.
+The repository’s `index.html` contains the main text and illustrations. The reader loads essays from `book/notes/`. For the complete edition, search and offline support, serve the entire tree over HTTPS or from a local server. No front-end dependencies are required. The full EPUB also works offline in an EPUB reader.
 
 ```sh
 node tools/verify.cjs

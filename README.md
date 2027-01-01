@@ -1,6 +1,6 @@
 # 前沿部署工程师 · 原理篇
 
-**[在线阅读](https://enoughnow.github.io/fde-map/)**　·　[中文 PDF](https://enoughnow.github.io/fde-map/book/principles-zh.pdf)　·　[中文 EPUB](https://enoughnow.github.io/fde-map/book/principles-zh.epub)　·　[English](README.en.md)
+**[在线阅读](https://enoughnow.github.io/fde-map/)**　·　[全书中文版 EPUB](https://enoughnow.github.io/fde-map/book/complete-zh.epub)　·　[全书英文版 EPUB](https://enoughnow.github.io/fde-map/book/complete-en.epub)　·　[English](README.en.md)
 
 一间阅览室有一百把椅子，门口的计数器显示馆内有九十四个人。新来的读者能坐在哪里？
 
@@ -23,6 +23,14 @@
 
 想先读一章，可以从[第 12 章《检索增强生成》](https://enoughnow.github.io/fde-map/#c12)开始。它用一则闭馆通知讲清切分、索引、嵌入、余弦相似度、召回、重排和生成。每章附注只列原站网址，正文可以独立阅读。[逐章附注](book/references.csv)提供完整的对应关系。
 
+## 一节正文，还能读到哪里
+
+《原理篇》11.0 把原有 11,440 个专题知识点、190 节主线课、95 个嵌入主题连回正文。展开每节末尾的**本节详解**，先读顺着这一节的问题挑出的几篇，再按兴趣翻看余下的篇目。合计 11,725 篇，每篇都有中文、英文和一至三个附注网址。顺着三十章读时可以直接略过这些入口。
+
+例如，从[大语言模型怎样从前文预测下一个词元](https://enoughnow.github.io/fde-map/#k-a2cacc8fac81)读到[RAG 文档切分与跨页例外](https://enoughnow.github.io/fde-map/#k-n.rag-chunks)，再看[RAG 引用的支持关系](https://enoughnow.github.io/fde-map/#k-n.rag-citations)。每篇都能从标题下直接读到解释。想按领域阅读，可以从目录里的**知识索引**进入 16 个领域、74 个专题和 1,012 个单元。每个专题和单元前都有一段导读。[完整索引](book/index.csv)保留原编号、标题、归属小节和附注地址。
+
+全书版 EPUB 包含主篇与全部详解。只读主篇可选 [中文 PDF](https://enoughnow.github.io/fde-map/book/principles-zh.pdf) 或 [中文 EPUB](https://enoughnow.github.io/fde-map/book/principles-zh.epub)。
+
 ## 阅读方式
 
 全书 30 章、168 节、65 幅图、23 张表。中文和英文共用章节位置。电脑上可以收起左栏，手机上轻触左上角查看目录。通过 **EN** 切换语言，在 **Aa** 中开启中英对照、调节字号和纸张颜色。书内搜索支持两种语言。点击插图可以放大。
@@ -35,7 +43,7 @@
 
 ## 本地阅读与核验
 
-本书正文、样式、双语文字和插图都在 `index.html` 中，可单独打开。要同时使用配套资料和 PWA，请保留整个目录，在本地静态服务器或 HTTPS 站点上访问。无需安装前端依赖。
+仓库中的 `index.html` 内含主篇和插图。详解按专题从 `book/notes/` 读取。要使用全书、全文搜索和离线缓存，请保留整个目录，通过本地静态服务器或 HTTPS 站点访问。无需安装前端依赖。也可以下载全书版 EPUB 离线阅读。
 
 ```sh
 node tools/verify.cjs

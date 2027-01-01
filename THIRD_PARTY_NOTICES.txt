@@ -21,7 +21,7 @@ Lessons, translations and exercises contain AI-generated or AI-assisted material
 
 pako 2.1.0 · MIT AND Zlib
 https://github.com/nodeca/pako/tree/2.1.0
-Unmodified npm distribution · dist/pako_inflate.min.js → lib/inflate module of the FDE reader
+Unmodified npm distribution · dist/pako_inflate.min.js → lib/inflate module of the companion and the inline inflate script in index.html
 SHA-256 fa226c8e1e3556993260e6a5c1fe94e225da59b3418a06811fdc51d308f8bb43
 
 (The MIT License)
